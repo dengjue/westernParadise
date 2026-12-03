@@ -1,5 +1,15 @@
 import { describe, expect, it } from 'vitest';
-import { BoxGeometry, Group, Mesh, PerspectiveCamera } from 'three';
+import {
+  Box3,
+  BoxGeometry,
+  Group,
+  LatheGeometry,
+  Mesh,
+  PerspectiveCamera,
+  Raycaster,
+  Vector3,
+} from 'three';
+import type { MeshStandardMaterial, SphereGeometry } from 'three';
 import type { AppEventMap } from '@/00-types';
 import { LAND_AVATAR, LAND_FLIGHT, LAND_WORLD } from '@/01-shared';
 import { parseParams } from '@/03-platform';
@@ -99,6 +109,13 @@ describe('parseParams cam 参数', () => {
 });
 
 describe('LandAvatar 程序化角色（规范 W2）', () => {
+  // 从外侧水平射向角色轴心，只读近侧第一个交点；检测实际三角面，而非配置里的理想圆。
+  function sectionRay(angle: number, y: number) {
+    const x = Math.sin(angle),
+      z = Math.cos(angle);
+    return new Raycaster(new Vector3(x, y, z), new Vector3(-x, 0, -z), 0, 1);
+  }
+
   it('默认隐藏；place 落位可见；faceYaw 按角速度钳制缓动', () => {
     const parent = new Group();
     const avatar = new LandAvatar(parent);
@@ -110,9 +127,218 @@ describe('LandAvatar 程序化角色（规范 W2）', () => {
     });
     expect(parts.has('player-body')).toBe(true);
     expect(parts.has('player-head')).toBe(true);
-    expect(parts.has('player-pack')).toBe(true);
     expect(parts.has('player-arm-pivot--1')).toBe(true);
     expect(parts.has('player-leg-pivot-1')).toBe(true);
+    for (const name of [
+      'player-neck',
+      'player-robe-collar-left',
+      'player-robe-collar-right',
+      'player-hair-back',
+      'player-hair-fringe',
+      'player-ears',
+      'player-eyes',
+      'player-brows',
+      'player-mouth',
+      'player-arm--1',
+      'player-hand--1',
+      'player-thumb--1',
+      'player-boot--1',
+    ])
+      expect(parts.has(name), `角色缺少视觉部件 ${name}`).toBe(true);
+    for (const name of [
+      'player-shirt-front',
+      'player-collar',
+      'player-cuff--1',
+      'player-robe-overlap',
+      'player-belt',
+      'player-buckle',
+      'player-pack',
+      'player-pack-strap',
+      'player-pack-flap',
+      'player-pack-pocket',
+    ])
+      expect(parts.has(name), `海青式衣着不应保留部件 ${name}`).toBe(false);
+    const appearance = LAND_AVATAR.appearance;
+    const torso = parts.get('player-body') as Mesh;
+    torso.geometry.computeBoundingBox();
+    expect(torso.geometry.boundingBox!.min.y).toBeCloseTo(
+      appearance.torso.centerY - appearance.torso.height / 2,
+    );
+    expect(torso.geometry.boundingBox!.max.y).toBeCloseTo(
+      appearance.torso.centerY + appearance.torso.height / 2,
+    );
+    expect((torso.material as MeshStandardMaterial).color.getHex()).toBe(appearance.bodyColor);
+    const head = parts.get('player-head') as Mesh;
+    expect(head.geometry.type).toBe('LatheGeometry');
+    head.geometry.computeBoundingBox();
+    expect(head.position.y).toBeCloseTo(LAND_AVATAR.appearance.head.centerY);
+    expect(head.geometry.boundingBox?.min.y).toBeCloseTo(-LAND_AVATAR.appearance.head.radius);
+    expect(head.geometry.boundingBox?.max.y).toBeCloseTo(LAND_AVATAR.appearance.head.radius);
+    const hairCap = parts.get('player-hair') as Mesh;
+    hairCap.geometry.computeBoundingBox();
+    expect(hairCap.geometry.boundingBox?.min.y).toBeGreaterThan(0);
+    const fringe = parts.get('player-hair-fringe') as Mesh;
+    const fringePositions = fringe.geometry.getAttribute('position');
+    let lowestFringeY = Infinity;
+    let highestFringeY = -Infinity;
+    let maximumSurfaceOffsetError = 0;
+    const eyesGeometry = (parts.get('player-eyes') as Mesh).geometry as SphereGeometry;
+    expect(eyesGeometry.parameters.radius).toBe(appearance.face.eyeRadius);
+    expect(eyesGeometry.parameters.widthSegments).toBe(appearance.face.eyeWidthSegments);
+    expect(eyesGeometry.parameters.heightSegments).toBe(appearance.face.eyeHeightSegments);
+    eyesGeometry.computeBoundingBox();
+    expect(eyesGeometry.boundingBox!.max.x - eyesGeometry.boundingBox!.min.x).toBeCloseTo(
+      appearance.face.eyeRadius * appearance.face.eyeWidthScale * 2,
+    );
+    expect(eyesGeometry.boundingBox!.max.y - eyesGeometry.boundingBox!.min.y).toBeCloseTo(
+      appearance.face.eyeRadius * appearance.face.eyeHeightScale * 2,
+    );
+    const noseGeometry = (parts.get('player-nose') as Mesh).geometry as SphereGeometry;
+    expect(noseGeometry.parameters.radius).toBe(1);
+    expect(noseGeometry.parameters.widthSegments).toBe(appearance.face.noseWidthSegments);
+    expect(noseGeometry.parameters.heightSegments).toBe(appearance.face.noseHeightSegments);
+    noseGeometry.computeBoundingBox();
+    expect(noseGeometry.boundingBox!.max.x - noseGeometry.boundingBox!.min.x).toBeCloseTo(
+      appearance.face.noseWidth,
+    );
+    expect(noseGeometry.boundingBox!.max.y - noseGeometry.boundingBox!.min.y).toBeCloseTo(
+      appearance.face.noseHeight,
+    );
+    const backHair = parts.get('player-hair-back') as Mesh;
+    backHair.geometry.computeBoundingBox();
+    expect(
+      backHair.position.y + backHair.geometry.boundingBox!.min.y * backHair.scale.y,
+    ).toBeGreaterThan(appearance.head.centerY - appearance.head.radius);
+    const capRadius = appearance.head.radius * appearance.hairCap.radiusScale;
+    const capCenterY = appearance.head.centerY + appearance.hairCap.centerYOffset;
+    const capBottomY = capCenterY + capRadius * Math.cos(appearance.hairCap.thetaLength);
+    expect(fringePositions.count).toBeGreaterThan(500);
+    for (let index = 0; index < fringePositions.count; index++) {
+      const y = fringePositions.getY(index);
+      lowestFringeY = Math.min(lowestFringeY, y);
+      highestFringeY = Math.max(highestFringeY, y);
+      const x = fringePositions.getX(index);
+      const relativeY = y - capCenterY;
+      const capSurfaceSquared = capRadius ** 2 - x ** 2 - relativeY ** 2;
+      const expectedZ = Math.sqrt(capSurfaceSquared) + appearance.hairFringe.surfaceOffset;
+      maximumSurfaceOffsetError = Math.max(
+        maximumSurfaceOffsetError,
+        Math.abs(fringePositions.getZ(index) - expectedZ),
+      );
+      expect(capSurfaceSquared).toBeGreaterThan(0);
+    }
+    expect(maximumSurfaceOffsetError).toBeLessThan(0.00001);
+    expect(hairCap.position.y + hairCap.geometry.boundingBox!.min.y).toBeCloseTo(capBottomY, 6);
+    expect(capBottomY - lowestFringeY).toBeGreaterThan(0.015);
+    expect(highestFringeY).toBeGreaterThan(capBottomY);
+    expect(lowestFringeY).toBeGreaterThan(appearance.head.centerY + appearance.face.eyeY + 0.015);
+    expect(appearance.face.browY + appearance.face.browHeight / 2).toBeLessThan(
+      lowestFringeY - appearance.head.centerY,
+    );
+    expect((parts.get('player-thumb--1') as Mesh).geometry.type).toBe('CapsuleGeometry');
+    const sleeve = parts.get('player-arm--1') as Mesh;
+    expect(sleeve.geometry).toBeInstanceOf(LatheGeometry);
+    const sleevePositions = sleeve.geometry.getAttribute('position');
+    const sleeveHalfHeight = appearance.shoulder.limbLength / 2 + appearance.shoulder.limbRadius;
+    const radiusAtSleeveHeight = (heightScale: number) => {
+      let radius = 0;
+      for (let index = 0; index < sleevePositions.count; index++) {
+        if (Math.abs(sleevePositions.getY(index) / sleeveHalfHeight - heightScale) > 1e-5) continue;
+        radius = Math.max(
+          radius,
+          Math.hypot(sleevePositions.getX(index), sleevePositions.getZ(index)),
+        );
+      }
+      return radius;
+    };
+    sleeve.geometry.computeBoundingBox();
+    expect(sleeve.geometry.boundingBox!.min.y).toBeCloseTo(-sleeveHalfHeight);
+    expect(sleeve.geometry.boundingBox!.max.y).toBeCloseTo(sleeveHalfHeight);
+    expect(radiusAtSleeveHeight(-0.76)).toBeCloseTo(appearance.shoulder.limbRadius * 1.18);
+    expect(radiusAtSleeveHeight(-0.76)).toBeGreaterThan(radiusAtSleeveHeight(0.68));
+    expect(sleeve.position.y).toBeCloseTo(appearance.shoulder.sleeveCenterY);
+    for (const side of [-1, 1]) {
+      const armPivot = parts.get(`player-arm-pivot-${side}`) as Group;
+      expect(armPivot.position.x).toBeCloseTo(side * appearance.shoulder.x);
+      expect(armPivot.position.y).toBeCloseTo(appearance.shoulder.y);
+    }
+    const foot = LAND_AVATAR.appearance.foot;
+    const hip = LAND_AVATAR.appearance.hip;
+    const legPivot = parts.get('player-leg-pivot--1') as Group;
+    const trousers = parts.get('player-leg--1') as Mesh;
+    const boot = parts.get('player-boot--1') as Mesh;
+    expect(boot.position.y).toBeCloseTo(foot.centerY);
+    expect(legPivot.position.y + foot.centerY - foot.height / 2).toBeCloseTo(0);
+    const torsoProfile = LAND_AVATAR.appearance.torso.profile;
+    const torsoRadius = (index: number) => {
+      const point = torsoProfile[index]!;
+      return (
+        (point.base === 'bottom'
+          ? LAND_AVATAR.appearance.torso.bottomRadius
+          : LAND_AVATAR.appearance.torso.topRadius) * point.scale
+      );
+    };
+    expect(torsoRadius(4) - torsoRadius(2)).toBeLessThan(0.03);
+    expect(trousers.geometry).toBeInstanceOf(LatheGeometry);
+    const trouserPositions = trousers.geometry.getAttribute('position');
+    const trouserHalfHeight = hip.limbLength / 2 + hip.limbRadius;
+    const radiusAtHeight = (heightScale: number) => {
+      let radius = 0;
+      for (let index = 0; index < trouserPositions.count; index++) {
+        if (Math.abs(trouserPositions.getY(index) / trouserHalfHeight - heightScale) > 1e-5)
+          continue;
+        radius = Math.max(
+          radius,
+          Math.hypot(trouserPositions.getX(index), trouserPositions.getZ(index)),
+        );
+      }
+      return radius;
+    };
+    expect(radiusAtHeight(-0.74)).toBeCloseTo(hip.limbRadius * 0.82);
+    expect(radiusAtHeight(0.25)).toBeCloseTo(hip.limbRadius);
+    const torsoBottom = appearance.torso.centerY - appearance.torso.height / 2;
+    const robeProfile = appearance.torso.profile.map(({ base, scale, height }) => ({
+      radius:
+        (base === 'bottom' ? appearance.torso.bottomRadius : appearance.torso.topRadius) * scale,
+      y: torsoBottom + appearance.torso.height * height,
+    }));
+    const robeRadiusAt = (y: number) => {
+      for (let index = 1; index < robeProfile.length; index++) {
+        const lower = robeProfile[index - 1]!;
+        const upper = robeProfile[index]!;
+        if (y > upper.y) continue;
+        const amount = (y - lower.y) / (upper.y - lower.y);
+        return lower.radius + (upper.radius - lower.radius) * amount;
+      }
+      return robeProfile[robeProfile.length - 1]!.radius;
+    };
+    const collarPanels = appearance.robe.collarPanels.map((panel, panelIndex) => {
+      const mesh = parts.get(panel.name) as Mesh;
+      mesh.geometry.computeBoundingBox();
+      expect(mesh.geometry.boundingBox!.max.x - mesh.geometry.boundingBox!.min.x).toBeCloseTo(
+        Math.max(...panel.points.map(({ x }) => x)) - Math.min(...panel.points.map(({ x }) => x)),
+      );
+      const positions = mesh.geometry.getAttribute('position');
+      expect(positions.count).toBeGreaterThan(panel.points.length * 3);
+      let maximumSurfaceError = 0;
+      for (let index = 0; index < positions.count; index++) {
+        const x = positions.getX(index);
+        const y = positions.getY(index);
+        const expectedZ =
+          Math.sqrt(Math.max(robeRadiusAt(y) ** 2 - x ** 2, 0)) +
+          appearance.robe.surfaceOffset +
+          panelIndex * appearance.robe.layerOffset;
+        maximumSurfaceError = Math.max(
+          maximumSurfaceError,
+          Math.abs(positions.getZ(index) - expectedZ),
+        );
+      }
+      expect(maximumSurfaceError).toBeLessThan(0.00001);
+      expect((mesh.material as MeshStandardMaterial).color.getHex()).toBe(appearance.robeFoldColor);
+      return mesh.geometry.boundingBox!;
+    });
+    expect(collarPanels[0]!.max.x).toBeGreaterThan(collarPanels[1]!.min.x);
+    expect(collarPanels[1]!.max.x).toBeGreaterThan(collarPanels[0]!.min.x);
 
     avatar.place({ x: 1, y: 0.5, z: 2 } as never, Math.PI);
     expect(avatar.root.visible).toBe(true);
@@ -126,6 +352,104 @@ describe('LandAvatar 程序化角色（规范 W2）', () => {
     // 到达目标后不再转动（目标 3π/2 归一为 -π/2）。
     avatar.faceYaw(Math.PI / 2 + Math.PI, 0.1);
     expect(avatar.yaw).toBeCloseTo(-Math.PI / 2, 6);
+  });
+
+  it('袍身从腰到摆渐宽，左右后褶在腰线消退，下摆留在原碰撞宽度内', () => {
+    const avatar = new LandAvatar(new Group());
+    const robe = avatar.root.getObjectByName('player-body') as Mesh;
+    const { torso, robe: cloth } = LAND_AVATAR.appearance;
+    const hem = torso.centerY - torso.height / 2 + 0.001;
+    const waist = hem + torso.height * cloth.waistHeightRatio;
+    const hip = LAND_AVATAR.appearance.hip.y;
+    const radius = (angle: number, y: number) =>
+      1 - sectionRay(angle, y).intersectObject(robe, false)[0]!.distance;
+    const side = Math.PI / 2;
+    const positions = robe.geometry.getAttribute('position');
+    for (let i = 0; i < positions.count; i++)
+      expect(Math.hypot(positions.getX(i), positions.getZ(i))).toBeLessThanOrEqual(
+        LAND_AVATAR.bodyRadius,
+      );
+    expect(radius(side, hem)).toBeGreaterThan(radius(side, hip));
+    expect(radius(side, hip)).toBeGreaterThan(radius(side, waist));
+    for (const sign of [-1, 1]) {
+      // 在左右后片各找实际褶谷，不要求裁片恰好把谷底放在某一条射线上。
+      const headings = Array.from(
+        { length: 16 },
+        (_, i) => Math.PI + (sign * (20 + 2 * i) * Math.PI) / 180,
+      );
+      const trough = (y: number) => Math.min(...headings.map((angle) => radius(angle, y)));
+      const depth = (y: number) => radius(Math.PI, y) - trough(y);
+      expect(depth(waist)).toBeCloseTo(0, 2);
+      expect(depth(hem)).toBeGreaterThan(depth(hip));
+      expect(depth(hip)).toBeGreaterThan(0.004);
+      expect(radius(Math.PI + (sign * Math.PI) / 3, hem) - trough(hem)).toBeGreaterThan(0.012);
+    }
+    avatar.dispose();
+  });
+
+  it('裤脚实际包住鞋口，鞋头低于脚背且前掌两角没有突出的底片', () => {
+    const avatar = new LandAvatar(new Group());
+    avatar.root.updateMatrixWorld(true);
+    for (const side of [-1, 1]) {
+      const shoe = avatar.root.getObjectByName(`player-boot-${side}`) as Mesh;
+      const cuff = avatar.root.getObjectByName(`player-leg-${side}`) as Mesh;
+      const bounds = new Box3().setFromObject(shoe, true);
+      const ankle = shoe.parent!.getWorldPosition(new Vector3());
+      expect(bounds.max.y - new Box3().setFromObject(cuff, true).min.y).toBeGreaterThan(0.02);
+      // 两件都随髋刚性转动；在鞋口内 2mm 处验一整圈，包围盒在高度上重叠本身并不代表接合。
+      for (let i = 0; i < 16; i++) {
+        const ray = sectionRay((i * Math.PI) / 8, bounds.max.y - 0.002);
+        ray.ray.origin.x += ankle.x;
+        ray.ray.origin.z += ankle.z;
+        const collar = ray.intersectObject(shoe, false)[0]!;
+        const cloth = ray.intersectObject(cuff, false)[0]!;
+        expect(1 - collar.distance).toBeGreaterThan(0.03);
+        expect(cloth.distance).toBeLessThan(collar.distance);
+      }
+      const fromAbove = (x: number, z: number) =>
+        new Raycaster(new Vector3(x, bounds.max.y + 0.1, z), new Vector3(0, -1, 0));
+      const nearToe = bounds.max.z - 0.018;
+      const instep = fromAbove(ankle.x, ankle.z).intersectObject(shoe, false)[0]!.point.y;
+      const toe = fromAbove(ankle.x, nearToe).intersectObject(shoe, false)[0]!.point.y;
+      expect(instep - toe).toBeGreaterThan(0.04);
+      for (const edge of [bounds.min.x + 0.009, bounds.max.x - 0.009])
+        expect(fromAbove(edge, nearToe).intersectObject(shoe.parent!, true)).toHaveLength(0);
+    }
+    avatar.dispose();
+  });
+
+  it('全步幅采样时裤腿在袍摆内，鞋在摆下可见', () => {
+    const avatar = new LandAvatar(new Group());
+    const robe = avatar.root.getObjectByName('player-body') as Mesh;
+    const legs = [-1, 1].map((side) => avatar.root.getObjectByName(`player-leg-${side}`) as Mesh);
+    const boots = [-1, 1].map((side) => avatar.root.getObjectByName(`player-boot-${side}`) as Mesh);
+    const bounds = new Box3();
+    const hem = bounds.setFromObject(robe).min.y;
+    const hip = LAND_AVATAR.appearance.hip.y;
+    // 摆边与大腿之间取多层截面；射线跟随呼吸起伏，裤腿则使用对应步相的实际世界矩阵。
+    const samples = [hem + 0.001, hem + 0.05, (hem + hip) / 2, hip, hip + 0.08].flatMap((y) =>
+      Array.from({ length: 32 }, (_, i) => {
+        const ray = sectionRay((i * Math.PI) / 16, y);
+        return { ray, y, clothDistance: ray.intersectObject(robe, false)[0]!.distance };
+      }),
+    );
+    const distance = LAND_AVATAR.motion.walkCycleDistance / 64;
+    avatar.updateGroundMotion(1, LAND_AVATAR.motion.walkCycleDistance, true);
+    let minGap = Infinity;
+    for (let phase = 0; phase < 64; phase++) {
+      avatar.updateGroundMotion(distance / LAND_AVATAR.walkSpeed, distance, true);
+      avatar.root.updateMatrixWorld(true);
+      const bob = robe.parent!.position.y;
+      for (const { ray, y, clothDistance } of samples) {
+        ray.ray.origin.y = y + bob;
+        const leg = ray.intersectObjects(legs, false)[0];
+        if (leg) minGap = Math.min(minGap, leg.distance - clothDistance);
+      }
+      for (const boot of boots) expect(bounds.setFromObject(boot).max.y).toBeLessThan(hem + bob);
+    }
+    expect(Number.isFinite(minGap)).toBe(true);
+    expect(minGap).toBeGreaterThan(0);
+    avatar.dispose();
   });
 
   it('按实际行进距离驱动步态，停步回到呼吸站姿，减少动态效果时复位', () => {
@@ -154,6 +478,40 @@ describe('LandAvatar 程序化角色（规范 W2）', () => {
     expect(pivot(fineFrames, 'player-upper-body').position.y).toBe(0);
     fineFrames.dispose();
     coarseFrame.dispose();
+  });
+
+  it('完整步态周期内整鞋不穿地且至少一只鞋触地，复位后髋枢轴归位', () => {
+    const avatar = new LandAvatar(new Group());
+    const shoes = [-1, 1].map((side) => avatar.root.getObjectByName(`player-boot-${side}`) as Mesh);
+    const pivots = [
+      avatar.root.getObjectByName('player-leg-pivot--1'),
+      avatar.root.getObjectByName('player-leg-pivot-1'),
+    ] as Group[];
+    const bounds = new Box3();
+    const phaseSamples = 64;
+    let maximumLift = 0;
+
+    for (let frame = 0; frame < phaseSamples; frame++) {
+      avatar.updateGroundMotion(0.1, LAND_AVATAR.motion.walkCycleDistance / phaseSamples, true);
+      avatar.root.updateMatrixWorld(true);
+      let supportingY = Infinity;
+      for (let index = 0; index < shoes.length; index++) {
+        const lowestY = bounds.setFromObject(shoes[index]!, true).min.y;
+        expect(lowestY).toBeGreaterThanOrEqual(-1e-6);
+        supportingY = Math.min(supportingY, lowestY);
+        maximumLift = Math.max(
+          maximumLift,
+          pivots[index]!.position.y - LAND_AVATAR.appearance.hip.y,
+        );
+      }
+      expect(supportingY).toBeCloseTo(0, 5);
+    }
+
+    expect(maximumLift).toBeLessThan(0.02);
+    avatar.updateGroundMotion(0.1, 0, false);
+    expect(pivots[0]!.position.y).toBe(LAND_AVATAR.appearance.hip.y);
+    expect(pivots[1]!.position.y).toBe(LAND_AVATAR.appearance.hip.y);
+    avatar.dispose();
   });
 
   it('起飞、悬停、滑翔与着陆姿势平滑切换，减少动态效果时复位', () => {
