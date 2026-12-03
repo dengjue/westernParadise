@@ -121,28 +121,21 @@ const APPEARANCE = Object.freeze({
     mouthY: -0.052,
     mouthZ: 0.028,
   }),
-  backHair: Object.freeze({
-    radiusScale: 0.72,
-    scaleY: 0.9,
-    scaleZ: 0.76,
-    offsetY: -0.01,
-    offsetZ: -0.035,
-  }),
-  hairCap: Object.freeze({ radiusScale: 1.04, centerYOffset: 0.015, thetaLength: 1.32 }),
-  hairFringe: Object.freeze({
-    halfWidth: 0.12,
-    edgeYScale: 0.4,
-    // 刘海轮廓用归一化二次曲线控制点组成；非对称的两束弧线减弱整齐锯齿感。
-    outline: Object.freeze([
-      Object.freeze({ controlX: -0.9, controlY: 0.62, endX: -0.16, endY: 0.56 }),
-      Object.freeze({ controlX: 0.48, controlY: 0.56, endX: 1, endY: 0.4 }),
-      Object.freeze({ controlX: 0.98, controlY: 0.25, endX: 0.62, endY: 0.26 }),
-      Object.freeze({ controlX: 0.28, controlY: 0.38, endX: -0.12, endY: 0.33 }),
-      Object.freeze({ controlX: -0.5, controlY: 0.18, endX: -0.72, endY: 0.25 }),
-      Object.freeze({ controlX: -0.98, controlY: 0.29, endX: -1, endY: 0.4 }),
+  hairCap: Object.freeze({
+    radiusScale: 1.04,
+    centerYOffset: 0.015,
+    foreheadTheta: 1.32,
+    bands: 7,
+    fitHeight: 0.05,
+    edgeClearance: 0.0045,
+    edgeTaper: 0.004,
+    sweepFullness: 0.005,
+    // 从前额起绕一圈等角取样，数值是相对额前基准的下落量（头部半径为 1）。
+    // 前额数值取自原侧扫刘海的下边缘；两侧先经鬓角、抬高绕耳，再落到略不对称的颈线。
+    rimDrop: Object.freeze([
+      0.014, 0.021, 0.084, 0.08, 0.005, 0.11, 0.24, 0.07, 0.3, 0.6, 0.77, 0.86, 0.91, 0.96, 0.98,
+      0.93, 0.9, 0.84, 0.75, 0.6, 0.29, 0.07, 0.24, 0.12, 0.005, 0.079, 0.127, 0.087,
     ]),
-    surfaceOffset: 0.004,
-    surfaceSubdivisions: 3,
   }),
   shoulder: Object.freeze({
     x: 0.24,

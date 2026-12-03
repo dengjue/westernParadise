@@ -133,8 +133,7 @@ describe('LandAvatar 程序化角色（规范 W2）', () => {
       'player-neck',
       'player-robe-collar-left',
       'player-robe-collar-right',
-      'player-hair-back',
-      'player-hair-fringe',
+      'player-hair',
       'player-ears',
       'player-eyes',
       'player-brows',
@@ -174,14 +173,6 @@ describe('LandAvatar 程序化角色（规范 W2）', () => {
     expect(head.position.y).toBeCloseTo(LAND_AVATAR.appearance.head.centerY);
     expect(head.geometry.boundingBox?.min.y).toBeCloseTo(-LAND_AVATAR.appearance.head.radius);
     expect(head.geometry.boundingBox?.max.y).toBeCloseTo(LAND_AVATAR.appearance.head.radius);
-    const hairCap = parts.get('player-hair') as Mesh;
-    hairCap.geometry.computeBoundingBox();
-    expect(hairCap.geometry.boundingBox?.min.y).toBeGreaterThan(0);
-    const fringe = parts.get('player-hair-fringe') as Mesh;
-    const fringePositions = fringe.geometry.getAttribute('position');
-    let lowestFringeY = Infinity;
-    let highestFringeY = -Infinity;
-    let maximumSurfaceOffsetError = 0;
     const eyesGeometry = (parts.get('player-eyes') as Mesh).geometry as SphereGeometry;
     expect(eyesGeometry.parameters.radius).toBe(appearance.face.eyeRadius);
     expect(eyesGeometry.parameters.widthSegments).toBe(appearance.face.eyeWidthSegments);
@@ -203,37 +194,6 @@ describe('LandAvatar 程序化角色（规范 W2）', () => {
     );
     expect(noseGeometry.boundingBox!.max.y - noseGeometry.boundingBox!.min.y).toBeCloseTo(
       appearance.face.noseHeight,
-    );
-    const backHair = parts.get('player-hair-back') as Mesh;
-    backHair.geometry.computeBoundingBox();
-    expect(
-      backHair.position.y + backHair.geometry.boundingBox!.min.y * backHair.scale.y,
-    ).toBeGreaterThan(appearance.head.centerY - appearance.head.radius);
-    const capRadius = appearance.head.radius * appearance.hairCap.radiusScale;
-    const capCenterY = appearance.head.centerY + appearance.hairCap.centerYOffset;
-    const capBottomY = capCenterY + capRadius * Math.cos(appearance.hairCap.thetaLength);
-    expect(fringePositions.count).toBeGreaterThan(500);
-    for (let index = 0; index < fringePositions.count; index++) {
-      const y = fringePositions.getY(index);
-      lowestFringeY = Math.min(lowestFringeY, y);
-      highestFringeY = Math.max(highestFringeY, y);
-      const x = fringePositions.getX(index);
-      const relativeY = y - capCenterY;
-      const capSurfaceSquared = capRadius ** 2 - x ** 2 - relativeY ** 2;
-      const expectedZ = Math.sqrt(capSurfaceSquared) + appearance.hairFringe.surfaceOffset;
-      maximumSurfaceOffsetError = Math.max(
-        maximumSurfaceOffsetError,
-        Math.abs(fringePositions.getZ(index) - expectedZ),
-      );
-      expect(capSurfaceSquared).toBeGreaterThan(0);
-    }
-    expect(maximumSurfaceOffsetError).toBeLessThan(0.00001);
-    expect(hairCap.position.y + hairCap.geometry.boundingBox!.min.y).toBeCloseTo(capBottomY, 6);
-    expect(capBottomY - lowestFringeY).toBeGreaterThan(0.015);
-    expect(highestFringeY).toBeGreaterThan(capBottomY);
-    expect(lowestFringeY).toBeGreaterThan(appearance.head.centerY + appearance.face.eyeY + 0.015);
-    expect(appearance.face.browY + appearance.face.browHeight / 2).toBeLessThan(
-      lowestFringeY - appearance.head.centerY,
     );
     expect((parts.get('player-thumb--1') as Mesh).geometry.type).toBe('CapsuleGeometry');
     const sleeve = parts.get('player-arm--1') as Mesh;
@@ -352,6 +312,84 @@ describe('LandAvatar 程序化角色（规范 W2）', () => {
     // 到达目标后不再转动（目标 3π/2 归一为 -π/2）。
     avatar.faceYaw(Math.PI / 2 + Math.PI, 0.1);
     expect(avatar.yaw).toBeCloseTo(-Math.PI / 2, 6);
+  });
+
+  it('短发从耳后贴住后脑，前额、耳廓和颈线仍然露出', () => {
+    const avatar = new LandAvatar(new Group());
+    avatar.root.updateMatrixWorld(true);
+    const scalp = avatar.root.getObjectByName('player-head') as Mesh;
+    const hair = avatar.root.getObjectByName('player-hair') as Mesh;
+    const ears = avatar.root.getObjectByName('player-ears') as Mesh;
+    const { head, hairCap, face } = LAND_AVATAR.appearance;
+    const radius = head.radius * hairCap.radiusScale;
+    const centerY = head.centerY + hairCap.centerYOffset;
+    expect(new Box3().setFromObject(hair, true).max.y).toBeCloseTo(centerY + radius, 6);
+    const visible = (angle: number, y: number) =>
+      sectionRay(angle, y).intersectObjects([hair, scalp, ears], false)[0]?.object;
+    const forehead = centerY + radius * Math.cos(hairCap.foreheadTheta);
+    expect(visible(0, forehead + 0.008)).toBe(hair);
+    expect(visible(0, forehead - 0.008)).toBe(scalp);
+    expect(visible(Math.PI, head.centerY - head.radius * 0.78)).toBe(scalp);
+    for (const side of [-1, 1]) {
+      expect(visible((side * Math.PI) / 2, head.centerY)).toBe(ears);
+      expect(visible((side * Math.PI) / 2, head.centerY + face.earRadius + 0.002)).toBe(scalp);
+      // 射向实际三角面：发片既不能被头模吞进去，也不能只靠悬在后面的色块遮住头皮。
+      for (const degrees of [120, 135, 150, 165, 180]) {
+        for (const height of [-0.2, 0, 0.16, 0.34]) {
+          const ray = sectionRay(
+            (side * degrees * Math.PI) / 180,
+            head.centerY + height * head.radius,
+          );
+          const skinHit = ray.intersectObject(scalp, false)[0]!;
+          const hairHit = ray.intersectObject(hair, false)[0];
+          expect(hairHit, `耳后 ${degrees}°、高度 ${height}`).toBeDefined();
+          const gap = skinHit.distance - hairHit!.distance;
+          expect(gap).toBeGreaterThan(0);
+          expect(gap).toBeLessThan(0.02);
+        }
+      }
+    }
+    avatar.dispose();
+  });
+
+  it('正脸可见侧扫刘海的两道错落弧线，眉和眼均在发际以外', () => {
+    const avatar = new LandAvatar(new Group());
+    avatar.root.updateMatrixWorld(true);
+    const hair = avatar.root.getObjectByName('player-hair') as Mesh;
+    const head = avatar.root.getObjectByName('player-head') as Mesh;
+    const { face } = LAND_AVATAR.appearance;
+    const edgeAt = (angle: number) => {
+      let lo = head.position.y,
+        hi = head.position.y + LAND_AVATAR.headRadius / 2;
+      for (let i = 0; i < 12; i++) {
+        const mid = (lo + hi) / 2;
+        if (sectionRay(angle, mid).intersectObjects([head, hair], false)[0]?.object === hair)
+          hi = mid;
+        else lo = mid;
+      }
+      return hi;
+    };
+    const left = edgeAt(-Math.PI / 7),
+      right = edgeAt(Math.PI / 6),
+      center = edgeAt(0);
+    expect(left).toBeLessThan(right - 0.001);
+    expect(center - left).toBeGreaterThan(0.01);
+    expect(center - right).toBeGreaterThan(0.004);
+    expect(left).toBeGreaterThan(head.position.y + face.browY + face.browHeight / 2);
+    for (const [name, y] of [
+      ['player-eyes', face.eyeY],
+      ['player-brows', face.browY],
+    ] as const) {
+      const feature = avatar.root.getObjectByName(name) as Mesh;
+      for (const side of [-1, 1]) {
+        const ray = new Raycaster(
+          new Vector3(side * face.eyeSpacing, head.position.y + y, 1),
+          new Vector3(0, 0, -1),
+        );
+        expect(ray.intersectObjects([head, hair, feature], false)[0]?.object).toBe(feature);
+      }
+    }
+    avatar.dispose();
   });
 
   it('袍身从腰到摆渐宽，左右后褶在腰线消退，下摆留在原碰撞宽度内', () => {

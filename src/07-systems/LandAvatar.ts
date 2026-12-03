@@ -17,6 +17,7 @@ import {
 } from 'three';
 import type { Material, Object3D, Vector3 } from 'three';
 import { LAND_AVATAR, LAND_FLIGHT, companionColor } from '@/01-shared';
+import { createLandHairGeometry } from './landHairGeometry';
 import { createLandShoeGeometry } from './landShoeGeometry';
 import { shortestAngle } from './turn';
 
@@ -437,102 +438,16 @@ export class LandAvatar {
       add(new Mesh(surfaceGeometry, robeFold), panel.name);
     }
 
-    const headProfile = MODEL.head.profile.map(({ radiusScale, heightScale }) => ({
-      radius: MODEL.head.radius * radiusScale,
-      y: MODEL.head.radius * heightScale,
-    }));
-    const head = new Mesh(
-      new LatheGeometry(
-        headProfile.map(({ radius, y }) => new Vector2(radius, y)),
-        MODEL.head.radialSegments,
-      ),
-      skin,
+    const headProfile = MODEL.head.profile.map(
+      ({ radiusScale, heightScale }) =>
+        new Vector2(MODEL.head.radius * radiusScale, MODEL.head.radius * heightScale),
     );
+    const head = new Mesh(new LatheGeometry(headProfile, MODEL.head.radialSegments), skin);
     head.position.y = MODEL.head.centerY;
     add(head, 'player-head');
-    const hair = new Mesh(
-      new SphereGeometry(
-        MODEL.head.radius * MODEL.hairCap.radiusScale,
-        12,
-        7,
-        0,
-        FULL_TURN,
-        0,
-        MODEL.hairCap.thetaLength,
-      ),
-      hairMaterial,
-    );
+    const hair = new Mesh(createLandHairGeometry(headProfile), hairMaterial);
     hair.position.y = MODEL.head.centerY + MODEL.hairCap.centerYOffset;
     add(hair, 'player-hair');
-    const fringeShape = new Shape();
-    const fringe = MODEL.hairFringe;
-    fringeShape.moveTo(
-      -fringe.halfWidth,
-      MODEL.head.centerY + MODEL.head.radius * fringe.edgeYScale,
-    );
-    for (const { controlX, controlY, endX, endY } of fringe.outline) {
-      fringeShape.quadraticCurveTo(
-        fringe.halfWidth * controlX,
-        MODEL.head.centerY + MODEL.head.radius * controlY,
-        fringe.halfWidth * endX,
-        MODEL.head.centerY + MODEL.head.radius * endY,
-      );
-    }
-    fringeShape.closePath();
-    const fringeShapeGeometry = new ShapeGeometry(fringeShape);
-    const shapePositions = fringeShapeGeometry.getAttribute('position');
-    const shapeIndex = fringeShapeGeometry.getIndex();
-    type FringePoint = [number, number];
-    type FringeTriangle = [FringePoint, FringePoint, FringePoint];
-    const pointAt = (index: number): FringePoint => {
-      const vertexIndex = shapeIndex?.getX(index) ?? index;
-      return [shapePositions.getX(vertexIndex), shapePositions.getY(vertexIndex)];
-    };
-    let triangles: FringeTriangle[] = [];
-    for (let index = 0; index < (shapeIndex?.count ?? shapePositions.count); index += 3)
-      triangles.push([pointAt(index), pointAt(index + 1), pointAt(index + 2)]);
-    // 球面上的稀疏平面三角形会被发帽本体遮住中段；细分后再投影到曲面，避免肤色断缝。
-    for (let level = 0; level < MODEL.hairFringe.surfaceSubdivisions; level++) {
-      const refined: FringeTriangle[] = [];
-      const midpoint = (start: FringePoint, end: FringePoint): FringePoint => [
-        (start[0] + end[0]) / 2,
-        (start[1] + end[1]) / 2,
-      ];
-      for (const [a, b, c] of triangles) {
-        const ab = midpoint(a, b);
-        const bc = midpoint(b, c);
-        const ca = midpoint(c, a);
-        refined.push([a, ab, ca], [ab, b, bc], [ca, bc, c], [ab, bc, ca]);
-      }
-      triangles = refined;
-    }
-    const capRadius = MODEL.head.radius * MODEL.hairCap.radiusScale;
-    const capCenterY = MODEL.head.centerY + MODEL.hairCap.centerYOffset;
-    const fringeVertices = new Float32Array(triangles.length * 9);
-    let vertexOffset = 0;
-    for (const triangle of triangles) {
-      for (const [x, y] of triangle) {
-        const relativeY = y - capCenterY;
-        fringeVertices[vertexOffset++] = x;
-        fringeVertices[vertexOffset++] = y;
-        fringeVertices[vertexOffset++] =
-          Math.sqrt(Math.max(capRadius * capRadius - x * x - relativeY * relativeY, 0)) +
-          MODEL.hairFringe.surfaceOffset;
-      }
-    }
-    fringeShapeGeometry.dispose();
-    const fringeGeometry = new BufferGeometry();
-    fringeGeometry.setAttribute('position', new Float32BufferAttribute(fringeVertices, 3));
-    fringeGeometry.computeVertexNormals();
-    add(new Mesh(fringeGeometry, hairMaterial), 'player-hair-fringe');
-    const hairBack = new Mesh(
-      new SphereGeometry(MODEL.head.radius * MODEL.backHair.radiusScale, 10, 7),
-      hairMaterial,
-    );
-    hairBack.scale.set(1, MODEL.backHair.scaleY, MODEL.backHair.scaleZ);
-    hairBack.position.set(0, MODEL.head.centerY + MODEL.backHair.offsetY, MODEL.backHair.offsetZ);
-    add(hairBack, 'player-hair-back');
-
     const earGeometry = new SphereGeometry(1, 7, 5);
     earGeometry.scale(
       MODEL.face.earRadius * MODEL.face.earWidthScale,
