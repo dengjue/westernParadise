@@ -6,6 +6,7 @@ import {
   Group,
   InstancedMesh,
   LatheGeometry,
+  MathUtils,
   Matrix4,
   Mesh,
   MeshStandardMaterial,
@@ -19,6 +20,7 @@ import {
   createLandCollarGeometry,
   createLandRobeGeometry,
   createLandSleeveGeometry,
+  SLEEVE_POSE,
 } from './landRobeGeometry';
 import { createLandShoeGeometry } from './landShoeGeometry';
 import { shortestAngle } from './turn';
@@ -55,7 +57,13 @@ export class LandAvatar {
   private readonly armPivots: Group[] = [];
   private readonly legPivots: Group[] = [];
   private readonly robeWeights: number[] | undefined;
-  private readonly sleeveWeights: (number[] | undefined)[];
+  private readonly cuffs: {
+    side: number;
+    weights: number[] | undefined;
+    wrist: Object3D | undefined;
+    thumb: Object3D | undefined;
+  }[];
+  private gatheredWeight = -1;
   private readonly ownsVisual: boolean;
   private yawRad = 0;
   private idlePhase = 0;
@@ -79,14 +87,16 @@ export class LandAvatar {
       return part instanceof Mesh ? part.morphTargetInfluences : undefined;
     };
     this.robeWeights = weights('player-body');
-    this.sleeveWeights = [-1, 1].map((side) => weights(`player-arm-${side}`));
-    if (sharedRoot) {
-      this.bindMotionParts(sharedRoot);
-      this.resetFlightMotion();
-      this.resetGroundMotion();
-    } else {
-      this.root.visible = false;
-    }
+    this.cuffs = [-1, 1].map((side) => ({
+      side,
+      weights: weights(`player-arm-${side}`),
+      wrist: this.root.getObjectByName(`player-wrist-${side}`),
+      thumb: this.root.getObjectByName(`player-thumb-${side}`),
+    }));
+    if (sharedRoot) this.bindMotionParts(sharedRoot);
+    else this.root.visible = false;
+    this.resetFlightMotion();
+    this.resetGroundMotion();
     parent.add(this.root);
   }
 
@@ -193,7 +203,6 @@ export class LandAvatar {
       const leg = this.legPivots[index]!;
       leg.rotation.x = side * gait * motion.legSwing;
       leg.position.y = MODEL.hip.y + walkingFootClearance(leg.rotation.x);
-      this.armPivots[index]!.rotation.x = -side * gait * motion.armSwing;
     }
     const idleWeight = 1 - this.walkBlend;
     this.upperBody.position.y =
@@ -214,7 +223,7 @@ export class LandAvatar {
     enabled: boolean,
   ): void {
     if (!enabled) {
-      this.resetFlightMotion();
+      this.resetFlightMotion(mode === 'ground');
       return;
     }
     const motion = LAND_AVATAR.motion;
@@ -267,14 +276,17 @@ export class LandAvatar {
       verticalLean +
       this.landingBlend * flight.landingBodyPitch;
     this.flightLowering = this.landingBlend * flight.landingLowering;
+    this.setGatheredHands(1 - this.flightBlend);
     if (mode !== 'ground') this.setHemStep(0);
     this.upperBody.position.y = this.flightLowering === 0 ? 0 : -this.flightLowering;
     for (let index = 0; index < this.armPivots.length; index++) {
       const side = index === 0 ? -1 : 1;
       this.armPivots[index]!.rotation.x = armPitch;
       this.armPivots[index]!.rotation.z = side * armSpread;
-      const sleeve = this.sleeveWeights[index];
-      if (sleeve) sleeve[0] = Math.min(1, armSpread / flight.glideArmSpread);
+      const sleeve = this.cuffs[index]!.weights;
+      if (sleeve)
+        sleeve[SLEEVE_POSE.lifted] =
+          this.flightBlend * Math.min(1, armSpread / flight.glideArmSpread);
       this.legPivots[index]!.rotation.x = legPitch;
       this.legPivots[index]!.position.y = MODEL.hip.y;
     }
@@ -289,11 +301,10 @@ export class LandAvatar {
     for (let index = 0; index < this.legPivots.length; index++) {
       this.legPivots[index]!.rotation.x = 0;
       this.legPivots[index]!.position.y = MODEL.hip.y;
-      this.armPivots[index]!.rotation.x = 0;
     }
   }
 
-  private resetFlightMotion(): void {
+  private resetFlightMotion(onGround = true): void {
     this.flightBlend = 0;
     this.flightCruiseBlend = 0;
     this.takeoffBlend = 0;
@@ -303,12 +314,42 @@ export class LandAvatar {
     this.flightLowering = 0;
     this.upperBody.rotation.x = 0;
     this.upperBody.position.y = 0;
+    this.setGatheredHands(onGround ? 1 : 0);
     for (let index = 0; index < this.armPivots.length; index++) {
+      this.armPivots[index]!.rotation.x = 0;
       this.armPivots[index]!.rotation.z = 0;
-      const sleeve = this.sleeveWeights[index];
-      if (sleeve) sleeve[0] = 0;
+      const sleeve = this.cuffs[index]!.weights;
+      if (sleeve) sleeve[SLEEVE_POSE.lifted] = 0;
       this.legPivots[index]!.rotation.x = 0;
       this.legPivots[index]!.position.y = MODEL.hip.y;
+    }
+  }
+
+  /** 地面始终低位持手，只有起降才沿原飞行混合展开或收回；袖口和掌指同步。 */
+  private setGatheredHands(weight: number): void {
+    if (weight === this.gatheredWeight) return;
+    this.gatheredWeight = weight;
+    const hand = MODEL.hand,
+      pose = hand.gathered;
+    const passing = 2 * weight * (1 - weight);
+    for (const { side, wrist, thumb, weights } of this.cuffs) {
+      if (!wrist) continue;
+      wrist.position.set(
+        side * MathUtils.lerp(hand.palmX, pose.x - MODEL.shoulder.x, weight),
+        MathUtils.lerp(hand.palmY, pose.y + side * pose.rise - MODEL.shoulder.y, weight),
+        MathUtils.lerp(hand.palmZ, pose.z - side * pose.stagger, weight) +
+          2 * passing * pose.openingRoom,
+      );
+      wrist.rotation.set(pose.tilt * weight, 0, -side * pose.turn * weight);
+      wrist.scale.z = MathUtils.lerp(1, pose.palmThickness, weight);
+      if (thumb) {
+        thumb.position.x = side * MathUtils.lerp(hand.thumbX, pose.tuckedThumbX, weight);
+        thumb.rotation.z = -side * MathUtils.lerp(Math.PI / 2, pose.thumbAngle, weight);
+      }
+      if (weights) {
+        weights[SLEEVE_POSE.gathered] = weight * weight;
+        weights[SLEEVE_POSE.passing] = passing;
+      }
     }
   }
 
@@ -456,7 +497,7 @@ export class LandAvatar {
     mouth.position.set(0, MODEL.face.mouthY, MODEL.face.mouthZ);
     add(mouth, 'player-mouth', face);
 
-    // 肩部与髋部各自作为旋转枢轴，供步行时手臂与双腿自然交替摆动。
+    // 肩枢轴负责空中展臂，地面持手由腕和袖片共同表现；髋枢轴仍驱动步态。
     const sleeveGeometry = createLandSleeveGeometry();
     const handGeometry = new SphereGeometry(1, 8, 6);
     handGeometry.scale(
@@ -483,17 +524,19 @@ export class LandAvatar {
       const sleeve = new Mesh(sleeveGeometry, robeMaterial);
       sleeve.scale.x = side;
       add(sleeve, `player-arm-${side}`, arm);
+      const wrist = new Group();
+      wrist.name = `player-wrist-${side}`;
+      arm.add(wrist);
       const hand = new Mesh(handGeometry, skin);
-      hand.position.set(side * MODEL.hand.palmX, MODEL.hand.palmY, MODEL.hand.palmZ);
-      add(hand, `player-hand-${side}`, arm);
+      add(hand, `player-hand-${side}`, wrist);
       const thumb = new Mesh(thumbGeometry, skin);
       thumb.rotation.z = -side * (Math.PI / 2);
       thumb.position.set(
-        side * (MODEL.hand.palmX + MODEL.hand.thumbX),
-        MODEL.hand.thumbY,
-        MODEL.hand.palmZ + MODEL.hand.thumbZ,
+        side * MODEL.hand.thumbX,
+        MODEL.hand.thumbY - MODEL.hand.palmY,
+        MODEL.hand.thumbZ,
       );
-      add(thumb, `player-thumb-${side}`, arm);
+      add(thumb, `player-thumb-${side}`, wrist);
 
       const leg = new Group();
       leg.position.set(side * MODEL.hip.x, MODEL.hip.y, 0);

@@ -350,16 +350,16 @@ describe('LandAvatar 程序化角色（规范 W2）', () => {
     avatar.dispose();
   });
 
-  it('袖前齐腕、后片低垂；展臂时袖底仍有横宽，手从上沿露出', () => {
+  it('空中放手与展臂时袖底仍有横宽，手从上沿露出', () => {
     const avatar = new LandAvatar(new Group());
     const body = avatar.root.getObjectByName('player-body') as Mesh;
-    for (const flying of [false, true, false]) {
+    for (const animated of [false, true]) {
       avatar.updateFlightMotion(
         1,
-        flying ? 'glide' : 'ground',
-        flying ? LAND_FLIGHT.horizontalSpeed : 0,
+        'glide',
+        animated ? LAND_FLIGHT.horizontalSpeed : 0,
         0,
-        flying,
+        animated,
       );
       avatar.root.updateMatrixWorld(true);
       for (const side of [-1, 1]) {
@@ -382,6 +382,83 @@ describe('LandAvatar 程序化角色（规范 W2）', () => {
         expect(fromFront.intersectObjects([sleeve, hand, body], false)[0]?.object).toBe(hand);
       }
     }
+    avatar.dispose();
+  });
+
+  it('海青双手低叠在腹前，走满一周期、转向和停步时相对躯干都不摆动', () => {
+    const avatar = new LandAvatar(new Group());
+    const upper = avatar.root.getObjectByName('player-upper-body')!;
+    const parts = (name: string) =>
+      [-1, 1].map((s) => avatar.root.getObjectByName(`player-${name}-${s}`) as Mesh);
+    const hands = parts('hand'),
+      sleeves = parts('arm'),
+      thumbs = parts('thumb');
+    const relative = (mesh: Mesh) => upper.worldToLocal(mesh.getWorldPosition(new Vector3()));
+    const start = hands.map(relative);
+    for (const p of start) {
+      expect(Math.abs(p.x)).toBeLessThan(0.035);
+      expect(p.y).toBeGreaterThan(1.04);
+      expect(p.y).toBeLessThan(1.15);
+      expect(p.z).toBeGreaterThan(0.22);
+    }
+    expect(Math.abs(start[0]!.y - start[1]!.y)).toBeGreaterThan(0.01);
+    expect(start[0]!.distanceTo(start[1]!)).toBeLessThan(0.07);
+    // 在腹前检查第一层可见表面：两道袖口中间露出少量手指，不可把手藏没或露成两团拳头。
+    const body = avatar.root.getObjectByName('player-body') as Mesh;
+    const skin = [...hands, ...thumbs],
+      visible = new Box3();
+    avatar.root.updateMatrixWorld(true);
+    for (let x = -0.13; x <= 0.13; x += 0.008)
+      for (let y = 1.01; y <= 1.18; y += 0.008) {
+        const ray = new Raycaster(new Vector3(x, y, 1), new Vector3(0, 0, -1));
+        const hit = ray.intersectObjects([body, ...sleeves, ...skin], false)[0]!;
+        if (skin.includes(hit.object as Mesh)) visible.expandByPoint(hit.point);
+      }
+    expect(visible.max.x - visible.min.x).toBeGreaterThan(0.012);
+    expect(visible.max.x - visible.min.x).toBeLessThan(0.05);
+    expect(visible.max.y - visible.min.y).toBeLessThan(0.075);
+    const step = LAND_AVATAR.motion.walkCycleDistance / 64;
+    for (let i = 0; i < 80; i++) {
+      avatar.updateGroundMotion(step / LAND_AVATAR.walkSpeed, i < 64 ? step : 0, true);
+      avatar.faceYaw(Math.PI / 2, step / LAND_AVATAR.walkSpeed);
+      hands.forEach((hand, j) => expect(relative(hand).distanceTo(start[j]!)).toBeLessThan(1e-6));
+    }
+    avatar.dispose();
+  });
+
+  it('从持手到起飞再收回，掌指的回程绕过袍面', () => {
+    const avatar = new LandAvatar(new Group());
+    const skin = ['player-hand-1', 'player-thumb-1', 'player-hand--1', 'player-thumb--1'].map(
+      (name) => avatar.root.getObjectByName(name) as Mesh,
+    );
+    const robe = avatar.root.getObjectByName('player-body') as Mesh;
+    const start = skin[0]!.getWorldPosition(new Vector3());
+    const p = new Vector3(),
+      ray = new Raycaster(new Vector3(), new Vector3(0, 0, -1));
+    let clearance = Infinity;
+    for (const mode of ['takeoff', 'glide', 'landing', 'ground'] as const) {
+      for (let i = 0; i < 30; i++) {
+        avatar.updateFlightMotion(
+          1 / 30,
+          mode,
+          mode === 'glide' ? LAND_FLIGHT.horizontalSpeed : 0,
+          0,
+          true,
+        );
+        avatar.root.updateMatrixWorld(true);
+        for (const mesh of skin)
+          for (let k = 0; k < mesh.geometry.getAttribute('position').count; k += 5) {
+            mesh.localToWorld(mesh.getVertexPosition(k, p));
+            ray.ray.origin.set(p.x, p.y, 1);
+            const hit = ray.intersectObject(robe, false)[0];
+            if (hit) clearance = Math.min(clearance, p.z - hit.point.z);
+          }
+      }
+      if (mode === 'glide') expect(skin[0]!.getWorldPosition(p).x).toBeGreaterThan(0.45);
+    }
+    expect(Number.isFinite(clearance)).toBe(true);
+    expect(clearance).toBeGreaterThan(0);
+    expect(skin[0]!.getWorldPosition(p).distanceTo(start)).toBeLessThan(0.001);
     avatar.dispose();
   });
 
@@ -497,7 +574,7 @@ describe('LandAvatar 程序化角色（规范 W2）', () => {
     const leftLegSwing = leftLeg.rotation.x;
     expect(leftLegSwing).not.toBe(0);
     expect(rightLeg.rotation.x).toBeCloseTo(-leftLegSwing, 6);
-    expect(leftArm.rotation.x * leftLegSwing).toBeLessThan(0);
+    expect(leftArm.rotation.x).toBe(0);
     expect(pivot(coarseFrame, 'player-leg-pivot--1').rotation.x).toBeCloseTo(leftLegSwing, 6);
 
     fineFrames.updateGroundMotion(1.2, 0, true);

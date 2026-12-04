@@ -4,6 +4,8 @@ import { LAND_AVATAR } from '@/01-shared';
 const { torso, robe, shoulder, hip } = LAND_AVATAR.appearance;
 const hem = torso.profile[0]!.y;
 const fullTurn = 2 * Math.PI;
+/** 宽袖网格的三个形态与构造时的控制片顺序对应。 */
+export const SLEEVE_POSE = Object.freeze({ lifted: 0, gathered: 1, passing: 2 });
 
 /** 各水平环共用顶点，缝合首尾；袖子按从肩到手的次序裁，要反转绕序。 */
 function ringIndices(columns: number, rows: number, descending = false): number[] {
@@ -176,6 +178,8 @@ export function createLandCollarGeometry(shell: BufferGeometry, over: boolean): 
 export function createLandSleeveGeometry(): BufferGeometry {
   const points: number[] = [],
     lifted: number[] = [],
+    gathered: number[] = [],
+    passing: number[] = [],
     tones: number[] = [];
   const spread = LAND_AVATAR.motion.flight.glideArmSpread;
   const profile = shoulder.sleeveProfile,
@@ -185,7 +189,8 @@ export function createLandSleeveGeometry(): BufferGeometry {
       const angle = (fullTurn * col) / shoulder.sleeveColumns;
       const front = Math.cos(angle);
       // 腕前近乎齐口，背腕半圈有一段完整的袖底；不能把整幅布收成一个尖端。
-      const drop = ring.drop * MathUtils.smoothstep((1 - front) / 2, 0, shoulder.fullDropAt);
+      const fall = MathUtils.smoothstep((1 - front) / 2, 0, shoulder.fullDropAt);
+      const drop = ring.drop * fall;
       const crease = (ring.drop / maxDrop) * ((1 - Math.cos(3 * angle)) / 2) ** 2;
       const pleat = shoulder.foldInset * crease;
       const across = (ring.width - pleat) * Math.sin(angle),
@@ -199,10 +204,54 @@ export function createLandSleeveGeometry(): BufferGeometry {
       // 同时放平袖底横边：手臂抬起时，袖底不是指向地面的一个尖角。
       const hanging = drop + shoulder.cuffLeveling * (drop / maxDrop) * across * Math.sin(spread);
       lifted.push(x - hanging * Math.sin(spread), ring.y - hanging * Math.cos(spread), z);
+      const hold = ring.gathered;
+      if (hold === null) {
+        gathered.push(x, ring.y - drop, z);
+        passing.push(x, ring.y - drop, z);
+      } else {
+        // 屈肘后截面朝向腹前；袖口的宽边随前臂转，余下的布长仍沿重力落向两侧。
+        // 腕下松布在肘和袖口之间弯出一道横褶，到袖口上沿与袖底消退。
+        const fold =
+          shoulder.gatheredFold *
+          Math.sin(Math.PI * fall) *
+          Math.sin(fullTurn * fall - hold.turn) *
+          Math.sin(hold.bend);
+        const a = (hold.width - pleat + fold) * Math.sin(angle);
+        const b = (hold.depth - pleat) * front;
+        const sin = Math.sin(hold.turn),
+          cos = Math.cos(hold.turn);
+        const horizontal = b * Math.cos(hold.bend);
+        const reach = MathUtils.clamp(
+          -hold.x / (shoulder.x - LAND_AVATAR.appearance.hand.gathered.x),
+          0,
+          1,
+        );
+        // 肘下余布贴着身侧回落，只有靠近中线的袖口下端向外分开，避免两袖下摆比肘更鼓。
+        const sweep = MathUtils.lerp(
+          -shoulder.gatheredElbowTuck,
+          shoulder.gatheredFallOut,
+          reach * reach,
+        );
+        const gx = hold.x + a * cos - horizontal * sin + drop * fall * sweep;
+        const gy =
+          hold.y +
+          b * Math.sin(hold.bend) -
+          drop * (1 - shoulder.gatheredHemRound * Math.sin(angle) ** 2);
+        const gz = hold.z + a * sin + horizontal * cos;
+        gathered.push(gx, gy, gz);
+        // 二次曲线的中间控制片：袖根留在肩上，越靠腕越随手向前绕，避免落地收手时切穿腹部。
+        passing.push(
+          (x + gx) / 2,
+          (ring.y - drop + gy) / 2,
+          (z + gz) / 2 + 2 * LAND_AVATAR.appearance.hand.gathered.openingRoom * Math.sin(hold.bend),
+        );
+      }
     }
   }
   const surface = clothSurface(points, ringIndices(shoulder.sleeveColumns, profile.length, true), [
     lifted,
+    gathered,
+    passing,
   ]);
   surface.setAttribute('color', new Float32BufferAttribute(tones, 3));
   return surface;

@@ -219,7 +219,8 @@ describe('courtyard remote players', () => {
     const templateSleeve = template.root.getObjectByName('player-arm--1') as Mesh;
     expect(sleeve.geometry).toBe(templateSleeve.geometry);
     expect(sleeve.morphTargetInfluences![0]).toBeGreaterThan(0);
-    expect(templateSleeve.morphTargetInfluences).toEqual([0]);
+    expect(sleeve.morphTargetInfluences![1]).toBeLessThan(0.01);
+    expect(templateSleeve.morphTargetInfluences).toEqual([0, 1, 0]);
     const stoppedAt = flightSnapshotAt + MULTIPLAYER.tickMs + 1000;
     remote.update(stoppedAt);
     const settledAt = stoppedAt + 250;
@@ -253,6 +254,8 @@ describe('courtyard remote players', () => {
     const model = scene.getObjectByName('remote-player-1') as Group;
     const arm = model.getObjectByName('player-arm-pivot--1') as Group;
     const leg = model.getObjectByName('player-leg-pivot--1') as Group;
+    const wrist = model.getObjectByName('player-wrist--1')!;
+    const held = wrist.position.clone();
     const flying = {
       ...player,
       flying: true as const,
@@ -266,6 +269,9 @@ describe('courtyard remote players', () => {
     expect(arm.rotation.x).toBe(0);
     expect(arm.rotation.z).toBe(0);
     expect(leg.rotation.x).toBe(0);
+    expect(wrist.position.distanceTo(held)).toBeGreaterThan(0.2);
+    remote.apply({ type: 'snapshot', tick: 3, changed: [player], removed: [] }, 1100);
+    expect(wrist.position.distanceTo(held)).toBeLessThan(1e-6);
     remote.dispose();
     template.dispose();
   });

@@ -97,6 +97,9 @@ export class CourtyardRemotePlayers {
         remote.origin.copy(remote.model.position);
         remote.startYaw = remote.model.rotation.y;
         remote.yawDelta = shortestAngle(remote.targetYaw - remote.startYaw);
+        if (this.reducedMotion && !!remote.target.flying !== !!target.flying) {
+          remote.avatar?.updateFlightMotion(0, target.flying ? 'glide' : 'ground', 0, 0, false);
+        }
         remote.target = target;
         remote.startedAt = now;
         if (this.reducedMotion) setPose(remote.model, target, remote.targetYaw);
@@ -104,6 +107,7 @@ export class CourtyardRemotePlayers {
       }
       const model = this.template.clone();
       const avatar = LandAvatar.fromClone(this.group, model);
+      if (this.reducedMotion && target.flying) avatar?.updateFlightMotion(0, 'glide', 0, 0, false);
       const body = this.roomColors ? model.getObjectByName('player-body') : null;
       const cloth = body instanceof Mesh ? body.material : undefined;
       let coat: MeshStandardMaterial | undefined;

@@ -3,6 +3,19 @@ function collarStation(innerArc: number, innerY: number, outerArc: number, outer
   return Object.freeze({ innerArc, innerY, outerArc, outerY });
 }
 
+/** 持手时的同一圈袖片：肩部局部坐标、截面半宽/深、向内转角和屈肘角。 */
+function gatheredRing(
+  x: number,
+  y: number,
+  z: number,
+  width: number,
+  depth: number,
+  turn: number,
+  bend: number,
+) {
+  return Object.freeze({ x, y, z, width, depth, turn, bend });
+}
+
 const APPEARANCE = Object.freeze({
   bodyColor: 0x37465f,
   headColor: 0xd4b894,
@@ -147,17 +160,85 @@ const APPEARANCE = Object.freeze({
     facingShade: 0.66,
     fullDropAt: 0.66,
     cuffLeveling: 0.86,
+    gatheredFallOut: 0.39, // 手靠近中线，长袖的下缘则沿腹侧向外垂落。
+    gatheredFold: 0.022,
+    gatheredElbowTuck: 0.13,
+    gatheredHemRound: 0.13,
     // 前缘随腕，后缘多出的布长为 drop。肩部往身侧搭接，袖底自然垂到大腿旁。
     // 截面以模型 +X 侧起稿，另一侧镜像同一片网格。
     sleeveProfile: Object.freeze([
-      Object.freeze({ y: 0.097, x: -0.104, z: 0, width: 0.034, depth: 0.04, drop: 0 }),
-      Object.freeze({ y: 0.06, x: -0.068, z: 0, width: 0.092, depth: 0.098, drop: 0 }),
-      Object.freeze({ y: -0.025, x: -0.03, z: -0.004, width: 0.122, depth: 0.123, drop: 0.014 }),
-      Object.freeze({ y: -0.14, x: -0.006, z: -0.013, width: 0.137, depth: 0.137, drop: 0.18 }),
-      Object.freeze({ y: -0.255, x: 0.01, z: -0.027, width: 0.149, depth: 0.143, drop: 0.305 }),
-      Object.freeze({ y: -0.342, x: 0.018, z: -0.042, width: 0.15, depth: 0.137, drop: 0.378 }),
-      Object.freeze({ y: -0.38, x: 0.02, z: -0.061, width: 0.144, depth: 0.123, drop: 0.401 }),
-      Object.freeze({ y: -0.376, x: 0.02, z: -0.061, width: 0.138, depth: 0.117, drop: 0.397 }),
+      Object.freeze({
+        y: 0.097,
+        x: -0.104,
+        z: 0,
+        width: 0.034,
+        depth: 0.04,
+        drop: 0,
+        gathered: null,
+      }),
+      Object.freeze({
+        y: 0.06,
+        x: -0.068,
+        z: 0,
+        width: 0.092,
+        depth: 0.098,
+        drop: 0,
+        gathered: null,
+      }),
+      Object.freeze({
+        y: -0.025,
+        x: -0.03,
+        z: -0.004,
+        width: 0.122,
+        depth: 0.123,
+        drop: 0.014,
+        gathered: null,
+      }),
+      Object.freeze({
+        y: -0.14,
+        x: -0.006,
+        z: -0.013,
+        width: 0.137,
+        depth: 0.137,
+        drop: 0.18,
+        gathered: gatheredRing(-0.006, -0.135, 0.026, 0.122, 0.112, 0.16, 0.31),
+      }),
+      Object.freeze({
+        y: -0.255,
+        x: 0.01,
+        z: -0.027,
+        width: 0.149,
+        depth: 0.143,
+        drop: 0.305,
+        gathered: gatheredRing(0.011, -0.237, 0.108, 0.12, 0.092, 0.53, 0.9),
+      }),
+      Object.freeze({
+        y: -0.342,
+        x: 0.018,
+        z: -0.042,
+        width: 0.15,
+        depth: 0.137,
+        drop: 0.378,
+        gathered: gatheredRing(-0.082, -0.254, 0.212, 0.095, 0.068, 1.06, 1.48),
+      }),
+      Object.freeze({
+        y: -0.38,
+        x: 0.02,
+        z: -0.061,
+        width: 0.144,
+        depth: 0.123,
+        drop: 0.401,
+        gathered: gatheredRing(-0.229, -0.254, 0.282, 0.075, 0.055, 1.47, 1.55),
+      }),
+      Object.freeze({
+        y: -0.376,
+        x: 0.02,
+        z: -0.061,
+        width: 0.138,
+        depth: 0.117,
+        drop: 0.397,
+        gathered: gatheredRing(-0.225, -0.254, 0.28, 0.071, 0.051, 1.47, 1.55),
+      }),
     ]),
   }),
   hip: Object.freeze({
@@ -217,6 +298,20 @@ const APPEARANCE = Object.freeze({
     thumbX: 0.038,
     thumbY: -0.385,
     thumbZ: 0.006,
+    // 腹前手心在角色坐标中的位置；上下、前后各错开少许，两掌横放在袖口之间。
+    gathered: Object.freeze({
+      x: 0.015,
+      y: 1.09,
+      z: 0.253,
+      rise: 0.015,
+      stagger: 0.009,
+      turn: 1.4,
+      tilt: 1.29,
+      palmThickness: 0.72,
+      tuckedThumbX: 0.014,
+      thumbAngle: 0.38,
+      openingRoom: 0.11, // 掌和袖口由腹前向两侧打开时，中途向前绕开袍身。
+    }),
   }),
 });
 
@@ -234,9 +329,8 @@ export const LAND_AVATAR = Object.freeze({
   motion: Object.freeze({
     /** 完整左右步态周期对应的实际行进距离；相位按位移而非帧时间推进。 */
     walkCycleDistance: 1.25,
-    /** 行走时四肢最大摆幅（弧度），控制在舒缓散步范围。 */
+    /** 海青游历只让双腿随步相摆动，单位为弧度。 */
     legSwing: 0.34,
-    armSwing: 0.2,
     /** 站立呼吸周期及上身细微起伏（米）。 */
     idleCycleSeconds: 5.2,
     idleBreath: 0.012,
