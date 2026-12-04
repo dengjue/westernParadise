@@ -970,7 +970,8 @@ describe('LandCamera 第三人称步行（规范 W3/W4/W5）', () => {
     const f = fixture();
     f.control.startWalking(true);
     f.input.moveAxis.x = 1;
-    f.advance(150);
+    const toEdge = LAND_WORLD.prototype.bounds.maxX - f.avatar.root.position.x;
+    f.advance(toEdge / LAND_AVATAR.walkSpeed + 1);
     f.input.moveAxis.x = 0;
     expect(f.avatar.root.position.x).toBeGreaterThan(350);
     expect(f.avatar.root.position.x).toBeLessThan(LAND_WORLD.prototype.bounds.maxX);

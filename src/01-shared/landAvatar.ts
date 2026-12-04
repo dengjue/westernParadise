@@ -17,12 +17,13 @@ function gatheredRing(
 }
 
 const APPEARANCE = Object.freeze({
-  bodyColor: 0x37465f,
+  // 取户外行走参考中偏紫的深茶褐；领片略亮，袖底和纵褶由原有布面遮光表现。
+  bodyColor: 0x483946,
   headColor: 0xd4b894,
   hairColor: 0x343b36,
-  trouserColor: 0x323e55,
+  trouserColor: 0x392f34,
   shoeColor: 0x51463b,
-  robeFoldColor: 0x43516b,
+  robeFoldColor: 0x524350,
   featureColor: 0x51463b,
   roughness: 0.84,
   torso: Object.freeze({
@@ -318,8 +319,8 @@ const APPEARANCE = Object.freeze({
 /** 第三人称访客的比例、配色与跟随相机参数；长度用米、角度用弧度。 */
 export const LAND_AVATAR = Object.freeze({
   appearance: APPEARANCE,
-  /** 第三人称漫游步行速度；第一人称速度保持历史配置。 */
-  walkSpeed: 2.4,
+  /** 第三人称地面散步速度（米/秒）；配合下方步长，约半秒迈一步。 */
+  walkSpeed: 1.25,
   /** 角色碰撞/网络间距是固定尺度，不随展袖或迈步时衣摆的视觉余量改变。 */
   bodyRadius: 0.285,
   headRadius: APPEARANCE.head.radius,

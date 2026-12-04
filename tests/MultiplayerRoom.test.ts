@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { MultiplayerMove } from '@/00-types';
-import { MULTIPLAYER } from '@/01-shared';
+import { LAND_AVATAR, MULTIPLAYER } from '@/01-shared';
 import { MultiplayerRoom } from '@/02-core';
 
 function setup(capacity?: number) {
@@ -30,9 +30,11 @@ describe('MultiplayerRoom', () => {
     const a = room.join();
     if (a.type !== 'welcome' || !a.spawn) throw Error('missing spawn');
     expect(a.population).toBe(1);
-    for (let i = 1; i <= 80; i++) {
-      now += 100;
-      expect(room.move(a.id, { ...a.spawn, type: 'move', seq: i, z: a.spawn.z - i * 0.3 })).toBe(
+    const step = (LAND_AVATAR.walkSpeed * MULTIPLAYER.tickMs) / 1000;
+    const ticks = Math.ceil((MULTIPLAYER.leaveRadius + 1) / step);
+    for (let i = 1; i <= ticks; i++) {
+      now += MULTIPLAYER.tickMs;
+      expect(room.move(a.id, { ...a.spawn, type: 'move', seq: i, z: a.spawn.z - i * step })).toBe(
         true,
       );
     }
