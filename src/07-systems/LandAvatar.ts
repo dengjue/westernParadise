@@ -1,62 +1,30 @@
 import {
-  BufferGeometry,
   BoxGeometry,
   CapsuleGeometry,
   CylinderGeometry,
+  DoubleSide,
   Group,
   InstancedMesh,
   LatheGeometry,
   Matrix4,
   Mesh,
   MeshStandardMaterial,
-  Shape,
-  ShapeGeometry,
   SphereGeometry,
   Vector2,
-  Float32BufferAttribute,
 } from 'three';
 import type { Material, Object3D, Vector3 } from 'three';
 import { LAND_AVATAR, LAND_FLIGHT, companionColor } from '@/01-shared';
 import { createLandHairGeometry } from './landHairGeometry';
+import {
+  createLandCollarGeometry,
+  createLandRobeGeometry,
+  createLandSleeveGeometry,
+} from './landRobeGeometry';
 import { createLandShoeGeometry } from './landShoeGeometry';
 import { shortestAngle } from './turn';
 
 const FULL_TURN = Math.PI * 2;
 const MODEL = LAND_AVATAR.appearance;
-
-/** 每个水平截面共用一圈顶点，首尾也相连；同一块布的两道后褶靠法线接光。 */
-function createRobeGeometry(profile: readonly { radius: number; y: number }[]): BufferGeometry {
-  const { halfSection, waistHeightRatio } = MODEL.robe;
-  const columnCount = (halfSection.length - 1) * 2;
-  const hemY = profile[0]!.y;
-  const drapeLength = MODEL.torso.height * waistHeightRatio;
-  const vertices: number[] = [];
-  const indices: number[] = [];
-  for (let column = 0; column < columnCount; column++) {
-    const mirrored = column >= halfSection.length;
-    const { arc, hemOffset } = halfSection[mirrored ? columnCount - column : column]!;
-    const angle = (mirrored ? -arc : arc) * Math.PI;
-    const x = Math.sin(angle),
-      z = Math.cos(angle);
-    const nextColumn = (column + 1) % columnCount;
-    for (const [row, ring] of profile.entries()) {
-      // 腰线以上不收褶；从腰向摆逐渐加深，放宽的截面自然让左右褶线略向外分开。
-      const drop = Math.max(0, 1 - (ring.y - hemY) / drapeLength);
-      const radius = ring.radius + hemOffset * drop;
-      vertices.push(radius * x, ring.y, radius * z);
-      if (row + 1 < profile.length) {
-        const left = column * profile.length + row;
-        const right = nextColumn * profile.length + row;
-        indices.push(left, right, left + 1, left + 1, right, right + 1);
-      }
-    }
-  }
-  const geometry = new BufferGeometry();
-  geometry.setAttribute('position', new Float32BufferAttribute(vertices, 3));
-  geometry.setIndex(indices);
-  geometry.computeVertexNormals();
-  return geometry;
-}
 
 /**
  * 刚性腿绕髋摆动时，鞋底前后沿会随俯仰角上下偏移。只向上补偿越过地面的部分，
@@ -86,6 +54,8 @@ export class LandAvatar {
   private upperBody!: Group;
   private readonly armPivots: Group[] = [];
   private readonly legPivots: Group[] = [];
+  private readonly robeWeights: number[] | undefined;
+  private readonly sleeveWeights: (number[] | undefined)[];
   private readonly ownsVisual: boolean;
   private yawRad = 0;
   private idlePhase = 0;
@@ -104,6 +74,12 @@ export class LandAvatar {
     this.ownsVisual = sharedRoot === undefined;
     this.root = sharedRoot ?? this.createVisual();
     this.root.name = 'land-avatar';
+    const weights = (name: string) => {
+      const part = this.root.getObjectByName(name);
+      return part instanceof Mesh ? part.morphTargetInfluences : undefined;
+    };
+    this.robeWeights = weights('player-body');
+    this.sleeveWeights = [-1, 1].map((side) => weights(`player-arm-${side}`));
     if (sharedRoot) {
       this.bindMotionParts(sharedRoot);
       this.resetFlightMotion();
@@ -211,6 +187,7 @@ export class LandAvatar {
     }
 
     const gait = Math.sin(this.walkPhase) * this.walkBlend;
+    this.setHemStep(gait);
     for (let index = 0; index < this.legPivots.length; index++) {
       const side = index === 0 ? -1 : 1;
       const leg = this.legPivots[index]!;
@@ -290,11 +267,14 @@ export class LandAvatar {
       verticalLean +
       this.landingBlend * flight.landingBodyPitch;
     this.flightLowering = this.landingBlend * flight.landingLowering;
+    if (mode !== 'ground') this.setHemStep(0);
     this.upperBody.position.y = this.flightLowering === 0 ? 0 : -this.flightLowering;
     for (let index = 0; index < this.armPivots.length; index++) {
       const side = index === 0 ? -1 : 1;
       this.armPivots[index]!.rotation.x = armPitch;
       this.armPivots[index]!.rotation.z = side * armSpread;
+      const sleeve = this.sleeveWeights[index];
+      if (sleeve) sleeve[0] = Math.min(1, armSpread / flight.glideArmSpread);
       this.legPivots[index]!.rotation.x = legPitch;
       this.legPivots[index]!.position.y = MODEL.hip.y;
     }
@@ -304,6 +284,7 @@ export class LandAvatar {
     this.idlePhase = 0;
     this.walkPhase = 0;
     this.walkBlend = 0;
+    this.setHemStep(0);
     this.upperBody.position.y = this.flightLowering === 0 ? 0 : -this.flightLowering;
     for (let index = 0; index < this.legPivots.length; index++) {
       this.legPivots[index]!.rotation.x = 0;
@@ -324,9 +305,18 @@ export class LandAvatar {
     this.upperBody.position.y = 0;
     for (let index = 0; index < this.armPivots.length; index++) {
       this.armPivots[index]!.rotation.z = 0;
+      const sleeve = this.sleeveWeights[index];
+      if (sleeve) sleeve[0] = 0;
       this.legPivots[index]!.rotation.x = 0;
       this.legPivots[index]!.position.y = MODEL.hip.y;
     }
+  }
+
+  /** 衣摆只读取现成步相；两个方向的放量互斥，不引入第二套步频。 */
+  private setHemStep(gait: number): void {
+    if (!this.robeWeights) return;
+    this.robeWeights[0] = Math.max(0, gait);
+    this.robeWeights[1] = Math.max(0, -gait);
   }
 
   private createVisual(): Group {
@@ -338,6 +328,8 @@ export class LandAvatar {
     const material = (color: number, flatShading = true) =>
       new MeshStandardMaterial({ color, roughness: MODEL.roughness, flatShading });
     const robeMaterial = material(MODEL.bodyColor, false);
+    robeMaterial.vertexColors = true;
+    robeMaterial.side = DoubleSide; // 展臂、低机位能看到袖口与长袍的布里。
     const skin = material(MODEL.headColor, false);
     const hairMaterial = material(MODEL.hairColor, false);
     const trousers = material(MODEL.trouserColor, false);
@@ -353,24 +345,10 @@ export class LandAvatar {
       return mesh;
     };
 
-    // 袍身随上身呼吸；裤腿仍绕各自的髋摆动，步幅由衣摆的裁量留出。
-    const torsoBottom = MODEL.torso.centerY - MODEL.torso.height / 2;
-    const torsoProfile = MODEL.torso.profile.map(({ base, scale, height }) => ({
-      radius: (base === 'bottom' ? MODEL.torso.bottomRadius : MODEL.torso.topRadius) * scale,
-      y: torsoBottom + MODEL.torso.height * height,
-    }));
-    const torso = new Mesh(createRobeGeometry(torsoProfile), robeMaterial);
-    add(torso, 'player-body');
-    const torsoRadiusAt = (y: number): number => {
-      for (let index = 1; index < torsoProfile.length; index++) {
-        const lower = torsoProfile[index - 1]!;
-        const upper = torsoProfile[index]!;
-        if (y > upper.y) continue;
-        const amount = (y - lower.y) / (upper.y - lower.y);
-        return lower.radius + (upper.radius - lower.radius) * amount;
-      }
-      return torsoProfile[torsoProfile.length - 1]!.radius;
-    };
+    const shell = createLandRobeGeometry();
+    add(new Mesh(shell, robeMaterial), 'player-body');
+    add(new Mesh(createLandCollarGeometry(shell, false), robeFold), 'player-robe-collar-right');
+    add(new Mesh(createLandCollarGeometry(shell, true), robeFold), 'player-robe-collar-left');
 
     const neck = new Mesh(
       new CylinderGeometry(
@@ -383,60 +361,6 @@ export class LandAvatar {
     );
     neck.position.y = MODEL.neck.centerY;
     add(neck, 'player-neck');
-
-    // 两片窄襟在胸前相交，形成可辨认但低对比的交领；不加纹样、饰边或仪式性标识。
-    for (const [panelIndex, panel] of MODEL.robe.collarPanels.entries()) {
-      const panelShape = new Shape();
-      const [firstPoint, ...remainingPoints] = panel.points;
-      panelShape.moveTo(firstPoint!.x, firstPoint!.y);
-      for (const point of remainingPoints) panelShape.lineTo(point.x, point.y);
-      panelShape.closePath();
-      const flatPanelGeometry = new ShapeGeometry(panelShape);
-      const flatPositions = flatPanelGeometry.getAttribute('position');
-      const flatIndex = flatPanelGeometry.getIndex();
-      type CollarPoint = [number, number];
-      type CollarTriangle = [CollarPoint, CollarPoint, CollarPoint];
-      const pointAt = (index: number): CollarPoint => {
-        const vertexIndex = flatIndex?.getX(index) ?? index;
-        return [flatPositions.getX(vertexIndex), flatPositions.getY(vertexIndex)];
-      };
-      let triangles: CollarTriangle[] = [];
-      for (let index = 0; index < (flatIndex?.count ?? flatPositions.count); index += 3)
-        triangles.push([pointAt(index), pointAt(index + 1), pointAt(index + 2)]);
-      // 先细分再投射到袍身曲面，避免整片领片被三角形平面切穿或浮在布面外。
-      for (let level = 0; level < MODEL.robe.surfaceSubdivisions; level++) {
-        const refined: CollarTriangle[] = [];
-        const midpoint = (start: CollarPoint, end: CollarPoint): CollarPoint => [
-          (start[0] + end[0]) / 2,
-          (start[1] + end[1]) / 2,
-        ];
-        for (const [a, b, c] of triangles) {
-          const ab = midpoint(a, b);
-          const bc = midpoint(b, c);
-          const ca = midpoint(c, a);
-          refined.push([a, ab, ca], [ab, b, bc], [ca, bc, c], [ab, bc, ca]);
-        }
-        triangles = refined;
-      }
-      const surfaceVertices = new Float32Array(triangles.length * 9);
-      let vertexOffset = 0;
-      for (const triangle of triangles) {
-        for (const [x, y] of triangle) {
-          const radius = torsoRadiusAt(y);
-          surfaceVertices[vertexOffset++] = x;
-          surfaceVertices[vertexOffset++] = y;
-          surfaceVertices[vertexOffset++] =
-            Math.sqrt(Math.max(radius * radius - x * x, 0)) +
-            MODEL.robe.surfaceOffset +
-            panelIndex * MODEL.robe.layerOffset;
-        }
-      }
-      flatPanelGeometry.dispose();
-      const surfaceGeometry = new BufferGeometry();
-      surfaceGeometry.setAttribute('position', new Float32BufferAttribute(surfaceVertices, 3));
-      surfaceGeometry.computeVertexNormals();
-      add(new Mesh(surfaceGeometry, robeFold), panel.name);
-    }
 
     const headProfile = MODEL.head.profile.map(
       ({ radiusScale, heightScale }) =>
@@ -533,14 +457,7 @@ export class LandAvatar {
     add(mouth, 'player-mouth', face);
 
     // 肩部与髋部各自作为旋转枢轴，供步行时手臂与双腿自然交替摆动。
-    const sleeveHalfHeight = MODEL.shoulder.limbLength / 2 + MODEL.shoulder.limbRadius;
-    const sleeveGeometry = new LatheGeometry(
-      MODEL.shoulder.sleeveProfile.map(
-        ({ heightScale, radiusScale }) =>
-          new Vector2(MODEL.shoulder.limbRadius * radiusScale, sleeveHalfHeight * heightScale),
-      ),
-      MODEL.shoulder.sleeveRadialSegments,
-    );
+    const sleeveGeometry = createLandSleeveGeometry();
     const handGeometry = new SphereGeometry(1, 8, 6);
     handGeometry.scale(
       MODEL.hand.palmWidth / 2,
@@ -564,14 +481,18 @@ export class LandAvatar {
       upperBody.add(arm);
       this.armPivots.push(arm);
       const sleeve = new Mesh(sleeveGeometry, robeMaterial);
-      sleeve.position.y = MODEL.shoulder.sleeveCenterY;
+      sleeve.scale.x = side;
       add(sleeve, `player-arm-${side}`, arm);
       const hand = new Mesh(handGeometry, skin);
-      hand.position.y = MODEL.hand.palmY;
+      hand.position.set(side * MODEL.hand.palmX, MODEL.hand.palmY, MODEL.hand.palmZ);
       add(hand, `player-hand-${side}`, arm);
       const thumb = new Mesh(thumbGeometry, skin);
       thumb.rotation.z = -side * (Math.PI / 2);
-      thumb.position.set(side * MODEL.hand.thumbX, MODEL.hand.thumbY, MODEL.hand.thumbZ);
+      thumb.position.set(
+        side * (MODEL.hand.palmX + MODEL.hand.thumbX),
+        MODEL.hand.thumbY,
+        MODEL.hand.palmZ + MODEL.hand.thumbZ,
+      );
       add(thumb, `player-thumb-${side}`, arm);
 
       const leg = new Group();

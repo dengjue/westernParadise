@@ -1,3 +1,8 @@
+/** 同一裁线的领口边、衣身边；角度以从正前方绕过半圈为 1，高度从脚底起算。 */
+function collarStation(innerArc: number, innerY: number, outerArc: number, outerY: number) {
+  return Object.freeze({ innerArc, innerY, outerArc, outerY });
+}
+
 const APPEARANCE = Object.freeze({
   bodyColor: 0x37465f,
   headColor: 0xd4b894,
@@ -8,58 +13,54 @@ const APPEARANCE = Object.freeze({
   featureColor: 0x51463b,
   roughness: 0.84,
   torso: Object.freeze({
-    topRadius: 0.2,
-    bottomRadius: 0.285,
-    height: 0.98,
-    centerY: 0.95,
+    // 站立时的半宽/前后半深。腰下接近直落，肩线由外肩向颈根抬高。
     profile: Object.freeze([
-      Object.freeze({ base: 'bottom', scale: 0.97, height: 0 }),
-      Object.freeze({ base: 'bottom', scale: 0.93, height: 0.1 }),
-      Object.freeze({ base: 'bottom', scale: 0.8, height: 0.42 }),
-      Object.freeze({ base: 'top', scale: 1.03, height: 0.61 }),
-      Object.freeze({ base: 'top', scale: 1.19, height: 0.87 }),
-      Object.freeze({ base: 'top', scale: 1, height: 1 }),
+      Object.freeze({ y: 0.195, width: 0.28, depth: 0.261 }),
+      Object.freeze({ y: 0.3, width: 0.278, depth: 0.254 }),
+      Object.freeze({ y: 0.56, width: 0.272, depth: 0.238 }),
+      Object.freeze({ y: 0.8, width: 0.261, depth: 0.22 }),
+      Object.freeze({ y: 1.04, width: 0.251, depth: 0.205 }),
+      Object.freeze({ y: 1.21, width: 0.248, depth: 0.19 }),
+      Object.freeze({ y: 1.31, width: 0.251, depth: 0.168 }),
+      Object.freeze({ y: 1.366, width: 0.227, depth: 0.149 }),
+      Object.freeze({ y: 1.418, width: 0.161, depth: 0.114 }),
+      Object.freeze({ y: 1.458, width: 0.094, depth: 0.085 }),
+      Object.freeze({ y: 1.484, width: 0.064, depth: 0.063 }),
     ]),
   }),
   robe: Object.freeze({
-    waistHeightRatio: 0.61,
-    // 半圈裁片从前中线（0）到后中线（1）。仅在后褶附近加列：褶唇略凸，紧邻的褶谷收进。
-    // hemOffset 为摆边的径向起伏（米），到腰线消退；另一半镜像共用这份裁片。
-    halfSection: Object.freeze([
-      Object.freeze({ arc: 0, hemOffset: 0 }),
-      Object.freeze({ arc: 0.2, hemOffset: 0 }),
-      Object.freeze({ arc: 0.4, hemOffset: 0 }),
-      Object.freeze({ arc: 0.6, hemOffset: 0 }),
-      Object.freeze({ arc: 0.71, hemOffset: 0 }),
-      Object.freeze({ arc: 0.77, hemOffset: 0.008 }),
-      Object.freeze({ arc: 0.8, hemOffset: -0.022 }),
-      Object.freeze({ arc: 0.83, hemOffset: -0.013 }),
-      Object.freeze({ arc: 0.86, hemOffset: 0.004 }),
-      Object.freeze({ arc: 0.91, hemOffset: 0 }),
-      Object.freeze({ arc: 1, hemOffset: 0 }),
+    columns: 64,
+    foldTopY: 1.21,
+    foldShade: 0.26,
+    // 前片、身侧和后片各有一道纵褶，左右镜像；摆边最深，往胸口逐渐放平。
+    folds: Object.freeze([
+      Object.freeze({ arc: 0.13, halfArc: 0.085, inset: 0.024 }),
+      Object.freeze({ arc: 0.4, halfArc: 0.075, inset: 0.026 }),
+      Object.freeze({ arc: 0.8, halfArc: 0.09, inset: 0.035 }),
     ]),
-    surfaceOffset: 0.006,
-    layerOffset: 0.002,
-    surfaceSubdivisions: 2,
-    collarPanels: Object.freeze([
-      Object.freeze({
-        name: 'player-robe-collar-left',
-        points: Object.freeze([
-          Object.freeze({ x: -0.105, y: 1.44 }),
-          Object.freeze({ x: -0.068, y: 1.44 }),
-          Object.freeze({ x: 0.042, y: 1.28 }),
-          Object.freeze({ x: 0.005, y: 1.27 }),
-        ]),
-      }),
-      Object.freeze({
-        name: 'player-robe-collar-right',
-        points: Object.freeze([
-          Object.freeze({ x: 0.105, y: 1.44 }),
-          Object.freeze({ x: 0.068, y: 1.44 }),
-          Object.freeze({ x: -0.042, y: 1.28 }),
-          Object.freeze({ x: -0.005, y: 1.27 }),
-        ]),
-      }),
+    stepRoom: 0.145,
+    necklineStartY: 1.39,
+    necklineDip: 0.075,
+    collarLift: 0.003,
+    collarRoll: 0.003,
+    overlapLift: 0.003,
+    collarDivisions: 5,
+    collarTurn: Object.freeze([
+      collarStation(1, 1.484, 1, 1.443),
+      collarStation(0.75, 1.484, 0.75, 1.438),
+      collarStation(0.5, 1.481, 0.51, 1.418),
+      collarStation(0.34, 1.467, 0.38, 1.398),
+      collarStation(0.245, 1.435, 0.31, 1.375),
+      collarStation(0.116, 1.393, 0.214, 1.344),
+      collarStation(0.014, 1.34, 0.113, 1.299),
+    ]),
+    collarUnderEnd: collarStation(-0.04, 1.31, -0.005, 1.277),
+    collarOverEnd: Object.freeze([
+      collarStation(-0.08, 1.29, 0.01, 1.248),
+      collarStation(-0.17, 1.22, -0.09, 1.19),
+      collarStation(-0.28, 1.163, -0.2, 1.13),
+      collarStation(-0.39, 1.123, -0.32, 1.08),
+      collarStation(-0.51, 1.106, -0.49, 1.055),
     ]),
   }),
   neck: Object.freeze({
@@ -140,17 +141,23 @@ const APPEARANCE = Object.freeze({
   shoulder: Object.freeze({
     x: 0.24,
     y: 1.34,
-    limbRadius: 0.086,
-    limbLength: 0.34,
-    sleeveCenterY: -0.19,
-    sleeveRadialSegments: 8,
+    sleeveColumns: 28,
+    foldInset: 0.032,
+    foldShade: 0.18,
+    facingShade: 0.66,
+    fullDropAt: 0.66,
+    cuffLeveling: 0.86,
+    // 前缘随腕，后缘多出的布长为 drop。肩部往身侧搭接，袖底自然垂到大腿旁。
+    // 截面以模型 +X 侧起稿，另一侧镜像同一片网格。
     sleeveProfile: Object.freeze([
-      Object.freeze({ heightScale: -1, radiusScale: 0.9 }),
-      Object.freeze({ heightScale: -0.76, radiusScale: 1.18 }),
-      Object.freeze({ heightScale: -0.32, radiusScale: 1.08 }),
-      Object.freeze({ heightScale: 0.16, radiusScale: 0.94 }),
-      Object.freeze({ heightScale: 0.68, radiusScale: 0.88 }),
-      Object.freeze({ heightScale: 1, radiusScale: 0.62 }),
+      Object.freeze({ y: 0.097, x: -0.104, z: 0, width: 0.034, depth: 0.04, drop: 0 }),
+      Object.freeze({ y: 0.06, x: -0.068, z: 0, width: 0.092, depth: 0.098, drop: 0 }),
+      Object.freeze({ y: -0.025, x: -0.03, z: -0.004, width: 0.122, depth: 0.123, drop: 0.014 }),
+      Object.freeze({ y: -0.14, x: -0.006, z: -0.013, width: 0.137, depth: 0.137, drop: 0.18 }),
+      Object.freeze({ y: -0.255, x: 0.01, z: -0.027, width: 0.149, depth: 0.143, drop: 0.305 }),
+      Object.freeze({ y: -0.342, x: 0.018, z: -0.042, width: 0.15, depth: 0.137, drop: 0.378 }),
+      Object.freeze({ y: -0.38, x: 0.02, z: -0.061, width: 0.144, depth: 0.123, drop: 0.401 }),
+      Object.freeze({ y: -0.376, x: 0.02, z: -0.061, width: 0.138, depth: 0.117, drop: 0.397 }),
     ]),
   }),
   hip: Object.freeze({
@@ -202,6 +209,8 @@ const APPEARANCE = Object.freeze({
     palmWidth: 0.086,
     palmHeight: 0.105,
     palmDepth: 0.052,
+    palmX: 0.048,
+    palmZ: 0.04,
     palmY: -0.4,
     thumbRadius: 0.016,
     thumbLength: 0.025,
@@ -216,8 +225,8 @@ export const LAND_AVATAR = Object.freeze({
   appearance: APPEARANCE,
   /** 第三人称漫游步行速度；第一人称速度保持历史配置。 */
   walkSpeed: 2.4,
-  /** 角色碰撞/网络间距仍按外套宽度和真实头顶计算。 */
-  bodyRadius: APPEARANCE.torso.bottomRadius,
+  /** 角色碰撞/网络间距是固定尺度，不随展袖或迈步时衣摆的视觉余量改变。 */
+  bodyRadius: 0.285,
   headRadius: APPEARANCE.head.radius,
   headHeight: APPEARANCE.head.centerY + APPEARANCE.head.radius,
   /** 朝向缓动角速度（弧度/秒）：角色面向移动方向，而不是瞬间转向。 */

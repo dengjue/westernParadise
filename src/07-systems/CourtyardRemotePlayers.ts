@@ -105,19 +105,22 @@ export class CourtyardRemotePlayers {
       const model = this.template.clone();
       const avatar = LandAvatar.fromClone(this.group, model);
       const body = this.roomColors ? model.getObjectByName('player-body') : null;
-      if (body instanceof Mesh && body.material instanceof MeshStandardMaterial) {
+      const cloth = body instanceof Mesh ? body.material : undefined;
+      let coat: MeshStandardMaterial | undefined;
+      if (cloth instanceof MeshStandardMaterial) {
         const { hex } = companionColor(target.id);
-        let coat = this.coats.get(hex);
+        coat = this.coats.get(hex);
         if (!coat) {
-          coat = body.material.clone() as MeshStandardMaterial;
+          coat = cloth.clone();
           coat.color.setHex(hex);
           this.coats.set(hex, coat);
         }
-        body.material = coat;
       }
       model.visible = true;
       model.name = `remote-player-${target.id}`;
       model.traverse((node) => {
+        // 同一匹布做的袍身和宽袖共用房间色；领片、鞋和本地模板保持自己的材质。
+        if (coat && node instanceof Mesh && node.material === cloth) node.material = coat;
         node.castShadow = false;
         // 其他玩家是视觉节点，不能触发镜头避墙或阻止起飞。
         node.raycast = ignoreRaycast;

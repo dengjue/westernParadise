@@ -65,6 +65,9 @@ describe('courtyard remote players', () => {
     const body = new Mesh(new SphereGeometry(), new MeshStandardMaterial());
     body.name = 'player-body';
     template.add(body);
+    const sleeve = body.clone();
+    sleeve.name = 'player-arm-1';
+    template.add(sleeve);
     const remote = new CourtyardRemotePlayers(scene, template, false, true);
     remote.apply(
       {
@@ -83,6 +86,9 @@ describe('courtyard remote players', () => {
         >
       ).material;
     expect(coat('1')).toBe(coat('7'));
+    expect(
+      (scene.getObjectByName('remote-player-1')!.getObjectByName('player-arm-1') as Mesh).material,
+    ).toBe(coat('1'));
     expect(coat('1').color.getHex()).not.toBe(coat('2').color.getHex());
     expect(body.material.color.getHex()).toBe(0xffffff);
     let disposed = 0;
@@ -175,6 +181,10 @@ describe('courtyard remote players', () => {
     remote.apply({ type: 'snapshot', tick: 2, changed: [walking], removed: [] }, 0);
     remote.update(25);
     expect(leg.rotation.x).not.toBe(0);
+    expect(Math.max(...body.morphTargetInfluences!)).toBeGreaterThan(0);
+    expect((template.root.getObjectByName('player-body') as Mesh).morphTargetInfluences).toEqual([
+      0, 0,
+    ]);
     expect(templateArm.rotation.z).toBe(0);
     remote.update(MULTIPLAYER.tickMs);
 
@@ -205,6 +215,11 @@ describe('courtyard remote players', () => {
     remote.apply({ type: 'snapshot', tick: 4, changed: [gliding], removed: [] }, flightSnapshotAt);
     remote.update(flightSnapshotAt + MULTIPLAYER.tickMs / 2);
     expect(Math.abs(arm.rotation.z)).toBeGreaterThan(LAND_AVATAR.motion.flight.hoverArmSpread);
+    const sleeve = model.getObjectByName('player-arm--1') as Mesh;
+    const templateSleeve = template.root.getObjectByName('player-arm--1') as Mesh;
+    expect(sleeve.geometry).toBe(templateSleeve.geometry);
+    expect(sleeve.morphTargetInfluences![0]).toBeGreaterThan(0);
+    expect(templateSleeve.morphTargetInfluences).toEqual([0]);
     const stoppedAt = flightSnapshotAt + MULTIPLAYER.tickMs + 1000;
     remote.update(stoppedAt);
     const settledAt = stoppedAt + 250;
