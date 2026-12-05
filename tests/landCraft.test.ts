@@ -24,6 +24,7 @@ function materialFixture(): PureLandMaterials {
     carvedStone: new MeshStandardMaterial(),
     gold: new MeshStandardMaterial(),
     goldDark: new MeshStandardMaterial(),
+    pathBronze: new MeshStandardMaterial(),
     sculpture: new MeshStandardMaterial(),
     sculptureFold: new MeshStandardMaterial(),
     jade: new MeshStandardMaterial(),
@@ -197,6 +198,19 @@ describe('建筑与导航共同尺寸', () => {
       .filter((hit) => Math.abs(hit.point.y - LAND_STRUCTURE.hall.base) < 0.001);
     expect(hits).toHaveLength(1);
     expect((hits[0]!.object as Mesh).material).toBe(materials.stone);
+  });
+
+  it('入口青砖、铜缝与栏头各有饰面，非入口栏头仍用原金色', () => {
+    const materialAt = (x: number, z: number) => {
+      ray.ray.origin.set(x, 4, z);
+      return (ray.intersectObject(root, true)[0]!.object as Mesh).material;
+    };
+    expect(materialAt(0, 86)).toBe(materials.jade);
+    expect(materialAt(0, 84.1)).toBe(materials.pathBronze);
+    expect(materialAt(4, 86)).toBe(materials.pathBronze);
+    expect(materialAt(7, 73)).toBe(materials.pathBronze);
+    expect(materialAt(9, 75)).toBe(materials.pathBronze);
+    expect(materialAt(9, -19)).toBe(materials.gold);
   });
 });
 

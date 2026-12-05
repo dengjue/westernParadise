@@ -118,6 +118,7 @@ function* railingSteps(
   from: readonly [number, number],
   to: readonly [number, number],
   base = 1.3,
+  trim: Material = m.gold,
 ): Generator<void, void, void> {
   const length = Math.hypot(to[0] - from[0], to[1] - from[1]);
   const count = Math.ceil(length / 3.2);
@@ -125,7 +126,7 @@ function* railingSteps(
     const x = from[0] + ((to[0] - from[0]) * i) / count,
       z = from[1] + ((to[1] - from[1]) * i) / count;
     builder.box(m.stone, [x, base + 0.65, z], [0.32, 1.3, 0.32]);
-    builder.sphere(m.gold, [x, base + 1.4, z], [0.23, 0.26, 0.23]);
+    builder.sphere(trim, [x, base + 1.4, z], [0.23, 0.26, 0.23]);
     if (i < count) {
       for (let sub = 1; sub <= 3; sub++) {
         const t = (i + sub / 4) / count;
@@ -139,7 +140,7 @@ function* railingSteps(
     yield;
   }
   for (const y of [0.24, 1.18]) {
-    builder.rod(m.gold, [from[0], base + y, from[1]], [to[0], base + y, to[1]], 0.09);
+    builder.rod(trim, [from[0], base + y, from[1]], [to[0], base + y, to[1]], 0.09);
     yield;
   }
 }
@@ -435,18 +436,27 @@ export function* createArchitectureSteps(
     );
     yield;
   }
-  // 中轴铺装：嵌金的琉璃青块面与小比例白石砖缝，提供真实尺度参照。
+  // 保留青砖、边线与横缝的几何，只收住脚前饰条的色差和高光，让殿檐留住暖色焦点。
   for (let z = -18; z <= 102; z += 4) {
     builder.box(m.jade, [0, 1.27, z], [8, 0.04, 3.8]);
     yield;
-    builder.box(m.gold, [0, 1.3, z - 1.9], [8, 0.035, 0.055]);
+    builder.box(m.pathBronze, [0, 1.3, z - 1.9], [8, 0.035, 0.055]);
     yield;
     for (const side of [-1, 1]) {
-      builder.box(m.gold, [side * 4, 1.31, z], [0.045, 0.03, 3.8]);
+      builder.box(m.pathBronze, [side * 4, 1.31, z], [0.045, 0.03, 3.8]);
       yield;
     }
   }
-  for (const rail of LAND_RAILINGS) yield* railingSteps(builder, m, rail.from, rail.to, rail.base);
+  for (const rail of LAND_RAILINGS) {
+    yield* railingSteps(
+      builder,
+      m,
+      rail.from,
+      rail.to,
+      rail.base,
+      rail.mutedTrim ? m.pathBronze : m.gold,
+    );
+  }
   for (const side of [-1, 1]) {
     for (const building of LAND_STRUCTURE.pavilions)
       yield* pavilionSteps(

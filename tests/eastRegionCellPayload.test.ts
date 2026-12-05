@@ -16,6 +16,7 @@ function createMaterials(): {
       dark: owned[2]!,
       jade: owned[3]!,
       goldDark: owned[4]!,
+      pathBronze: owned[4]!,
       gold: owned[5]!,
       wood: owned[6]!,
       leaf: owned[7]!,

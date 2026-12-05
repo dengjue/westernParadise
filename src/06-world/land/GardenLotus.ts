@@ -159,7 +159,8 @@ export function* createGardenLotusesSteps(
         transform.updateMatrix();
         leaves.setMatrixAt(leafIndex, transform.matrix);
         const tint = 0.93 + Math.sin(leaf.phase) * 0.07;
-        color.setRGB(tint, 0.98, tint);
+        const shade = leaf.x > 0 ? LAND_GARDEN.eastPondComposition.lilyTint : 1;
+        color.setRGB(tint * shade, 0.98 * shade, tint * shade);
         leaves.setColorAt(leafIndex, color);
         leaves.geometry
           .getAttribute('gardenWind')

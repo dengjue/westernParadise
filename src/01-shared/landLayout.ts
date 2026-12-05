@@ -48,13 +48,15 @@ export interface LandRail {
   from: readonly [number, number];
   to: readonly [number, number];
   base: number;
+  /** 入口路缘只换哑光饰面，栏杆位置与可走范围保持原样。 */
+  mutedTrim?: true;
 }
 /** 可走区域栏杆的唯一坐标源，保留中轴、横桥与正殿阶道开口。 */
 export const LAND_RAILINGS: readonly LandRail[] = [-1, 1].flatMap((side) => {
   const { terrace: t, stairs: s, hall: h } = LAND_STRUCTURE;
   return [
-    { from: [side * 7, -18], to: [side * 7, 73], base: 1.3 },
-    { from: [side * 9, 75], to: [side * 56, 75], base: 1.3 },
+    { from: [side * 7, -18], to: [side * 7, 73], base: 1.3, mutedTrim: true },
+    { from: [side * 9, 75], to: [side * 56, 75], base: 1.3, mutedTrim: true },
     { from: [side * 9, -19], to: [side * 56, -19], base: 1.3 },
     { from: [side * 57, -18], to: [side * 57, 73], base: 1.3 },
     { from: [side * 69, -75], to: [side * 69, 73], base: 1.3 },

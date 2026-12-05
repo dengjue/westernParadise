@@ -220,6 +220,7 @@ function createPureLandMaterialSet(
         ...craft.goldDark,
       }),
     ),
+    pathBronze: ownMaterial(new MeshStandardMaterial({ map: gold, ...craft.pathBronze })),
     sculpture: ownMaterial(
       new MeshStandardMaterial({
         map: gold,

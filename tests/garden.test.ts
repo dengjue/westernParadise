@@ -39,6 +39,7 @@ function materials(): PureLandMaterials {
     carvedStone: new MeshStandardMaterial(),
     gold: new MeshStandardMaterial(),
     goldDark: new MeshStandardMaterial(),
+    pathBronze: new MeshStandardMaterial(),
     sculpture: new MeshStandardMaterial(),
     sculptureFold: new MeshStandardMaterial(),
     jade: new MeshStandardMaterial(),
@@ -158,6 +159,27 @@ describe('稳定园林布局', () => {
       expect(createGardenLayout(Math.imul(seed + 1, 0x9e3779b1)).lotuses).toHaveLength(
         LAND_GARDEN.lotus.count,
       );
+    }
+  });
+
+  it('东池借景水带避开风动花叶的外缘，四色近景与两岸行树原位保留', () => {
+    const { trees, lotuses } = createGardenLayout(42);
+    expect(lotuses.slice(0, 4).map(({ x, z, color }) => [x, z, color])).toEqual(
+      LAND_GARDEN.lotus.anchors.map(([x, z], color) => [x, z, color]),
+    );
+    const { from, to, radius } = LAND_GARDEN.eastPondComposition.waterWindow;
+    for (const pond of lotuses.flatMap((flower) => [flower, ...flower.leaves])) {
+      if (pond.x < 0) continue;
+      for (let step = 0; step <= 10; step++) {
+        const t = step / 10;
+        const x = from[0] + (to[0] - from[0]) * t;
+        const z = from[1] + (to[1] - from[1]) * t;
+        expect(Math.hypot(pond.x - x, pond.z - z)).toBeGreaterThanOrEqual(radius + pond.radius);
+      }
+    }
+    for (const tree of trees) {
+      expect(tree.x).toBe(tree.side * LAND_GARDEN.trees.lanes[tree.lane]!);
+      expect(tree.z).toBe(LAND_GARDEN.trees.startZ + tree.row * LAND_GARDEN.trees.spacing);
     }
   });
 });

@@ -133,6 +133,18 @@ export function isPondClear(circle: PondCircle, trees: readonly GardenTree[]): b
     circle.z + radius > pond.maxZ
   )
     return false;
+  // 整个花瓣/叶片的风动包围都避开水带，不只排除花心。
+  if (circle.x > 0) {
+    const { from, to, radius: width } = LAND_GARDEN.eastPondComposition.waterWindow;
+    const dx = to[0] - from[0],
+      dz = to[1] - from[1];
+    const u = Math.max(
+      0,
+      Math.min(1, ((circle.x - from[0]) * dx + (circle.z - from[1]) * dz) / (dx * dx + dz * dz)),
+    );
+    if (Math.hypot(circle.x - from[0] - u * dx, circle.z - from[1] - u * dz) < radius + width)
+      return false;
+  }
   return trees.every((tree) => {
     const dx = Math.max(0, Math.abs(circle.x - tree.x) - config.island.halfWidth);
     const dz = Math.max(0, Math.abs(circle.z - tree.z) - config.island.halfWidth);
@@ -152,6 +164,13 @@ function separated(circle: PondCircle, others: readonly PondCircle[]): boolean {
 export function sampleGardenLeaf(seed: number, tree: GardenTree, index: number) {
   const config = LAND_GARDEN.trees,
     rng = gardenRng(seed, 'leaf', tree.id, index);
+  // 只收冠叶，不挪枝、树岛或可走边界；低档抽同一个确定性的叶片前缀。
+  const crown =
+    tree.side > 0
+      ? LAND_GARDEN.eastPondComposition.crowns.find(
+          ({ row, lane }) => row === tree.row && lane === tree.lane,
+        )
+      : undefined;
   const branch = tree.branches[index % tree.branches.length]!;
   const twig = branch.twigs[Math.floor(index / tree.branches.length) % config.twigs]!;
   const t = rng.range(0.18, 1.0),
@@ -166,11 +185,11 @@ export function sampleGardenLeaf(seed: number, tree: GardenTree, index: number) 
     pitch: rng.range(...config.leaf.pitch),
     yaw: twig.angle + rng.range(-1.2, 1.2),
     roll: rng.range(...config.leaf.roll),
-    size: rng.range(...config.leaf.scale),
+    size: rng.range(...config.leaf.scale) * (crown?.scale ?? 1),
     width: rng.range(0.78, 1.13),
     hue: rng.range(...config.hue),
     saturation: rng.range(...config.saturation),
-    lightness: rng.range(...config.lightness),
+    lightness: rng.range(...config.lightness) * (crown?.shade ?? 1),
     phase: rng.range(0, Math.PI * 2),
     weight: 0.4 + t * 0.6,
     frequency: rng.range(0.72, 1.2),
@@ -181,11 +200,13 @@ function* createLotusesSteps(
   seed: number,
   trees: readonly GardenTree[],
 ): Generator<void, GardenLotus[], void> {
-  const { pond, lotus, lily, wind } = LAND_GARDEN;
+  const { pond, lotus, lily, wind, eastPondComposition: composition } = LAND_GARDEN;
   const flowers: GardenLotus[] = [];
   for (let id = 0; id < lotus.count; id++) {
     const rng = gardenRng(seed, 'lotus', id);
-    const size = rng.range(...lotus.size),
+    const size =
+        rng.range(...lotus.size) *
+        (id >= lotus.anchors.length && id % 2 === 1 ? composition.lotusScale : 1),
       openness = rng.range(...lotus.openness);
     const flower: GardenLotus = {
       id,
@@ -202,10 +223,22 @@ function* createLotusesSteps(
       leaves: [],
     };
     let placed = false;
+    const cluster =
+      id >= lotus.anchors.length && id % 4 === 1
+        ? composition.lotusClusters[Math.floor(id / 4) % composition.lotusClusters.length]
+        : undefined;
     for (let attempt = 0; attempt < pond.attempts; attempt++) {
       const anchor = attempt === 0 ? lotus.anchors[id] : undefined;
-      flower.x = anchor?.[0] ?? (id % 2 === 0 ? -1 : 1) * rng.range(pond.minX, pond.maxX);
-      flower.z = anchor?.[1] ?? rng.range(pond.minZ, pond.maxZ);
+      // 部分东池花优先入簇；放不下仍走原有的有界候选搜索，不堆叠花叶。
+      if (cluster && attempt < composition.clusterAttempts) {
+        const angle = rng.range(0, Math.PI * 2),
+          distance = Math.sqrt(rng.range(0, 1)) * composition.clusterRadius;
+        flower.x = cluster[0] + Math.cos(angle) * distance;
+        flower.z = cluster[1] + Math.sin(angle) * distance;
+      } else {
+        flower.x = anchor?.[0] ?? (id % 2 === 0 ? -1 : 1) * rng.range(pond.minX, pond.maxX);
+        flower.z = anchor?.[1] ?? rng.range(pond.minZ, pond.maxZ);
+      }
       if (isPondClear(flower, trees) && separated(flower, flowers)) {
         placed = true;
         break;
@@ -220,7 +253,7 @@ function* createLotusesSteps(
   for (const flower of flowers)
     for (let index = 0; index < lily.perFlower; index++) {
       const rng = gardenRng(seed, 'lily', flower.id, index),
-        size = rng.range(...lily.size);
+        size = rng.range(...lily.size) * (flower.x > 0 ? composition.lilyScale : 1);
       const leaf: GardenLily = {
         x: 0,
         z: 0,

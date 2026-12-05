@@ -39,6 +39,24 @@ export const LAND_GARDEN = Object.freeze({
     shadowScale: [1.15, 0.65, 1.05],
   },
   pond: { minX: 10, maxX: 55, minZ: -17, maxZ: 73, clearance: 0.16, attempts: 320 },
+  eastPondComposition: {
+    // 从中轴侧看对岸的借景水带。两端用圆弧收口，不将莲池切成直线。
+    waterWindow: { from: [20, 35], to: [49, 15], radius: 3.4 },
+    lotusClusters: [
+      [17, 55],
+      [19, 25],
+    ],
+    clusterRadius: 6.5,
+    clusterAttempts: 6,
+    lotusScale: 0.88,
+    lilyScale: 0.86,
+    crowns: [
+      { row: 5, lane: 0, scale: 1, shade: 0.84 },
+      { row: 3, lane: 0, scale: 0.72, shade: 1 },
+      { row: 2, lane: 1, scale: 0.75, shade: 1 },
+    ],
+    lilyTint: 0.85,
+  },
   lotus: {
     count: 144,
     size: [0.62, 1.12],

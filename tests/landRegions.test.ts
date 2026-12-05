@@ -99,6 +99,7 @@ describe('大世界区域契约与阶段 3 东侧灰盒', () => {
       dark: ownedMaterials[2]!,
       jade: ownedMaterials[3]!,
       goldDark: ownedMaterials[4]!,
+      pathBronze: ownedMaterials[4]!,
       gold: ownedMaterials[5]!,
       wood: ownedMaterials[6]!,
       leaf: ownedMaterials[7]!,

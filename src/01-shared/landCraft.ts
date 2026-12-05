@@ -150,6 +150,7 @@ export const LAND_CRAFT = Object.freeze({
     carvedStone: { roughness: 0.74, metalness: 0.02, bump: 0.012, scale: 0.7 },
     gold: { roughness: 0.44, metalness: 0.82 },
     goldDark: { roughness: 0.48, metalness: 0.83 },
+    pathBronze: { color: 0x8d7d5f, roughness: 0.76, metalness: 0.52 },
     wood: { roughness: 0.72, metalness: 0.0 },
     roof: { roughness: 0.63, metalness: 0.08, bump: 0.07 },
     jade: { roughness: 0.4, metalness: 0.06 },
