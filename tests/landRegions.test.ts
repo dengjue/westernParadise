@@ -113,7 +113,8 @@ describe('大世界区域契约与阶段 3 东侧灰盒', () => {
         child instanceof Mesh &&
         child.name === 'land-static-batch' &&
         child.userData['cell'] !== undefined &&
-        child.material === materials.dark
+        !Array.isArray(child.material) &&
+        child.material.name === 'east-court-forest-floor'
       )
         groundCells.push(child);
     });

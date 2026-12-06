@@ -1,7 +1,10 @@
 import { describe, expect, it, vi } from 'vitest';
-import { Box3, Group, Mesh, MeshStandardMaterial } from 'three';
+import { Box3, Group, Mesh, MeshStandardMaterial, Raycaster, ShaderLib, Vector3 } from 'three';
+import type { WebGLRenderer } from 'three';
 import { LAND_REGION_SURFACE_HEIGHT, LAND_WORLD } from '@/01-shared';
 import type { PureLandMaterials } from '@/05-materials';
+import { sampleEastPrototypeHeight } from '@/02-core';
+import { createEastCourtPalette } from '@/06-world/land/EastCourtScenery';
 import { createEastRegionCellPayload } from '@/06-world/land/RegionPrototype';
 
 function createMaterials(): {
@@ -33,6 +36,10 @@ function cellMeshes(root: Group): Mesh[] {
   return meshes;
 }
 
+function isForestFloor({ material }: Mesh): boolean {
+  return !Array.isArray(material) && material.name === 'east-court-forest-floor';
+}
+
 function hasVertex(mesh: Mesh, x: number, y: number, z: number): boolean {
   const positions = mesh.geometry.getAttribute('position');
   for (let index = 0; index < positions.count; index++) {
@@ -47,6 +54,87 @@ function hasVertex(mesh: Mesh, x: number, y: number, z: number): boolean {
 }
 
 describe('阶段 4 · 东侧水院独立 cell payload', () => {
+  it('水纹与檐下暖色共享时段权重，晴昼不会保留暮色微光', () => {
+    const scenic = createEastCourtPalette();
+    const shader = { ...ShaderLib.standard, uniforms: { ...ShaderLib.standard.uniforms } };
+    scenic.water.onBeforeCompile(
+      shader as Parameters<typeof scenic.water.onBeforeCompile>[0],
+      {} as WebGLRenderer,
+    );
+    const weight = shader.uniforms['eastWaterDusk']!;
+    expect(weight.value).toBe(0);
+    scenic.setDusk(0.5);
+    expect(weight.value).toBe(LAND_WORLD.prototype.east.scenery.palette.duskWater / 2);
+    expect(scenic.lamp.emissiveIntensity).toBe(
+      LAND_WORLD.prototype.east.scenery.palette.duskLamp / 2,
+    );
+    scenic.setDusk(1);
+    expect(weight.value).toBe(LAND_WORLD.prototype.east.scenery.palette.duskWater);
+    scenic.setDusk(0);
+    expect(weight.value).toBe(0);
+    expect(scenic.lamp.emissiveIntensity).toBe(0);
+    expect(shader.vertexShader).toContain('eastWaterUv = uv;');
+    scenic.dispose();
+  });
+
+  it('桥栏可以透看但通行契约不变，林脊只在边界外，微光由共享时段控制', () => {
+    const { materials, owned } = createMaterials();
+    const { pond } = LAND_WORLD.prototype.east;
+    const cellSize = LAND_WORLD.cellSize;
+    const scenic = createEastCourtPalette();
+    const payload = createEastRegionCellPayload(
+      {
+        column: Math.floor((pond.x - LAND_WORLD.cellOrigin.x) / cellSize),
+        row: Math.floor((pond.z - LAND_WORLD.cellOrigin.z) / cellSize),
+      },
+      materials,
+      cellSize,
+      scenic,
+    );
+    const water = payload.root.getObjectByName('region-prototype-east-pond') as Mesh;
+    expect(water.geometry.hasAttribute('color')).toBe(true);
+    expect(water.material).toBe(scenic.water);
+    const eastEdge = LAND_WORLD.prototype.bounds.maxX;
+    const { landmark } = LAND_WORLD.prototype.east;
+    const pavilion = createEastRegionCellPayload(
+      {
+        column: Math.floor((landmark.x - LAND_WORLD.cellOrigin.x) / cellSize),
+        row: Math.floor((landmark.z - LAND_WORLD.cellOrigin.z) / cellSize),
+      },
+      materials,
+      cellSize,
+      scenic,
+    );
+    for (const name of ['east-court-near-ridge', 'east-court-far-ridge']) {
+      const ridge = pavilion.root.getObjectByName(name)!;
+      expect(new Box3().setFromObject(ridge).min.x).toBeGreaterThan(eastEdge);
+    }
+    expect(cellMeshes(pavilion.root).some(({ material }) => material === scenic.lamp)).toBe(true);
+    const { bridge } = pond;
+    const z = bridge.minZ + 1.5;
+    const deck = LAND_REGION_SURFACE_HEIGHT + bridge.rise;
+    const rail = bridge.centerX + bridge.width / 2 - 0.18;
+    payload.root.updateMatrixWorld(true);
+    const throughGap = new Raycaster(new Vector3(rail - 0.5, deck + 0.4, z), new Vector3(1), 0, 1);
+    expect(throughGap.intersectObject(payload.root, true)).toHaveLength(0);
+    expect(sampleEastPrototypeHeight(bridge.centerX, z)).toBe(deck);
+    expect(sampleEastPrototypeHeight(rail, pond.z)).toBeNull();
+    expect(sampleEastPrototypeHeight(pond.x + 8, pond.z)).toBeNull();
+    expect(cellMeshes(payload.root).some(({ material }) => material === scenic.glow)).toBe(true);
+    const onDispose = vi.fn();
+    scenic.glow.addEventListener('dispose', onDispose);
+    scenic.setDusk(1);
+    expect(scenic.glow.emissiveIntensity).toBeGreaterThan(0);
+    scenic.setDusk(0);
+    expect(scenic.glow.emissiveIntensity).toBe(0);
+    payload.dispose();
+    pavilion.dispose();
+    expect(onDispose).not.toHaveBeenCalled();
+    scenic.dispose();
+    expect(onDispose).toHaveBeenCalledOnce();
+    for (const material of owned) material.dispose();
+  });
+
   it.each([24, 48])('%d 米 payload 仅生成指定 cell 的构件', (cellSize) => {
     const { materials, owned } = createMaterials();
     const { pond } = LAND_WORLD.prototype.east;
@@ -61,7 +149,7 @@ describe('阶段 4 · 东侧水院独立 cell payload', () => {
     expect(payload.root.userData['cell']).toBe(payload.key);
     expect(meshes.some(({ name }) => name === 'region-prototype-east-pond')).toBe(true);
     expect(meshes.some(({ name }) => name === 'region-prototype-east-pond-shore')).toBe(true);
-    expect(meshes.filter(({ material }) => material === materials.dark)).toHaveLength(1);
+    expect(meshes.filter(isForestFloor)).toHaveLength(1);
     for (const mesh of meshes)
       if (mesh.userData['cell'] !== undefined) expect(mesh.userData['cell']).toBe(payload.key);
 
@@ -126,7 +214,7 @@ describe('阶段 4 · 东侧水院独立 cell payload', () => {
         for (const z of [segmentStart, segmentEnd])
           expect(hasVertex(paving!, x, LAND_REGION_SURFACE_HEIGHT, z)).toBe(true);
 
-      const ground = cellMeshes(payload.root).find(({ material }) => material === materials.dark);
+      const ground = cellMeshes(payload.root).find(isForestFloor);
       expect(ground).toBeDefined();
       for (const x of [leftX, rightX])
         for (const z of [segmentStart, segmentEnd])
@@ -151,7 +239,7 @@ describe('阶段 4 · 东侧水院独立 cell payload', () => {
       row: Math.floor((z - LAND_WORLD.cellOrigin.z) / cellSize),
     };
     const payload = createEastRegionCellPayload(coordinates, materials, cellSize);
-    const ground = cellMeshes(payload.root).find(({ material }) => material === materials.dark);
+    const ground = cellMeshes(payload.root).find(isForestFloor);
     expect(ground).toBeDefined();
     const positions = ground!.geometry.getAttribute('position');
     const groundZ = Array.from({ length: positions.count }, (_, index) => positions.getZ(index));

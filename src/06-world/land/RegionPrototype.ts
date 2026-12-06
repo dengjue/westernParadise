@@ -1,9 +1,17 @@
-import { CircleGeometry, Group, Mesh, TorusGeometry } from 'three';
+import { Group, Mesh, RingGeometry } from 'three';
 import type { BufferGeometry } from 'three';
 import { LAND_CRAFT, LAND_REGION_SURFACE_HEIGHT, LAND_RENDER, LAND_WORLD } from '@/01-shared';
 import { LandCellResourceScope } from '@/02-core';
 import type { PureLandMaterials } from '@/05-materials';
 import { LandBuilder } from './Builder';
+import {
+  buildEastCourtBanks,
+  createEastCourtPalette,
+  eastCourtRidgeGeometry,
+  eastCourtWaterGeometry,
+} from './EastCourtScenery';
+import type { EastCourtPalette } from './EastCourtScenery';
+import { roofGeometry, roofPoint } from './Roof';
 
 export interface EastRegionCellCoordinates {
   readonly column: number;
@@ -72,6 +80,7 @@ export function createEastRegionCellPayload(
   coordinates: EastRegionCellCoordinates,
   materials: PureLandMaterials,
   cellSize: number = LAND_WORLD.cellSize,
+  sharedScenery?: EastCourtPalette,
 ): EastRegionCellPayload {
   const { east } = LAND_WORLD.prototype;
   const region = LAND_WORLD.regions.find(({ id }) => id === 'east-water-court');
@@ -101,6 +110,10 @@ export function createEastRegionCellPayload(
   root.userData['cell'] = key;
   const scope = new LandCellResourceScope();
   const ownedGeometries = new Set<BufferGeometry>();
+  let localScenery: EastCourtPalette | undefined;
+  const scenery = (): EastCourtPalette =>
+    sharedScenery ??
+    (localScenery ??= scope.own(createEastCourtPalette(), (value) => value.dispose()));
   const ownGeometry = <T extends BufferGeometry>(geometry: T): T => {
     if (!ownedGeometries.has(geometry)) {
       ownedGeometries.add(geometry);
@@ -149,7 +162,7 @@ export function createEastRegionCellPayload(
       const addGround = (minX: number, maxX: number, minZ: number, maxZ: number): void => {
         if (maxX <= minX || maxZ <= minZ) return;
         builder.box(
-          materials.dark,
+          scenery().ground,
           [(minX + maxX) / 2, groundTop - east.groundThickness / 2, (minZ + maxZ) / 2],
           [maxX - minX, east.groundThickness, maxZ - minZ],
         );
@@ -247,15 +260,16 @@ export function createEastRegionCellPayload(
     const eastCenterZ = (bounds.minZ + bounds.maxZ) / 2;
     if (contains(eastCenterX, eastCenterZ))
       builder.box(
-        materials.carvedStone,
+        materials.dark,
         [eastCenterX, boundaryY, eastCenterZ],
         [boundary.thickness, boundary.height, bounds.maxZ - bounds.minZ],
       );
 
     const { pond } = east;
     if (contains(pond.x, pond.z)) {
-      const waterGeometry = ownGeometry(new CircleGeometry(pond.radius, 48));
-      const water = new Mesh(waterGeometry, materials.jade);
+      const scenic = scenery();
+      const waterGeometry = ownGeometry(eastCourtWaterGeometry());
+      const water = new Mesh(waterGeometry, scenic.water);
       water.rotation.x = -Math.PI / 2;
       water.position.set(pond.x, groundTop + 0.035, pond.z);
       water.name = 'region-prototype-east-pond';
@@ -267,16 +281,31 @@ export function createEastRegionCellPayload(
       root.add(water);
 
       const shore = new Mesh(
-        ownGeometry(new TorusGeometry(pond.radius, 1.15, 8, 64)),
-        materials.carvedStone,
+        ownGeometry(new RingGeometry(pond.radius - 0.65, pond.radius, 64)),
+        scenic.rock,
       );
       shore.rotation.x = -Math.PI / 2;
-      shore.position.set(pond.x, groundTop + 0.06, pond.z);
+      shore.position.set(pond.x, groundTop + 0.048, pond.z);
       shore.name = 'region-prototype-east-pond-shore';
       shore.receiveShadow = true;
       shore.layers.enable(LAND_RENDER.layers.reflection);
       root.add(shore);
-
+      // 湖岸小件统一跟随池心载荷，不再按几何中心拆成数十个跨格绘制批。
+      const bankBuilder = new LandBuilder({
+        cellSize: LAND_WORLD.regionSize,
+        cellOrigin: [pond.x - LAND_WORLD.regionSize / 2, pond.z - LAND_WORLD.regionSize / 2],
+        detail: 'far',
+      });
+      try {
+        buildEastCourtBanks(bankBuilder, materials, scenic, groundTop + 0.035);
+        bankBuilder.flush(root);
+        root.traverse((object) => {
+          if (object instanceof Mesh) ownGeometry(object.geometry);
+        });
+      } catch (error) {
+        bankBuilder.abort();
+        throw error;
+      }
       // 简化步桥完整归入池心 cell，不沿池面切开。
       const bridge = pond.bridge;
       const bridgeCenterZ = (bridge.minZ + bridge.maxZ) / 2;
@@ -288,51 +317,128 @@ export function createEastRegionCellPayload(
         [bridge.centerX, bridgeHeight - bridgeDeckThickness / 2, bridgeCenterZ],
         [bridge.width, bridgeDeckThickness, bridgeLength],
       );
+      // 石边下探到支路表面，使原有高差读作短台阶，而非悬空黑缝。
+      const skirt = bridge.rise - bridgeDeckThickness;
+      builder.box(
+        materials.carvedStone,
+        [bridge.centerX, LAND_REGION_SURFACE_HEIGHT + skirt / 2, bridgeCenterZ],
+        [bridge.width - 0.06, skirt, bridgeLength - 0.02],
+      );
       for (const side of [-1, 1] as const) {
+        const x = bridge.centerX + side * (bridge.width / 2 - 0.18);
+        const railCap = 0.15;
         builder.box(
-          materials.goldDark,
-          [
-            bridge.centerX + side * (bridge.width / 2 - 0.18),
-            bridgeHeight + bridge.railHeight / 2,
-            bridgeCenterZ,
-          ],
-          [0.24, bridge.railHeight, bridgeLength],
+          materials.pathBronze,
+          [x, bridgeHeight + bridge.railHeight - railCap / 2, bridgeCenterZ],
+          [0.24, railCap, bridgeLength],
         );
+        const bays = Math.ceil(bridgeLength / 3.2);
+        for (let bay = 0; bay <= bays; bay++) {
+          const inset = 0.12;
+          const z = bridge.minZ + inset + ((bridgeLength - 2 * inset) * bay) / bays;
+          const post = bridge.railHeight - railCap;
+          builder.box(materials.carvedStone, [x, bridgeHeight + post / 2, z], [0.22, post, 0.22]);
+        }
       }
     }
 
     // 四柱观景台作为整体归入其中心 cell。
     const landmark = east.landmark;
     if (contains(landmark.x, landmark.z)) {
+      // 林脊随对岸亭台而非身后的池心驻留，走近亭时远景仍完整。
+      const scenic = scenery();
+      for (const far of [false, true]) {
+        const ridge = new Mesh(
+          ownGeometry(eastCourtRidgeGeometry(bounds.maxX, far)),
+          far ? scenic.far : scenic.near,
+        );
+        ridge.name = far ? 'east-court-far-ridge' : 'east-court-near-ridge';
+        root.add(ridge);
+      }
       const halfSpan = landmark.span / 2;
+      const eaveDrop = 0.68;
+      const pillarHeight = landmark.pillarHeight - eaveDrop;
       for (const xSide of [-1, 1] as const)
         for (const zSide of [-1, 1] as const)
           builder.box(
-            materials.carvedStone,
+            materials.wood,
             [
               landmark.x + xSide * halfSpan,
-              groundTop + landmark.pillarHeight / 2,
+              groundTop + pillarHeight / 2,
               landmark.z + zSide * halfSpan,
             ],
-            [landmark.pillarSize, landmark.pillarHeight, landmark.pillarSize],
+            [landmark.pillarSize, pillarHeight, landmark.pillarSize],
           );
+      const base = groundTop + pillarHeight;
+      const lamp = east.scenery.pavilionLamp;
+      // 小型檐灯只显示材质亮度，既没有灯光投射，也不进入安全净空的脚下区域。
+      for (const xSide of [-1, 1])
+        for (const zSide of [-1, 1]) {
+          const x = landmark.x + xSide * halfSpan;
+          const z = landmark.z + zSide * (halfSpan - lamp.inset);
+          const y = base - lamp.hang - lamp.shadeHeight / 2;
+          const shade = lamp.shadeWidth;
+          builder.box(scenic.lamp, [x, y, z], [shade, lamp.shadeHeight, shade]);
+          builder.box(
+            materials.wood,
+            [x, y + lamp.shadeHeight / 2, z],
+            [shade * 1.18, 0.11, shade * 1.18],
+          );
+          builder.box(
+            materials.wood,
+            [x, y - lamp.shadeHeight / 2, z],
+            [shade * 1.14, 0.09, shade * 1.14],
+          );
+          builder.rod(materials.wood, [x, y + lamp.shadeHeight / 2, z], [x, base - 0.22, z], 0.034);
+        }
+      for (const side of [-1, 1]) {
+        const beamY = base - 0.19;
+        const beamLength = landmark.span + landmark.pillarSize;
+        builder.box(
+          materials.wood,
+          [landmark.x, beamY, landmark.z + side * halfSpan],
+          [beamLength, 0.38, 0.44],
+        );
+        builder.box(
+          materials.wood,
+          [landmark.x + side * halfSpan, beamY, landmark.z],
+          [0.44, 0.38, beamLength],
+        );
+      }
+      const roof = {
+        x: landmark.x,
+        z: landmark.z,
+        base,
+        width: landmark.span + 2.4,
+        depth: landmark.span + 2.4,
+        height: landmark.roofHeight + eaveDrop,
+      };
+      builder.shapeOwned(roofGeometry(roof, 'far'), scenery().roof, [roof.x, roof.base, roof.z]);
+      for (let face = 0; face < 4; face++) {
+        const curve: [number, number, number][] = [];
+        for (let step = 0; step <= 8; step++) {
+          const point = roofPoint(step / 4 - 1, 1, face, roof.width, roof.depth, roof.height);
+          curve.push([roof.x + point.x, roof.base + point.y, roof.z + point.z]);
+        }
+        builder.tube(materials.pathBronze, curve, 0.095, 8);
+      }
       builder.box(
-        materials.jade,
-        [landmark.x, groundTop + landmark.pillarHeight, landmark.z],
-        [landmark.span + 1.2, 0.45, landmark.span + 1.2],
-      );
-      builder.box(
-        materials.gold,
-        [landmark.x, groundTop + landmark.pillarHeight + landmark.roofHeight / 2, landmark.z],
-        [landmark.span + 2.4, landmark.roofHeight, landmark.span + 2.4],
+        materials.pathBronze,
+        [landmark.x, base + roof.height - 0.06, landmark.z],
+        [roof.width * 0.52, 0.12, 0.14],
       );
     }
 
     builder.flush(root);
     root.traverse((object) => {
-      if (object instanceof Mesh) ownGeometry(object.geometry);
+      if (object instanceof Mesh) {
+        ownGeometry(object.geometry);
+        // 单一 payload 可含跨格的完整桥、池和林脊，标记所有权而非子批中心格。
+        object.userData['cell'] = key;
+      }
     });
   } catch (error) {
+    builder.abort();
     scope.dispose();
     root.clear();
     throw error;

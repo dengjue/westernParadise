@@ -3,6 +3,7 @@ import { LAND_RENDER, LAND_WORLD } from '@/01-shared';
 import { LandCellQueue, prioritizeLandCells } from '@/02-core';
 import type { LandCellCameraPose, LandCellCandidate, LandCellQueueSnapshot } from '@/02-core';
 import type { PureLandMaterials } from '@/05-materials';
+import { createEastCourtPalette } from './EastCourtScenery';
 import { createEastRegionCellPayload } from './RegionPrototype';
 import type { EastRegionCellPayload } from './RegionPrototype';
 
@@ -16,6 +17,7 @@ export interface EastRegionCellStreamSnapshot {
 export interface EastRegionCellStream {
   /** deltaMs 驱动低频 reconcile；null 姿态立即回收此前驻留的东区 cell。 */
   update(pose: LandCellCameraPose | null, deltaMs: number): void;
+  setDusk(weight: number): void;
   snapshot(): EastRegionCellStreamSnapshot;
   dispose(): void;
 }
@@ -77,6 +79,7 @@ export function createEastRegionCellStream(
     maxPending: MAX_PENDING,
     dispose: (payload) => payload.dispose(),
   });
+  const scenery = createEastCourtPalette();
   const buildWaiters: CellBuildWaiter[] = [];
   let desiredKeys = new Set<string>();
   let reconcileElapsedMs = RECONCILE_INTERVAL_MS;
@@ -129,6 +132,9 @@ export function createEastRegionCellStream(
   };
 
   return {
+    setDusk(weight): void {
+      scenery.setDusk(weight);
+    },
     update(pose, deltaMs): void {
       if (disposed) return;
       if (!pose) {
@@ -166,7 +172,7 @@ export function createEastRegionCellStream(
           .request(item.key, item.priority, (signal) => {
             return waitForBuildSlot(signal).then(() => {
               if (signal.aborted) throw new Error(`cell ${item.key} 加载已取消`);
-              return createEastRegionCellPayload(coordinates, materials, cellSize);
+              return createEastRegionCellPayload(coordinates, materials, cellSize, scenery);
             });
           })
           .then(
@@ -202,6 +208,7 @@ export function createEastRegionCellStream(
       try {
         queue.dispose();
       } finally {
+        scenery.dispose();
         regionRoot.clear();
       }
     },

@@ -74,6 +74,10 @@ function createWorldHandle(
 ) {
   let elapsed = 0;
   let disposed = false;
+  const updateEastDusk = (): void => {
+    eastCellStream?.setDusk(atmosphere.stats.transition.weights[2]!);
+  };
+  updateEastDusk();
   return {
     root,
     startup: {
@@ -88,7 +92,11 @@ function createWorldHandle(
     reflection: atmosphere.reflection,
     lighting: atmosphere.stats,
     cellSize,
-    setTime: atmosphere.setTime,
+    setTime(id: TimeOfDayId): void {
+      atmosphere.setTime(id);
+      // 减动效模式会直接取新时段，不能等进入常规动效循环才同步。
+      updateEastDusk();
+    },
     get cellStreaming() {
       return eastCellStream?.snapshot() ?? null;
     },
@@ -99,6 +107,7 @@ function createWorldHandle(
       elapsed += deltaMs / 1000;
       garden.update(elapsed);
       atmosphere.update(elapsed, deltaMs);
+      updateEastDusk();
       flowers.update(elapsed);
     },
     dispose(): void {
