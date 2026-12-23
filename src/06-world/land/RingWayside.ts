@@ -15,22 +15,30 @@ function fence(batch: RingBatch, start: number, side: number, count: number) {
     const x = start + pitch * i,
       z = axis(x);
     const y = landTerrainHeight(x, z);
-    batch.taper(x, y - 0.16, z, 0.09, 0.09, 1.26 + 0.13 * Math.sin(x), 0.9, c.reed, 5);
+    // 竹桩微倾与高低错落按世界坐标推导；幅度远小于 1.65 m 路缘余量，不侵占可走带。
+    const leanX = Math.sin(x * 0.63 + side) * 0.055;
+    const leanZ = Math.cos(x * 0.47 - side) * 0.045;
+    const height = 1.26 + 0.13 * Math.sin(x) + 0.07 * Math.sin(x * 1.9 + side);
+    const post = Math.sin(x * 2.1 + side) > 0.35 ? c.bamboo : c.reed;
+    batch.taper(x, y - 0.16, z, 0.09, 0.09, height, 0.9, post, 5, leanX, leanZ);
     if (i === count) continue;
     const nextZ = axis(x + pitch),
       nextY = landTerrainHeight(x + pitch, nextZ);
     for (const h of [0.38, 0.82]) {
+      // 相邻两跨横竿错开端点高差与前后位置，打破尺子般笔直的竹篱上沿。
+      const sag = Math.sin(x * 0.9 + h * 3 + side) * 0.035;
+      const shift = Math.sin(x * 0.7 + h) * 0.02;
       // 从路侧观看的双面横片；竹色上亮下暗，无需实心圆柱。
       const bar = (dx: number, dy: number) =>
         batch.vertex(
-          x + dx,
-          (dx ? nextY : y) + h + dy,
-          (dx ? nextZ : z) - side * 0.05,
+          x + dx + leanX * (dx ? 0.3 : 0.6),
+          (dx ? nextY : y) + h + dy + (dx ? -sag : sag),
+          (dx ? nextZ : z) - side * 0.05 + shift,
           dy ? c.shoot : c.wood,
         );
       batch.quad(bar(0, 0), bar(0, 0.11), bar(pitch, 0.11), bar(pitch, 0));
     }
-    batch.box(x, y + 0.78, z, 0.2, 0.16, 0.2, c.wood);
+    batch.box(x + leanX * 0.6, y + 0.78, z + leanZ * 0.6, 0.2, 0.16, 0.2, c.wood);
   }
 }
 

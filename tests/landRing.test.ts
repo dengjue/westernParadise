@@ -239,6 +239,49 @@ it('月洞至松岭与竹径中段的过渡点密度达标，补景仍避开可�
   mesh.geometry.dispose();
 });
 
+it('竹篱桩身微倾错落且不侵占可走带，地标面数不变', () => {
+  const batch = new RingBatch();
+  landmarks(batch, new Rng(37));
+  const mesh = batch.mesh(new MeshBasicMaterial(), 'fences');
+  const pos = mesh.geometry.getAttribute('position');
+  const [startX, side] = RING.fences[0]!;
+  const axis = (x: number) =>
+    -RING.span + RING.bend * Math.sin((x * Math.PI) / RING.half) + side * (RING.width + 1.65);
+  const leans: number[] = [];
+  for (let i = 0; i <= 6; i++) {
+    const x = startX + 2.35 * i,
+      z = axis(x);
+    const baseY = landTerrainHeight(x, z) - 0.16;
+    const height = 1.26 + 0.13 * Math.sin(x) + 0.07 * Math.sin(x * 1.9 + side);
+    const topY = baseY + height;
+    let sum = 0,
+      count = 0;
+    for (let v = 0; v < pos.count; v++) {
+      if (
+        Math.abs(pos.getX(v) - x) < 0.25 &&
+        Math.abs(pos.getZ(v) - z) < 0.25 &&
+        Math.abs(pos.getY(v) - topY) < 0.02
+      ) {
+        sum += pos.getX(v) - x;
+        count++;
+      }
+    }
+    expect(count).toBe(5);
+    leans.push(sum / count);
+  }
+  // 倾角按世界坐标变化，且远小于 1.65 m 路缘余量。
+  expect(new Set(leans.map((value) => value.toFixed(3))).size).toBeGreaterThan(3);
+  expect(Math.max(...leans.map(Math.abs))).toBeLessThan(0.07);
+  for (let v = 0; v < pos.count; v++) {
+    const x = pos.getX(v),
+      z = pos.getZ(v);
+    if (z > -RING.half - 12 || z < -RING.half + 12) continue;
+    expect(ringDistance(x, z)).toBeGreaterThan(RING.width);
+  }
+  expect(mesh.geometry.index!.count / 3).toBe(17603);
+  mesh.geometry.dispose();
+});
+
 it('石涧潭面与流水共用表面编码，地标合并网格面数不增', () => {
   const batch = new RingBatch();
   landmarks(batch, new Rng(37));
