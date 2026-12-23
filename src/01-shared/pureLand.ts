@@ -69,6 +69,8 @@ export const PURE_LAND = Object.freeze({
       description: '行树相当，珠网垂光。宝叶的细微色差，在风与光中交织。',
     },
   ],
+  // 中心青石御道：起止、板距、板宽/进深与错边幅度（米）；按世界坐标微错位打散直边。
+  jadePath: { startZ: -18, endZ: 102, pitch: 4, width: 8, depth: 3.8, wobble: 0.06 },
   paths: [
     { minX: -7, maxX: 7, minZ: -32, maxZ: 106, height: 1.2 },
     { minX: -85, maxX: 85, minZ: 75, maxZ: 91, height: 1.2 },

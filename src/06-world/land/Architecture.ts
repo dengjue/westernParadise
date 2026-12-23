@@ -475,14 +475,19 @@ export function* createArchitectureSteps(
     );
     yield;
   }
-  // 保留青砖、边线与横缝的几何，只收住脚前饰条的色差和高光，让殿檐留住暖色焦点。
-  for (let z = -18; z <= 102; z += 4) {
-    builder.box(m.jade, [0, 1.27, z], [8, 0.04, 3.8]);
+  // 青石御道与铜边按世界坐标微错位，打散每 4 米一块的尺子般直边；
+  // 铜边同步跟随石板宽度与进深，不增批次、顶点或三角形。
+  const jade = PURE_LAND.jadePath;
+  for (let z = jade.startZ; z <= jade.endZ; z += jade.pitch) {
+    const shift = Math.sin(z * 0.43 + 0.6) * jade.wobble;
+    const width = jade.width + Math.cos(z * 0.31) * jade.wobble;
+    const depth = jade.depth + Math.sin(z * 0.57) * jade.wobble;
+    builder.box(m.jade, [shift, 1.27, z], [width, 0.04, depth]);
     yield;
-    builder.box(m.pathBronze, [0, 1.3, z - 1.9], [8, 0.035, 0.055]);
+    builder.box(m.pathBronze, [shift, 1.3, z - jade.depth / 2], [width, 0.035, 0.055]);
     yield;
     for (const side of [-1, 1]) {
-      builder.box(m.pathBronze, [side * 4, 1.31, z], [0.045, 0.03, 3.8]);
+      builder.box(m.pathBronze, [shift + side * (width / 2), 1.31, z], [0.045, 0.03, depth]);
       yield;
     }
   }

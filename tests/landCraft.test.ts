@@ -164,6 +164,29 @@ describe('建筑与导航共同尺寸', () => {
       if (!Array.isArray(material)) material.dispose();
   });
 
+  it('青石御道石板按世界坐标微错位，批次与顶点不变', () => {
+    const jadeMesh = root.children.find(
+      (node): node is Mesh => node instanceof Mesh && node.material === materials.jade,
+    );
+    expect(jadeMesh).toBeDefined();
+    const pos = jadeMesh!.geometry.getAttribute('position');
+    const centers = new Map<number, number[]>();
+    for (let i = 0; i < pos.count; i++) {
+      const x = pos.getX(i),
+        y = pos.getY(i),
+        z = pos.getZ(i);
+      if (Math.abs(y - 1.29) > 0.005 || z < -20 || z > 104 || Math.abs(x) > 5) continue;
+      const key = Math.floor((z + 20) / 4);
+      const list = centers.get(key) ?? [];
+      list.push(x);
+      centers.set(key, list);
+    }
+    expect(centers.size).toBeGreaterThan(20);
+    const shifts = [...centers.values()].map((xs) => (Math.min(...xs) + Math.max(...xs)) / 2);
+    expect(Math.max(...shifts) - Math.min(...shifts)).toBeGreaterThan(0.05);
+    expect(Math.max(...shifts.map(Math.abs))).toBeLessThan(0.1);
+  });
+
   it('每级台阶实体顶面递增，最后一级与主殿台面接平，导航坡度误差不到一级', () => {
     const { stairs, hall, courtHeight } = LAND_STRUCTURE;
     const run = (stairs.frontZ - stairs.backZ) / stairs.count,
