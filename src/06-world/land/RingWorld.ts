@@ -437,11 +437,18 @@ function grasses(x0: number, z0: number, rng: Rng, low: boolean): RingBatch {
     const ly = groundY(lx, lz, ringDistance(lx, lz)) + 0.025;
     const r = 0.12 + rng.next() * 0.14;
     const color = i % 3 === 2 ? c.reed : i % 2 ? c.blossom : c.bud;
+    // 每片落瓣取一个方位角后沿长短轴铺开；它是整格 RNG 流的最后一步，
+    // 不改变前面草叶/野花/散石的位置与包围球，也不增任何图元。
+    const angle = rng.next() * Math.PI * 2;
+    const ux = Math.cos(angle) * r,
+      uz = Math.sin(angle) * r;
+    const vx = -Math.sin(angle) * r * RING.detail.fallenAspect,
+      vz = Math.cos(angle) * r * RING.detail.fallenAspect;
     batch.quad(
-      batch.vertex(lx - r, ly, lz, color, 0.7, 0, RING.surface.ground),
-      batch.vertex(lx, ly + 0.012, lz - r, color, 0.9, 0, RING.surface.ground),
-      batch.vertex(lx + r, ly, lz, color, 0.8, 0, RING.surface.ground),
-      batch.vertex(lx, ly + 0.012, lz + r, color, 0.75, 0, RING.surface.ground),
+      batch.vertex(lx - ux, ly, lz - uz, color, 0.7, 0, RING.surface.ground),
+      batch.vertex(lx + vx, ly + 0.012, lz + vz, color, 0.9, 0, RING.surface.ground),
+      batch.vertex(lx + ux, ly, lz + uz, color, 0.8, 0, RING.surface.ground),
+      batch.vertex(lx - vx, ly + 0.012, lz - vz, color, 0.75, 0, RING.surface.ground),
     );
   }
   return batch;

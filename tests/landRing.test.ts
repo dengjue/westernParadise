@@ -358,6 +358,39 @@ it('芦汀苇丛聚簇收敛面数，观水窗附近保持留白', () => {
   });
 });
 
+it('贴地落瓣朝向错落，仍留在原有合并细景格内', () => {
+  const root = new Group();
+  const build = createRingSteps(root, 37, false, { value: 0 });
+  let part = build.next();
+  while (!part.done) part = build.next();
+  const update = part.value;
+  update({ x: 0, z: 85, forwardX: 0, forwardZ: 1 }, 0);
+  update({ x: 0, z: 85, forwardX: 0, forwardZ: 1 }, 1);
+  const mesh = root.getObjectByName('ring-grasses') as Mesh;
+  expect(mesh).toBeDefined();
+  const pos = mesh.geometry.getAttribute('position');
+  const uv = mesh.geometry.getAttribute('uv');
+  const angles = new Set<string>();
+  let leaves = 0;
+  for (let i = 0; i + 3 < pos.count; i++) {
+    if (uv.getY(i) !== RING.surface.ground || uv.getY(i + 2) !== RING.surface.ground) continue;
+    const dx = pos.getX(i + 2) - pos.getX(i),
+      dz = pos.getZ(i + 2) - pos.getZ(i);
+    angles.add(Math.atan2(dz, dx).toFixed(1));
+    leaves++;
+  }
+  expect(leaves).toBeGreaterThan(10);
+  expect(angles.size).toBeGreaterThan(10);
+  expect(RING.detail.fallenAspect).toBeGreaterThan(0);
+  expect(RING.detail.fallenAspect).toBeLessThan(1);
+  root.traverse((node) => {
+    if (node instanceof Mesh) {
+      node.geometry.dispose();
+      node.material.dispose();
+    }
+  });
+});
+
 it('石涧水绢左右边缘带横波，流瀑网格面数不变', () => {
   const batch = new RingBatch();
   cascade(batch, new Rng(37));
