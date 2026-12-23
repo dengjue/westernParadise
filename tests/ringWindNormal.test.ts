@@ -50,6 +50,8 @@ describe('片叶风动时的法线传递', () => {
       'float seam=smoothstep(.466+gardenDapple*.012,.499,edge)',
     );
     expect(shader.fragmentShader).toContain('float speckle=sin(gardenPos.x*8.3');
+    expect(shader.fragmentShader).toContain('float swell=');
+    expect(shader.fragmentShader).toContain(`+${RING.detail.waterSwell.toFixed(2)}*`);
     expect(shader.fragmentShader).toContain('float fiber=sin(gardenPos.y*11.3');
     // 中档细纹由编译期条件隔离到「无图集且非低档」，不新增 define 或采样。
     expect(shader.fragmentShader).toContain('#if !defined(RING_ATLAS) && !defined(RING_LOW)');

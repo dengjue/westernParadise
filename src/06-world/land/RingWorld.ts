@@ -128,7 +128,14 @@ export function ringMaterial(
         // 纵向亮丝只作轻微摆动，沿不同流线错开水沫，避免整片等距的菱格。
         float thread=sin(gardenPos.x*24.+gardenPos.y*.46+gardenPos.z*1.7);
         float silk=sin(gardenPos.y*1.8+gardenTime*6.+thread*.55+gardenPos.x*2.1);
+#ifndef RING_LOW
+        // 低频涌动让细丝随波群明暗缓变，不另采样、不新增 varying。
+        float swell=${(1 - RING.detail.waterSwell).toFixed(2)}+${RING.detail.waterSwell.toFixed(2)}*
+          sin(gardenPos.x*.31+gardenPos.z*.27+gardenTime*.4);
+        diffuseColor.rgb*=1.08+(.096*thread+.12*silk)*swell;
+#else
         diffuseColor.rgb*=1.08+.096*thread+.12*silk;
+#endif
       }else if(abs(gardenKind-${s.canopy}.0)<.5){
         diffuseColor.rgb*=1.+(gardenFine-.5)*${d.canopyMottle.toFixed(3)}*2.;
       }else if(abs(gardenKind-${s.rock}.0)<.5){

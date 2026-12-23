@@ -188,6 +188,8 @@ export const RING = {
     mediumGrain: 0.045,
     // 中心白石水平台面的细颗粒幅度（苔斑固定为低对比，避免压暗金顶焦点）。
     stoneGrain: 0.022,
+    // 细水丝的低频涌动幅度（低档由 RING_LOW 关掉）。
+    waterSwell: 0.28,
     canopyMottle: 0.3,
     // 冠影与檐下暗部半径的世界坐标起伏幅度，打散规整椭圆边缘。
     shadeWobble: 0.12,

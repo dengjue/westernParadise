@@ -5,6 +5,11 @@
 
 ## [Unreleased]
 
+### 云水九境 · 70 号水纹涌动起伏 · 2026-12-24
+
+- `ringMaterial()` 的 `water` 分支按 `RING.detail.waterSwell` 叠加低频涌动，细水丝明暗随波群缓变；不新增采样或变体，低档由 `RING_LOW` 沿用原公式。
+- `npm run verify` 55 文件 / 374 项通过；`verify:budget -- final70` 与五组 45 张离线实拍通过，预算不增；单文件 1,569,883 字节（1.497 MiB）。[70 号方案](02-方案/70-云水九境-水纹涌动起伏.md)。
+
 ### 云水九境 · 69 号冠影檐影边缘起伏 · 2026-12-24
 
 - `RingBatch.shadeGround()` 按 `RING.detail.shadeWobble` 给烘进地形顶点色的冠影/檐影半径加世界坐标起伏，中心暗度与近远 LOD 一致性不变，不增顶点或程序。
