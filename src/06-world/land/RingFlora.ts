@@ -20,13 +20,37 @@ function branch(
   const start = batch.count;
   // 斜枝的截面沿生长方向偏转，接近水平时仍有可见的厚度。
   const length = Math.hypot(dx, dy, dz);
+  // 由世界坐标推导一个小肘部与三棱侧面的折角：两环按方位错开后，
+  // 每个侧面沿对角线折出弧度，直杆因此在近景读成带枝节的弯枝。
+  // 幅度不超过半径，枝条两端仍埋在树干与花簇内；顶点与三角形数完全不变。
+  const bend = Math.min(radius * 1.4, length * 0.05);
+  const elbow = Math.sin(x * 0.9 + y * 0.7 + z * 1.1) * bend;
+  const px = -dz / length,
+    pz = dx / length;
   for (let i = 0; i < 3; i++) {
     const a = (i * Math.PI * 2) / 3;
     const u = Math.cos(a) * radius,
       v = Math.sin(a) * radius;
     const lift = -(u * dx + v * dz) / length;
-    batch.vertex(x + u, y + lift, z + v, color, 0.64);
-    batch.vertex(x + dx + u * 0.45, y + dy + lift * 0.45, z + dz + v * 0.45, color, 1.1);
+    const fold = Math.sin(a * 2 + 0.7) * bend * 0.55;
+    batch.vertex(
+      x + px * (elbow + fold) + u,
+      y + lift,
+      z + pz * (elbow + fold) + v,
+      color,
+      0.64,
+      0,
+      surface.bark,
+    );
+    batch.vertex(
+      x + dx + px * (fold - elbow) + u * 0.45,
+      y + dy + lift * 0.45,
+      z + dz + pz * (fold - elbow) + v * 0.45,
+      color,
+      1.1,
+      0,
+      surface.bark,
+    );
     const base = start + i * 2;
     const next = start + ((i + 1) % 3) * 2;
     batch.quad(base, base + 1, next + 1, next);

@@ -106,8 +106,9 @@ export function ringMaterial(
           '#include <normal_fragment_begin>',
           `#include <normal_fragment_begin>
 #ifdef RING_BRUSH
-        // 交叉叶片代表同一团花叶，用一致的朝天漫射代替相交平面各自的阴阳面。
-        if(gardenKind>${s.spray - 0.5}) normal=viewMatrix[1].xyz;
+        // 交叉叶片代表同一团花叶，用一致的朝天漫射代替相交平面各自的阴阳面；
+        // 只匹配簇叶编码，避免树皮等更高编号被一并压平。
+        if(abs(gardenKind-${s.spray}.0)<.5) normal=viewMatrix[1].xyz;
 #endif`,
         )
         .replace(
@@ -135,6 +136,18 @@ export function ringMaterial(
         float strata=abs(fract(gardenPos.y*.31+gardenMottle*.2)-.5);
         float wet=1.-smoothstep(0.,26.,length(gardenXZ-vec2(${RING.falls.x}.0,${RING.falls.z}.0)));
         diffuseColor.rgb*=(.9+.38*gardenMottle)*(1.-smoothstep(.34,.49,strata)*.19-wet*.1);
+#ifndef RING_LOW
+        // 近岩细颗粒：两路错相正弦给出石面麻点，不采样、不新增 varying。
+        float speckle=sin(gardenPos.x*8.3+gardenPos.z*6.7)*sin(gardenPos.y*9.1-gardenPos.x*2.7);
+        diffuseColor.rgb*=1.+speckle*.048;
+#endif
+      }else if(abs(gardenKind-${s.bark}.0)<.5){
+#ifndef RING_LOW
+        // 树皮纵纹：沿枝干高度的两路纤维错相，相位取世界坐标使邻枝不重复。
+        float fiber=sin(gardenPos.y*11.3+gardenPos.x*3.7+gardenPos.z*2.9)*
+          sin(gardenPos.y*4.1-gardenPos.x*6.3+gardenPos.z*1.9);
+        diffuseColor.rgb*=1.+fiber*.14;
+#endif
       }else if(abs(gardenKind-${s.blade}.0)<.5){
         diffuseColor.rgb*=.94+.24*gardenFine;
       }else if(gardenKind>=${s.shore - 0.5} && gardenKind<${s.paving + 0.5}){

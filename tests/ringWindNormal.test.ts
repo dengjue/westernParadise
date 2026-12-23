@@ -49,9 +49,13 @@ describe('片叶风动时的法线传递', () => {
     expect(shader.fragmentShader).toContain(
       'float seam=smoothstep(.466+gardenDapple*.012,.499,edge)',
     );
-    // 流水、苇叶、岩石与树冠不得错用相邻类别的片元逻辑。
-    const { water, blade, rock, canopy } = RING.surface;
-    for (const code of [water, blade, rock, canopy])
+    expect(shader.fragmentShader).toContain('float speckle=sin(gardenPos.x*8.3');
+    expect(shader.fragmentShader).toContain('float fiber=sin(gardenPos.y*11.3');
+    // 朝天法线只匹配簇叶精确区间，树皮等更高编号不得被压平。
+    expect(shader.fragmentShader).toContain(`if(abs(gardenKind-${RING.surface.spray}.0)<.5)`);
+    // 流水、苇叶、岩石、树冠与树皮不得错用相邻类别的片元逻辑。
+    const { water, blade, rock, canopy, bark } = RING.surface;
+    for (const code of [water, blade, rock, canopy, bark])
       expect(shader.fragmentShader).toContain(`abs(gardenKind-${code}.0)<.5`);
   });
 

@@ -168,6 +168,8 @@ export const RING = {
     rock: 4,
     canopy: 5,
     spray: 6,
+    // 木质枝干与竹竿：片元据此画出纵纹，不新增材质或纹理。
+    bark: 7,
   },
   // 原有庭树叶脉贴图的 RGB 继续用于叶面，空闲 Alpha 上半画簇花，下段画竹枝。
   brush: { size: 256, height: 384, seed: 915, coverage: 0.19, wind: 0.115 },

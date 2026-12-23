@@ -13,6 +13,7 @@ import { createRingSteps } from '@/06-world/land/RingWorld';
 import { approaches, horizon, landscape } from '@/06-world/land/RingLandscape';
 import { RingBatch } from '@/06-world/land/RingBatch';
 import { landmarks } from '@/06-world/land/RingLandmarks';
+import { groveTree } from '@/06-world/land/RingFlora';
 
 it('六处小品在水面以上、坡上有基础，门廊与花枝给主路留出净高', () => {
   const batch = new RingBatch();
@@ -147,6 +148,37 @@ it('定点补景落在可走带外，并全部并入地标合并网格', () => {
   }
   mesh.geometry.dispose();
   material.dispose();
+});
+
+it('杏枝带折面弯折并独占树皮编码，近景树形面数不增', () => {
+  const batch = new RingBatch();
+  groveTree(batch, 402130, -240, 0, 240, 10, 'apricot');
+  const mesh = batch.mesh(new MeshBasicMaterial(), 'apricot');
+  const uv = mesh.geometry.getAttribute('uv');
+  const pos = mesh.geometry.getAttribute('position');
+  let bark = 0;
+  for (let i = 0; i < uv.count; i++) if (uv.getY(i) === RING.surface.bark) bark++;
+  // 1 主干 + 3 侧枝，每枝两环三棱共 6 顶点 / 6 三角形；折角只改位置不改拓扑。
+  expect(bark).toBe(24);
+  expect(mesh.geometry.index!.count / 3).toBe(48);
+  const normal = (a: number, b: number, c: number) => {
+    const ab = [pos.getX(b) - pos.getX(a), pos.getY(b) - pos.getY(a), pos.getZ(b) - pos.getZ(a)];
+    const ac = [pos.getX(c) - pos.getX(a), pos.getY(c) - pos.getY(a), pos.getZ(c) - pos.getZ(a)];
+    return [
+      ab[1]! * ac[2]! - ab[2]! * ac[1]!,
+      ab[2]! * ac[0]! - ab[0]! * ac[2]!,
+      ab[0]! * ac[1]! - ab[1]! * ac[0]!,
+    ];
+  };
+  // 三棱侧面沿对角线折出弧度：同一侧面的两片三角形法线不再完全一致。
+  const index = mesh.geometry.index!;
+  const first = normal(index.getX(0), index.getX(1), index.getX(2));
+  const second = normal(index.getX(3), index.getX(4), index.getX(5));
+  const dot =
+    (first[0]! * second[0]! + first[1]! * second[1]! + first[2]! * second[2]!) /
+    (Math.hypot(...first) * Math.hypot(...second));
+  expect(dot).toBeLessThan(0.9999);
+  mesh.geometry.dispose();
 });
 
 it('石涧潭面与流水共用表面编码，地标合并网格面数不增', () => {
