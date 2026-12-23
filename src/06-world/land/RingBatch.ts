@@ -35,8 +35,13 @@ export class RingBatch {
     for (let index = start; index < end; index++) {
       const surface = this.uv[index * 2 + 1]!;
       if (surface < RING.surface.shore - 0.5 || surface > RING.surface.paving + 0.5) continue;
-      const nx = (this.points[index * 3]! - x) / radiusX;
-      const nz = (this.points[index * 3 + 2]! - z) / radiusZ;
+      const px = this.points[index * 3]!,
+        pz = this.points[index * 3 + 2]!;
+      // 半径按世界坐标轻微起伏，让冠影与檐下暗部边缘不再是一圈规整椭圆；
+      // 近远两档调用同一公式，切档不跳变，也不改顶点或 RNG 流。
+      const wobble = 1 + Math.sin(px * 0.23 + pz * 0.31 + x * 0.07) * RING.detail.shadeWobble;
+      const nx = (px - x) / (radiusX * wobble);
+      const nz = (pz - z) / (radiusZ * wobble);
       const d2 = nx * nx + nz * nz;
       if (d2 >= 1) continue;
       const falloff = (1 - d2) ** 2 * strength;

@@ -55,6 +55,26 @@ describe('合并网格的分区微染与表面编码', () => {
     mesh.geometry.dispose();
   });
 
+  it('冠影边缘按世界坐标起伏，中心强度与范围约束不变', () => {
+    const batch = new RingBatch();
+    const center = batch.vertex(10, 0, 10, 0xffffff, 1, 0, RING.surface.ground);
+    const east = batch.vertex(13, 0, 10, 0xffffff, 1, 0, RING.surface.ground);
+    const west = batch.vertex(7, 0, 10, 0xffffff, 1, 0, RING.surface.ground);
+    const outside = batch.vertex(30, 0, 10, 0xffffff, 1, 0, RING.surface.ground);
+    batch.shadeGround(0, 4, 10, 10, 4, 0.5, [0.8, 0.9, 1]);
+    const mesh = batch.mesh(new MeshBasicMaterial({ vertexColors: true }), 'wobble');
+    const colors = mesh.geometry.getAttribute('color');
+    expect(colors.getX(center)).toBeCloseTo(0.9, 5);
+    expect(colors.getX(outside)).toBe(1);
+    expect(colors.getX(east)).toBeLessThan(1);
+    expect(colors.getX(west)).toBeLessThan(1);
+    // 同一半径上的东西两点因世界坐标相位不同，压暗程度不再完全对称。
+    expect(Math.abs(colors.getX(east) - colors.getX(west))).toBeGreaterThan(0.001);
+    expect(RING.detail.shadeWobble).toBeGreaterThan(0);
+    expect(RING.detail.shadeWobble).toBeLessThan(0.3);
+    mesh.geometry.dispose();
+  });
+
   it('笔刷的明度收敛只改颜色，不改坐标与索引', () => {
     const a = new RingBatch(),
       b = new RingBatch();
