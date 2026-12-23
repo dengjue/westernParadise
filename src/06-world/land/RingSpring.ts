@@ -80,8 +80,20 @@ function ribbon(
     const pz = z + (row === 0 ? -0.7 : t * 2.35) + Math.sin(phase * 3) * 0.14;
     const w = width * (0.57 + 0.43 * t * t);
     const tone = row === 4 ? c.spray : row === 0 ? c.flow : color;
-    for (const side of [-1, 1])
-      batch.vertex(px + w * side, y, pz, tone, 1.14 + side * 0.1, 0, surface.water);
+    const wave = falls.ribbonWave;
+    for (const side of [-1, 1]) {
+      // 左右边缘按行与相位错开小幅横波；顶行 t=0 垂向不动，水绢仍贴住岩唇。
+      const ripple = Math.sin(phase * 4.3 + row * 1.65 + side * 1.1);
+      batch.vertex(
+        px + w * side + ripple * wave.cross,
+        y + ripple * wave.drop * t,
+        pz + Math.cos(phase * 2.9 + row * 1.2 + side) * wave.cross,
+        tone,
+        1.14 + side * 0.1 + ripple * wave.shade,
+        0,
+        surface.water,
+      );
+    }
     if (row) {
       const end = start + 2 * row;
       batch.quad(end - 2, end - 1, end + 1, end);

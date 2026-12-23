@@ -58,6 +58,8 @@ export const RING = {
     rockSides: 7,
     cliffCount: 25,
     basinRadius: 10.6,
+    // 水绢左右边缘的横波幅度（米，明暗按同相位小幅错开）。
+    ribbonWave: { cross: 0.09, drop: 0.14, shade: 0.06 },
     trees: [
       [-14, -2, 12],
       [11, 1, 10],

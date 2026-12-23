@@ -14,6 +14,7 @@ import { approaches, horizon, landscape } from '@/06-world/land/RingLandscape';
 import { RingBatch } from '@/06-world/land/RingBatch';
 import { landmarks } from '@/06-world/land/RingLandmarks';
 import { groveTree } from '@/06-world/land/RingFlora';
+import { cascade } from '@/06-world/land/RingSpring';
 
 it('六处小品在水面以上、坡上有基础，门廊与花枝给主路留出净高', () => {
   const batch = new RingBatch();
@@ -354,6 +355,23 @@ it('芦汀苇丛聚簇收敛面数，观水窗附近保持留白', () => {
       node.material.dispose();
     }
   });
+});
+
+it('石涧水绢左右边缘带横波，流瀑网格面数不变', () => {
+  const batch = new RingBatch();
+  cascade(batch, new Rng(37));
+  const mesh = batch.mesh(new MeshBasicMaterial(), 'cascade');
+  const pos = mesh.geometry.getAttribute('position');
+  const uv = mesh.geometry.getAttribute('uv');
+  let rippled = 0;
+  for (let i = 0; i + 1 < uv.count; i += 2) {
+    if (uv.getY(i) !== RING.surface.water || uv.getY(i + 1) !== RING.surface.water) continue;
+    if (Math.abs(pos.getZ(i) - pos.getZ(i + 1)) > 0.3) continue;
+    if (Math.abs(pos.getY(i) - pos.getY(i + 1)) > 0.005) rippled++;
+  }
+  expect(rippled).toBeGreaterThan(40);
+  expect(mesh.geometry.index!.count / 3).toBe(7360);
+  mesh.geometry.dispose();
 });
 
 it('石涧潭面与流水共用表面编码，地标合并网格面数不增', () => {
