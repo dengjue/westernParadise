@@ -126,6 +126,10 @@ describe('LandAvatar 程序化角色（规范 W2）', () => {
       if (node.name.startsWith('player-')) parts.set(node.name, node);
     });
     expect(parts.has('player-body')).toBe(true);
+    expect(parts.has('player-sash')).toBe(true);
+    expect(parts.has('player-sash-knot')).toBe(true);
+    expect(parts.has('player-sash-tail-left')).toBe(true);
+    expect(parts.has('player-sash-tail-right')).toBe(true);
     expect(parts.has('player-head')).toBe(true);
     expect(parts.has('player-arm-pivot--1')).toBe(true);
     expect(parts.has('player-leg-pivot-1')).toBe(true);
@@ -832,6 +836,24 @@ describe('LandCamera 第三人称步行（规范 W3/W4/W5）', () => {
     f.control.dispose();
   });
 
+  it('无遮挡时向内滚动无需重进景点，实际镜头即可缩至下限并再次拉远', () => {
+    const f = fixture();
+    f.control.startWalking(true);
+    const anchor = f.avatar.root.position.clone();
+    const cfg = LAND_AVATAR.camera;
+    anchor.y += cfg.lookAtHeight;
+    for (let i = 0; i < 6; i++) {
+      f.setZoom(-1);
+      f.advance(1 / 60);
+    }
+    f.advance(1);
+    expect(f.camera.position.distanceTo(anchor)).toBeCloseTo(cfg.minDistance, 3);
+    f.setZoom(1);
+    f.advance(2);
+    expect(f.camera.position.distanceTo(anchor)).toBeCloseTo(cfg.minDistance + cfg.distanceStep, 3);
+    f.control.dispose();
+  });
+
   it('滚轮调距被钳制在配置范围内，俯仰被钳制在 [-0.5, 1.15]', () => {
     const f = fixture();
     f.control.startWalking(true);
@@ -997,13 +1019,13 @@ describe('LandCamera 第三人称步行（规范 W3/W4/W5）', () => {
     f.parent.add(canopy);
     f.events.emit('land:flightToggle', {});
     expect(f.control.isFlying).toBe(true);
-    expect(notices.at(-1)).toContain('下方有屋檐');
+    expect(notices.at(-1)).toContain('已就近调整');
     f.parent.remove(canopy);
 
     f.events.emit('land:flightToggle', {});
     expect(notices).toEqual([
       '已起飞：WASD 平移，E/Q 升降，V 请求降落。',
-      '下方有屋檐、树冠或构件遮挡；请移到开阔地面上方再降落。',
+      '正下方不适合落脚，已就近调整到开阔地面，正在平稳降落…',
       '正在平稳降落…',
     ]);
     expect(f.control.isFlying).toBe(true);
@@ -1023,25 +1045,39 @@ describe('LandCamera 第三人称步行（规范 W3/W4/W5）', () => {
     f.control.dispose();
   });
 
-  it('下方没有可走地面时拒绝降落并保持飞行，不传送角色', () => {
+  it('世界边界外没有落点时拒绝降落并保持飞行，不传送角色', () => {
     const f = fixture();
     const notices: string[] = [];
     f.events.on('land:flightNotice', ({ message }) => notices.push(message));
     f.control.startWalking(true);
     f.events.emit('land:flightToggle', {});
     f.advance(15);
-    // 先沿世界 +x 飞到东区，再朝北飞至莲池上方、避开桥面。
-    f.input.moveAxis.x = 1;
-    f.advance(60);
-    f.input.moveAxis.x = 0;
-    f.input.moveAxis.z = 1;
-    f.advance(15);
-    f.input.moveAxis.z = 0;
+    const position = (f.control as unknown as { position: Vector3 }).position;
+    position.set(400, LAND_FLIGHT.minAltitude, 400);
     const before = f.avatar.root.position.clone();
     f.events.emit('land:flightToggle', {});
     expect(f.control.isFlying).toBe(true);
-    expect(notices.at(-1)).toContain('没有安全步行面');
+    expect(notices.at(-1)).toContain('附近没有安全落点');
     expect(f.avatar.root.position.toArray()).toEqual(before.toArray());
+    f.control.dispose();
+  });
+
+  it('野外铺装游线之外也能直接降落并恢复步行', () => {
+    const f = fixture();
+    f.control.startWalking(true);
+    f.events.emit('land:flightToggle', {});
+    f.advance(15);
+    const position = (f.control as unknown as { position: Vector3 }).position;
+    // 西北松岭：离开核心铺装与环道，只有自然地形。
+    position.set(-260, LAND_FLIGHT.minAltitude, -250);
+    f.events.emit('land:flightToggle', {});
+    expect(f.control.isFlying).toBe(true);
+    f.advance(20);
+    expect(f.control.isFlying).toBe(false);
+    expect(f.control.isWalking).toBe(true);
+    expect(f.avatar.root.position.x).toBeCloseTo(-260, 1);
+    expect(f.avatar.root.position.z).toBeCloseTo(-250, 1);
+    expect(f.avatar.root.position.y).toBeGreaterThan(0);
     f.control.dispose();
   });
 

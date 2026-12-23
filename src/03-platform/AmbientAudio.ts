@@ -309,6 +309,11 @@ export class AmbientAudio {
     this.waterWeight = distanceWeight(LAND_SOUND.water, x, y, z);
     this.groveWeight = distanceWeight(LAND_SOUND.grove, x, y, z);
     this.bellWeight = distanceWeight(LAND_SOUND.bell, x, y, z);
+    for (const stream of LAND_SOUND.streams)
+      this.waterWeight = Math.max(this.waterWeight, distanceWeight(stream, x, y, z));
+    for (const grove of LAND_SOUND.woods)
+      this.groveWeight = Math.max(this.groveWeight, distanceWeight(grove, x, y, z));
+    this.bellWeight = Math.max(this.bellWeight, distanceWeight(LAND_SOUND.pavilion, x, y, z));
     if (this.context) {
       const now = this.context.currentTime;
       this.waterGain?.gain.setTargetAtTime(

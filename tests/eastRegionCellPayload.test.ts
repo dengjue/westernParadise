@@ -118,6 +118,19 @@ describe('阶段 4 · 东侧水院独立 cell payload', () => {
     const throughGap = new Raycaster(new Vector3(rail - 0.5, deck + 0.4, z), new Vector3(1), 0, 1);
     expect(throughGap.intersectObject(payload.root, true)).toHaveLength(0);
     expect(sampleEastPrototypeHeight(bridge.centerX, z)).toBe(deck);
+    expect(
+      payload.root.children.filter((child) => child.name === 'east-court-floating-leaf').length,
+    ).toBe(16);
+    for (const side of [-1, 1]) {
+      const edge = side < 0 ? bridge.minZ : bridge.maxZ;
+      for (const fraction of [0, 0.1, 0.5, 0.9, 1]) {
+        const at = edge - side * fraction * bridge.rampLength;
+        const ray = new Raycaster(new Vector3(bridge.centerX, deck + 1, at), new Vector3(0, -1, 0));
+        const surface = ray.intersectObject(payload.root)[0]?.point.y;
+        expect(surface).toBeCloseTo(LAND_REGION_SURFACE_HEIGHT + fraction * bridge.rise, 5);
+        expect(sampleEastPrototypeHeight(bridge.centerX, at)).toBeCloseTo(surface!, 5);
+      }
+    }
     expect(sampleEastPrototypeHeight(rail, pond.z)).toBeNull();
     expect(sampleEastPrototypeHeight(pond.x + 8, pond.z)).toBeNull();
     expect(cellMeshes(payload.root).some(({ material }) => material === scenic.glow)).toBe(true);

@@ -1,0 +1,276 @@
+import { expect, it } from 'vitest';
+import { LAND_WORLD, LAND_TOURS, PURE_LAND, RING } from '@/01-shared';
+import {
+  landTerrainHeight,
+  moveLandPosition,
+  resolveLandRegionSeed,
+  ringDistance,
+  Rng,
+  sampleLandHeight,
+} from '@/02-core';
+import { DoubleSide, Group, Mesh, MeshBasicMaterial, Raycaster, Vector3 } from 'three';
+import { createRingSteps } from '@/06-world/land/RingWorld';
+import { approaches, horizon, landscape } from '@/06-world/land/RingLandscape';
+import { RingBatch } from '@/06-world/land/RingBatch';
+import { landmarks } from '@/06-world/land/RingLandmarks';
+
+it('六处小品在水面以上、坡上有基础，门廊与花枝给主路留出净高', () => {
+  const batch = new RingBatch();
+  landmarks(batch, new Rng(37));
+  const material = new MeshBasicMaterial({ side: DoubleSide });
+  const mesh = batch.mesh(material, 'landmarks');
+  // 对实际网格打向上射线：从地底先遇基脚，再出地面。景牌测两侧支柱，亭测四角。
+  for (const { kind, x, z } of RING.gardenNodes) {
+    const width = kind === 'pavilion' ? RING.pavilion.post : kind === 'plaque' ? 1.2 : 0;
+    for (const dx of width ? [-width, width] : [0]) {
+      for (const dz of kind === 'pavilion' ? [-width, width] : [0]) {
+        const px = x + dx,
+          pz = z + dz;
+        const y = landTerrainHeight(px, pz);
+        expect(y).toBeGreaterThan(PURE_LAND.waterY);
+        expect(ringDistance(px, pz)).toBeGreaterThan(RING.width);
+        const ray = new Raycaster(new Vector3(px, y - 3, pz), new Vector3(0, 1, 0));
+        const hits = ray.intersectObject(mesh);
+        expect(hits[0]?.point.y, `${kind} ${px},${pz}`).toBeLessThan(y);
+        expect(hits.some((hit) => hit.point.y > y)).toBe(true);
+      }
+    }
+  }
+  // 穿门时对路宽内多条平行线扫掠，能查出“顶点都在路外、横梁却横穿路面”的问题。
+  // 按真实道路轴线取样：偏心布置的月洞中心与路中心不同。
+  for (const [x, z] of [
+    [0, RING.gate.z],
+    [-RING.span, RING.moon.z],
+    [-RING.span, RING.moon.z - 15],
+  ] as const) {
+    const axis = x + RING.bend * Math.sin((z * Math.PI) / RING.half);
+    for (let i = -10; i <= 10; i++) {
+      const px = axis + (RING.width * i) / 10;
+      expect(ringDistance(px, z)).toBeLessThanOrEqual(RING.width + 0.0001);
+      const origin = new Vector3(px, landTerrainHeight(px, z) + 0.1, z);
+      const ray = new Raycaster(origin, new Vector3(0, 1, 0), 0, 2.5);
+      expect(ray.intersectObject(mesh), `道路净空 ${px},${z}`).toHaveLength(0);
+    }
+  }
+  mesh.geometry.dispose();
+  material.dispose();
+});
+
+it('核心四向补道具有与行走采样一致的实体表面', () => {
+  const batch = new RingBatch();
+  approaches(batch);
+  const material = new MeshBasicMaterial({ side: DoubleSide });
+  const mesh = batch.mesh(material, 'approaches');
+  for (const [x, z] of [
+    [99, 83],
+    [-98, 83],
+    [-104, 44],
+    [-113, 0],
+    [0, -106],
+    [0, 112],
+    [240, 119],
+    [240, -119],
+    [246, -46],
+    [252, -25],
+  ] as const) {
+    const ray = new Raycaster(new Vector3(x, 10, z), new Vector3(0, -1, 0));
+    expect(ray.intersectObject(mesh)[0]?.point.y).toBeCloseTo(sampleLandHeight(x, z, true)!);
+  }
+  mesh.geometry.dispose();
+  material.dispose();
+});
+
+it('远岫按层渐变，山脚暖雾与山顶冷岭使用不同顶点色', () => {
+  const batch = new RingBatch();
+  horizon(batch, new Rng(42));
+  const material = new MeshBasicMaterial();
+  const mesh = batch.mesh(material, 'horizon');
+  const positions = mesh.geometry.getAttribute('position');
+  const colors = mesh.geometry.getAttribute('color');
+  let graded = 0;
+  for (let i = 0; i + 1 < positions.count; i += 2) {
+    if (positions.getY(i) >= positions.getY(i + 1)) continue;
+    const bottom = [colors.getX(i), colors.getY(i), colors.getZ(i)];
+    const top = [colors.getX(i + 1), colors.getY(i + 1), colors.getZ(i + 1)];
+    if (bottom.some((value, axis) => Math.abs(value - top[axis]!) > 0.01)) graded++;
+  }
+  expect(graded).toBeGreaterThan(100);
+  mesh.geometry.dispose();
+  material.dispose();
+});
+
+it('月洞借景与桥头框景退到游线外，仍在同一合并网格', () => {
+  const batch = new RingBatch();
+  landmarks(batch, new Rng(37));
+  const material = new MeshBasicMaterial({ side: DoubleSide });
+  const mesh = batch.mesh(material, 'landmarks');
+  const positions = mesh.geometry.getAttribute('position');
+  const nearest = (x: number, z: number) => {
+    let best = Infinity;
+    for (let i = 0; i < positions.count; i++)
+      best = Math.min(best, Math.hypot(positions.getX(i) - x, positions.getZ(i) - z));
+    return best;
+  };
+  const bridge = LAND_WORLD.prototype.east.pond.bridge;
+  expect(nearest(RING.moon.x - 16, RING.moon.z + 25)).toBeLessThan(2);
+  expect(nearest(RING.moon.x - 10, RING.moon.z + 7)).toBeLessThan(2);
+  expect(nearest(bridge.centerX - 16, bridge.minZ + 15)).toBeLessThan(2);
+  for (let i = 0; i < positions.count; i++) {
+    const x = positions.getX(i),
+      z = positions.getZ(i);
+    if (z < RING.moon.z || z > RING.moon.z + 45 || x > -220 || x < -275) continue;
+    const above = positions.getY(i) - landTerrainHeight(x, z);
+    if (above > 0.2 && above < 2.4) expect(ringDistance(x, z)).toBeGreaterThanOrEqual(RING.width);
+  }
+  mesh.geometry.dispose();
+  material.dispose();
+});
+
+it('定点补景落在可走带外，并全部并入地标合并网格', () => {
+  const batch = new RingBatch();
+  landmarks(batch, new Rng(37));
+  const material = new MeshBasicMaterial({ side: DoubleSide });
+  const mesh = batch.mesh(material, 'landmarks');
+  const positions = mesh.geometry.getAttribute('position');
+  const targets: [number, number][] = [
+    ...RING.journey.rocks.map(([x, z]) => [x, z] as [number, number]),
+    ...RING.journey.pines.map(([x, z]) => [x, z] as [number, number]),
+    ...RING.journey.apricots.map(([x, z]) => [x, z] as [number, number]),
+    ...RING.journey.bamboo.map(([x, z]) => [x, z] as [number, number]),
+  ];
+  for (const [x, z] of targets) {
+    expect(ringDistance(x, z)).toBeGreaterThan(RING.width + 2);
+    let found = false;
+    for (let i = 0; i < positions.count && !found; i++)
+      found = Math.hypot(positions.getX(i) - x, positions.getZ(i) - z) < 2.6;
+    expect(found, `补景 ${x},${z}`).toBe(true);
+  }
+  mesh.geometry.dispose();
+  material.dispose();
+});
+
+it('石涧潭面与流水共用表面编码，地标合并网格面数不增', () => {
+  const batch = new RingBatch();
+  landmarks(batch, new Rng(37));
+  const mesh = batch.mesh(new MeshBasicMaterial(), 'spring');
+  const uv = mesh.geometry.getAttribute('uv');
+  let water = 0;
+  for (let i = 0; i < uv.count; i++) if (uv.getY(i) === RING.surface.water) water++;
+  expect(water).toBeGreaterThan(700);
+  expect(mesh.geometry.index!.count / 3).toBe(17603);
+  mesh.geometry.dispose();
+});
+
+it('中心南缘的过渡带让近界顶点偏向暖石，远处保持草色', () => {
+  const band = RING.detail.borderBand;
+  expect(band.width).toBeGreaterThan(0);
+  expect(band.strength).toBeGreaterThan(0);
+  expect(band.strength).toBeLessThan(1);
+  const region = LAND_WORLD.regions.find((item) => item.id === 'south-forecourt')!;
+  const batch = landscape(region, resolveLandRegionSeed(37, 'south-forecourt')!);
+  const mesh = batch.mesh(new MeshBasicMaterial({ vertexColors: true }), 'band');
+  const pos = mesh.geometry.getAttribute('position'),
+    col = mesh.geometry.getAttribute('color');
+  const find = (x: number, z: number) => {
+    for (let i = 0; i < pos.count; i++) if (pos.getX(i) === x && pos.getZ(i) === z) return i;
+    return -1;
+  };
+  const edge = find(21, 120),
+    open = find(21, 162);
+  expect(edge).toBeGreaterThanOrEqual(0);
+  expect(open).toBeGreaterThanOrEqual(0);
+  // 暖石比草色更偏灰白，蓝通道抬升最稳定，不受地块明暗起伏干扰。
+  expect(col.getZ(edge)).toBeGreaterThan(col.getZ(open));
+  mesh.geometry.dispose();
+});
+
+it('九境落点可步行，三轮驻留切换后草叶全部释放，远近轮廓互斥', () => {
+  const root = new Group();
+  const build = createRingSteps(root, 42, true, { value: 0 });
+  let part = build.next();
+  while (!part.done) part = build.next();
+  const update = part.value;
+  let releases = 0,
+    created = 0;
+  for (let cycle = 0; cycle < 3; cycle++) {
+    for (const [, x, z] of RING.views) {
+      expect(sampleLandHeight(x, z, true)).not.toBeNull();
+      for (let step = 0; step < 12; step++) update({ x, z, forwardX: 0, forwardZ: 1 }, step);
+      root.traverse((node) => {
+        if (node instanceof Mesh && node.name === 'ring-grasses' && !node.userData['observed']) {
+          created++;
+          node.userData['observed'] = true;
+          node.geometry.addEventListener('dispose', () => releases++);
+        }
+      });
+      for (const { id } of LAND_WORLD.regions) {
+        const near = root.getObjectByName(id);
+        if (near) expect(near.visible).not.toEqual(root.getObjectByName(`${id}-distant`)?.visible);
+      }
+    }
+    update(null, 0);
+    expect(root.getObjectByName('ring-grasses')).toBeUndefined();
+    expect(releases).toBe(created);
+  }
+  expect(created).toBeGreaterThan(0);
+  root.traverse((node) => {
+    if (node instanceof Mesh) {
+      node.geometry.dispose();
+      node.material.dispose();
+    }
+  });
+});
+
+it('九境逐站导览每一段都可以沿地图直线到达', () => {
+  const tour = LAND_TOURS.find((item) => item.id === 'nine-tour')!;
+  const p = { x: 0, z: 85 };
+  for (const {
+    name,
+    point: [x, z],
+  } of tour.stops) {
+    moveLandPosition(p, x - p.x, z - p.z, true);
+    expect(p.x, name).toBeCloseTo(x);
+    expect(p.z, name).toBeCloseTo(z);
+  }
+});
+
+it('十二个门户双向扫掠，通行带与两侧地面相接', () => {
+  for (const { x, z } of LAND_WORLD.portals) {
+    for (const side of [-1, 1]) {
+      const dx = Math.abs(x) === 120 ? side * 6 : 0,
+        dz = dx ? 0 : side * 6;
+      const p = { x: x - dx, z: z - dz };
+      moveLandPosition(p, 2 * dx, 2 * dz, true);
+      expect(p.x).toBeCloseTo(x + dx);
+      expect(p.z).toBeCloseTo(z + dz);
+    }
+  }
+  expect(sampleLandHeight(220, 119, true)).toBeNull();
+  expect(sampleLandHeight(270, 180, true)).toBeNull();
+});
+
+it('从南口走完整个外环，经水院桥横跨回庭，验证西北两条连接线', () => {
+  const p = { x: 0, z: 83 };
+  const walk = (x: number, z: number) => {
+    moveLandPosition(p, x - p.x, z - p.z, true);
+    expect(p.x, `前往 ${x},${z}`).toBeCloseTo(x);
+    expect(p.z, `前往 ${x},${z}`).toBeCloseTo(z);
+  };
+  walk(0, 240);
+  walk(-240, 240);
+  walk(-240, -240);
+  walk(240, -240);
+  walk(240, -50);
+  walk(252, -50);
+  walk(252, 83);
+  walk(240, 83);
+  walk(240, 240);
+  walk(0, 240);
+  walk(0, 83);
+  walk(-104, 83);
+  walk(-104, 0);
+  walk(-240, 0);
+  walk(-240, -240);
+  walk(0, -240);
+  walk(0, -81);
+});

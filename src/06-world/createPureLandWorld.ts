@@ -2,7 +2,11 @@ import { Group, Material } from 'three';
 import type { Scene, WebGLRenderer } from 'three';
 import type { QualityTier, TimeOfDayId } from '@/00-types';
 import { LAND_DETAIL_BY_QUALITY, LAND_RENDER } from '@/01-shared';
-import { createHallPlaqueSteps, createPureLandMaterialsSteps } from '@/05-materials';
+import {
+  createHallPlaqueSteps,
+  createLandGroundAtlas,
+  createPureLandMaterialsSteps,
+} from '@/05-materials';
 import type { CanvasFactory, PureLandMaterials } from '@/05-materials';
 import { disposeObjectTree } from '@/04-engine';
 import type { LandCellCameraPose } from '@/02-core';
@@ -17,6 +21,7 @@ import { createFlowerDrift } from './land/FlowerDrift';
 import { partitionGardenSteps } from './land/SpatialGarden';
 import { createContactShadows } from './land/ContactShadows';
 import { createEastRegionCellStream } from './land/EastRegionCellStream';
+import { createRingSteps } from './land/RingWorld';
 import type { LandPmremAtlasGate } from './land/LandPmremAtlasGate';
 
 type GardenResult =
@@ -32,7 +37,7 @@ export interface PureLandWorldOptions {
   reducedMotion: boolean;
   cellSize?: number;
   cellOrigin?: readonly [number, number];
-  /** 只在第三人称区域原型启用东区 cell 调度，不改变默认四景点/第一人称场景。 */
+  /** 九境共用地表；东院和外环近景按游历位置装卸。 */
   regionPrototype?: boolean;
   /** 第三人称可传入已分帧解码的离线环境图集；未提供时保留运行时 PMREM。 */
   prebakedEnvironment?: LandPmremAtlasHandle;
@@ -71,6 +76,9 @@ function createWorldHandle(
   eastCellStream: ReturnType<typeof createEastRegionCellStream> | undefined,
   flowers: ReturnType<typeof createFlowerDrift>,
   options: PureLandWorldOptions,
+  wet: { value: number },
+  updateRing?: (pose: LandCellCameraPose | null, seconds: number) => void,
+  groundAtlas: { dispose(): void } | null = null,
 ) {
   let elapsed = 0;
   let disposed = false;
@@ -92,10 +100,15 @@ function createWorldHandle(
     reflection: atmosphere.reflection,
     lighting: atmosphere.stats,
     cellSize,
+    setRain(active: boolean) {
+      wet.value = active ? 1 : 0;
+      atmosphere.setRain(active);
+    },
     setTime(id: TimeOfDayId): void {
       atmosphere.setTime(id);
       // 减动效模式会直接取新时段，不能等进入常规动效循环才同步。
       updateEastDusk();
+      flowers.update(elapsed, atmosphere.stats.transition.weights[2]);
     },
     get cellStreaming() {
       return eastCellStream?.snapshot() ?? null;
@@ -103,12 +116,13 @@ function createWorldHandle(
     update(deltaMs: number, cellPose?: LandCellCameraPose | null): void {
       if (disposed) return;
       eastCellStream?.update(cellPose ?? null, deltaMs);
+      updateRing?.(cellPose ?? null, elapsed);
       if (options.reducedMotion) return;
       elapsed += deltaMs / 1000;
       garden.update(elapsed);
       atmosphere.update(elapsed, deltaMs);
       updateEastDusk();
-      flowers.update(elapsed);
+      flowers.update(elapsed, atmosphere.stats.transition.weights[2]);
     },
     dispose(): void {
       if (disposed) return;
@@ -123,6 +137,12 @@ function createWorldHandle(
       }
       try {
         eastCellStream?.dispose();
+      } catch (error) {
+        if (!failed) firstError = error;
+        failed = true;
+      }
+      try {
+        groundAtlas?.dispose();
       } catch (error) {
         if (!failed) firstError = error;
         failed = true;
@@ -150,6 +170,7 @@ export function* createPureLandWorldSteps(
   let plaque: Material | undefined;
   let builder: LandBuilder | undefined;
   let eastCellStream: ReturnType<typeof createEastRegionCellStream> | undefined;
+  let groundAtlas: ReturnType<typeof createLandGroundAtlas> | undefined;
   let atmosphere: LandAtmosphereHandle | undefined;
   let prebakedEnvironment = options.prebakedEnvironment;
   let atmosphereChildren: Set<(typeof scene.children)[number]> | undefined;
@@ -215,6 +236,22 @@ export function* createPureLandWorldSteps(
     setStage('static-flush');
     yield* worldBuilder.flushSteps(root);
     setStage('region-setup');
+    const wet = { value: 0 };
+    // 地表图集只在高画质创建；低/中档不生成也不采样，不增加带宽。
+    groundAtlas =
+      options.regionPrototype && options.quality !== 'low' && options.quality !== 'medium'
+        ? createLandGroundAtlas()
+        : undefined;
+    const updateRing = options.regionPrototype
+      ? yield* createRingSteps(
+          root,
+          options.seed,
+          options.quality === 'low',
+          wet,
+          groundAtlas,
+          worldMaterials.leaf.map,
+        )
+      : undefined;
     eastCellStream = options.regionPrototype
       ? createEastRegionCellStream(root, worldMaterials, cellSize)
       : undefined;
@@ -266,6 +303,9 @@ export function* createPureLandWorldSteps(
       eastCellStream,
       flowerDrift,
       options,
+      wet,
+      updateRing,
+      groundAtlas,
     );
     options.prebakedEnvironmentGate?.transfer();
     completed = true;
@@ -294,6 +334,11 @@ export function* createPureLandWorldSteps(
       }
       try {
         atmosphere?.dispose();
+      } catch {
+        // Continue releasing the remaining scene-owned resources.
+      }
+      try {
+        groundAtlas?.dispose();
       } catch {
         // Continue releasing the remaining scene-owned resources.
       }

@@ -391,6 +391,38 @@ export class LandAvatar {
     add(new Mesh(createLandCollarGeometry(shell, false), robeFold), 'player-robe-collar-right');
     add(new Mesh(createLandCollarGeometry(shell, true), robeFold), 'player-robe-collar-left');
 
+    // 腰封贴着衣身截面，不做完整圆环以免背后浮在袍面上；结与垂带留在身前。
+    const sash = MODEL.sash;
+    const profile = MODEL.torso.profile;
+    let row = 0;
+    while (row < profile.length - 2 && profile[row + 1]!.y < sash.y) row++;
+    const low = profile[row]!,
+      high = profile[row + 1]!;
+    const blend = (sash.y - low.y) / (high.y - low.y);
+    const waistWidth = MathUtils.lerp(low.width, high.width, blend) * sash.radiusScale;
+    const waistDepth = MathUtils.lerp(low.depth, high.depth, blend) * sash.radiusScale;
+    const belt = new Mesh(
+      new CylinderGeometry(1, 1, sash.height, 28, 1, true),
+      material(sash.color, false),
+    );
+    belt.scale.set(waistWidth, 1, waistDepth);
+    belt.position.y = sash.y;
+    add(belt, 'player-sash');
+    const knot = new Mesh(new SphereGeometry(sash.knotRadius, 10, 7), material(sash.shadeColor));
+    knot.position.set(0, sash.y, waistDepth * 0.96);
+    add(knot, 'player-sash-knot');
+    const tailGeometry = new BoxGeometry(sash.tailWidth, sash.tailLength, sash.tailDepth);
+    for (const side of [-1, 1] as const) {
+      const tail = new Mesh(tailGeometry, material(sash.color, false));
+      tail.position.set(
+        side * sash.tailWidth * 0.62,
+        sash.y - sash.tailLength / 2,
+        waistDepth * 1.02,
+      );
+      tail.rotation.z = side * 0.09;
+      add(tail, side < 0 ? 'player-sash-tail-left' : 'player-sash-tail-right');
+    }
+
     const neck = new Mesh(
       new CylinderGeometry(
         MODEL.neck.radius * MODEL.neck.topRadiusScale,

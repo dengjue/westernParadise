@@ -73,7 +73,7 @@ describe('光阴权重与环境反射一致性', () => {
     expect(shader.fragmentShader.indexOf('mix(gl_FragColor.rgb, landHazeColor')).toBeLessThan(
       shader.fragmentShader.indexOf('#include <tonemapping_fragment>'),
     );
-    expect(material.customProgramCacheKey()).toContain('land-garden-wind-v1');
+    expect(material.customProgramCacheKey()).toContain('land-garden-wind-v2');
     material.dispose();
     texture.dispose();
   });

@@ -15,6 +15,7 @@ import type { CanvasFactory } from './courtyard';
 import { ornamentTextureSteps } from './landOrnament';
 import { projectedStone } from './landStone';
 import { createLilyTextureSteps } from './landLily';
+import { paintGroveMask } from './landGroveMask';
 
 type MaterialOwner = <T extends Material>(material: T) => T;
 type BuildStage = (stage: string) => void;
@@ -55,13 +56,65 @@ function* surfaceTextureSteps(
   }
 
   if (kind === 'stone' || kind === 'carvedStone') {
-    onStage?.(`${kind}:veins`);
     if (kind === 'stone') {
-      ctx.strokeStyle = '#9b9889';
-      ctx.lineWidth = 2;
-      ctx.strokeRect(1, 1, size - 2, size - 2);
+      // 低频色斑先于石纹铺底：柔和大块明暗让连续铺装不再是一整片均匀米色。
+      onStage?.('stone:mottle');
+      for (let i = 0; i < 36; i++) {
+        const x = rng.range(0, size),
+          y = rng.range(0, size),
+          radius = rng.range(36, 118);
+        const warm = rng.next() > 0.45;
+        const gradient = ctx.createRadialGradient(x, y, 0, x, y, radius);
+        gradient.addColorStop(0, warm ? 'rgba(203,185,152,0.2)' : 'rgba(124,152,140,0.16)');
+        gradient.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = gradient;
+        ctx.fillRect(x - radius, y - radius, radius * 2, radius * 2);
+        if (i % 6 === 5) yield;
+      }
+      // 石缝用深浅双线代替原先的单层硬描边，保留规则铺砌但削弱塑料感。
+      onStage?.('stone:seams');
+      ctx.strokeStyle = 'rgba(116,110,92,0.46)';
+      ctx.lineWidth = 2.2;
+      ctx.strokeRect(2, 2, size - 4, size - 4);
+      ctx.strokeStyle = 'rgba(255,252,240,0.32)';
+      ctx.lineWidth = 1;
+      ctx.strokeRect(4.5, 4.5, size - 9, size - 9);
       yield;
+      // 少量细裂纹打散重复感；长度短、透明度低，不会读成污迹。
+      onStage?.('stone:cracks');
+      ctx.strokeStyle = 'rgba(120,113,96,0.2)';
+      for (let i = 0; i < 18; i++) {
+        const x = rng.range(10, size - 10),
+          y = rng.range(10, size - 10);
+        ctx.lineWidth = rng.range(0.4, 1);
+        ctx.beginPath();
+        ctx.moveTo(x, y);
+        ctx.bezierCurveTo(
+          x + rng.range(-26, 26),
+          y + rng.range(-20, 20),
+          x + rng.range(-34, 34),
+          y + rng.range(-28, 28),
+          x + rng.range(-44, 44),
+          y + rng.range(-36, 36),
+        );
+        ctx.stroke();
+        if (i % 6 === 5) yield;
+      }
+      // 局部磨亮：少量低透明浅痕模拟常被脚步摩擦的石面，避免整块同样旧。
+      onStage?.('stone:wear');
+      ctx.strokeStyle = 'rgba(255,250,236,0.09)';
+      for (let i = 0; i < 10; i++) {
+        const x = rng.range(20, size - 20),
+          y = rng.range(20, size - 20);
+        ctx.lineWidth = rng.range(6, 16);
+        ctx.beginPath();
+        ctx.moveTo(x, y);
+        ctx.lineTo(x + rng.range(-18, 18), y + rng.range(-12, 12));
+        ctx.stroke();
+        if (i % 5 === 4) yield;
+      }
     }
+    onStage?.(`${kind}:veins`);
     ctx.strokeStyle = '#c6c2b5';
     for (let i = 0; i < 24; i++) {
       const x = rng.range(0, size);
@@ -130,14 +183,23 @@ function* botanicalTextureSteps(
   ctx.lineCap = 'round';
   if (leaf) {
     onStage?.('leaf-veins');
-    ctx.strokeStyle = '#f2eed5';
+    ctx.strokeStyle = '#f7f4dd';
     ctx.lineWidth = 2.1;
     ctx.beginPath();
     ctx.moveTo(128, 384);
     ctx.lineTo(128, 0);
     ctx.stroke();
-    ctx.globalAlpha = 0.35;
-    ctx.lineWidth = 1;
+    // 主脉两侧各压一道暗影再叠亮脉，近景叶面不再是一张平涂色片。
+    ctx.globalAlpha = 0.24;
+    ctx.strokeStyle = '#4c5c3f';
+    ctx.lineWidth = 2.4;
+    ctx.beginPath();
+    ctx.moveTo(129.5, 384);
+    ctx.lineTo(129.5, 0);
+    ctx.stroke();
+    ctx.globalAlpha = 0.46;
+    ctx.strokeStyle = '#f2eed5';
+    ctx.lineWidth = 1.1;
     for (let y = 45; y < 370; y += 28)
       for (const side of [-1, 1]) {
         ctx.beginPath();
@@ -158,6 +220,10 @@ function* botanicalTextureSteps(
       ctx.stroke();
       yield;
     }
+  }
+  if (leaf) {
+    paintGroveMask(ctx);
+    yield;
   }
   const texture = new CanvasTexture(canvas);
   texture.colorSpace = SRGBColorSpace;
@@ -233,6 +299,15 @@ function createPureLandMaterialSet(
         color: palette.jade,
         map: carvedStone,
         ...craft.jade,
+      }),
+    ),
+    giltTile: ownMaterial(
+      new MeshStandardMaterial({
+        ...craft.giltTile,
+        map: roof,
+        bumpMap: roof,
+        bumpScale: craft.roof.bump,
+        side: 2,
       }),
     ),
     roof: ownMaterial(

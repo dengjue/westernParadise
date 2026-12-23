@@ -1,7 +1,14 @@
 import { Raycaster, Vector3 } from 'three';
 import type { Object3D, PerspectiveCamera } from 'three';
 import type { AppEventMap, EventBusLike, MultiplayerPose } from '@/00-types';
-import { LAND_AVATAR, LAND_FLIGHT, LAND_JOURNEY as J, LAND_WORLD, PURE_LAND } from '@/01-shared';
+import {
+  LAND_AVATAR,
+  LAND_FLIGHT,
+  LAND_JOURNEY as J,
+  LAND_WORLD,
+  PURE_LAND,
+  RING,
+} from '@/01-shared';
 import { moveLandPosition, resolveLandNavigation, sampleLandHeight } from '@/02-core';
 import type { LandCellCameraPose } from '@/02-core';
 import type { InputSource } from './input/InputSource';
@@ -15,6 +22,7 @@ export interface LandCameraOptions {
   readonly reducedMotion: boolean;
   /** 第三人称角色；不传则保持第一人称步行（默认体验，行为与历史版本一致）。 */
   readonly avatar?: LandAvatar;
+  readonly nineGardens?: boolean;
   /** 地面联机每次从观览进入游历时使用同一入口。 */
   readonly sharedEntrance?: boolean;
   readonly allowsGroundStep?: Parameters<typeof moveLandPosition>[4];
@@ -23,6 +31,7 @@ export interface LandCameraOptions {
 }
 
 export class LandCamera {
+  private readonly nineGardens: boolean;
   private readonly sharedEntrance: boolean;
   private readonly allowsGroundStep: LandCameraOptions['allowsGroundStep'];
   private readonly camera: PerspectiveCamera;
@@ -32,7 +41,7 @@ export class LandCamera {
   private readonly avatar: LandAvatar | undefined;
   private readonly occluder: Object3D | undefined;
   private readonly position = new Vector3();
-  private readonly cellPose = { x: 0, z: 0, forwardX: 0, forwardZ: 1 };
+  private readonly cellPose = { x: 0, z: 0, forwardX: 0, forwardZ: 1, groundedAvatar: false };
   private readonly target = new Vector3();
   private readonly look = new Vector3();
   private readonly desired = new Vector3();
@@ -53,6 +62,8 @@ export class LandCamera {
   private flying = false;
   private landing = false;
   private landingHeight = 0;
+  /** 就近落点与当前位置不同时，下降途中平滑横移过去；到达或落地后清空。 */
+  private landingTarget: { x: number; z: number } | null = null;
   private takeoffClimbing = false;
   private readonly flightVelocity = { x: 0, y: 0, z: 0 };
   private navigationElapsedMs = LAND_FLIGHT.navigationUpdateMs;
@@ -94,10 +105,21 @@ export class LandCamera {
     this.events = options.events;
     this.reducedMotion = options.reducedMotion;
     this.avatar = options.avatar;
+    this.nineGardens = options.nineGardens ?? !!options.avatar;
     this.occluder = options.occluder;
     this.removes = [
       this.events.on('land:view', ({ index }) => this.selectView(index)),
       this.events.on('land:walk', () => this.startWalking(true)),
+      this.events.on('land:visit', ({ index }) => {
+        const view = RING.views[index];
+        if (!view || !this.nineGardens || this.sharedEntrance || this.suspended || this.modal)
+          return;
+        this.restoreWalkCamera();
+        this.flying = this.landing = this.takeoffClimbing = this.walking = false;
+        this.landingTarget = null;
+        this.stopFlightVelocity();
+        this.startWalking(false, view);
+      }),
       this.events.on('land:flightToggle', () => this.toggleFlight()),
       this.events.on('land:tour', ({ enabled }) => {
         if (enabled && this.flying) return;
@@ -132,11 +154,12 @@ export class LandCamera {
     return this.flying;
   }
 
-  /** 第三人称步行/飞行的角色位置与控制朝向；其余模式不驱动东区 cell 流。 */
+  /** 步行与飞行共用，观览时回收细景。 */
   get cellCameraPose(): LandCellCameraPose | null {
-    if (!this.avatar || (!this.walking && !this.flying)) return null;
+    if (!this.nineGardens || (!this.walking && !this.flying)) return null;
     this.cellPose.x = this.position.x;
     this.cellPose.z = this.position.z;
+    this.cellPose.groundedAvatar = this.walking && !!this.avatar?.root.visible;
     this.cellPose.forwardX = Math.sin(this.yaw);
     this.cellPose.forwardZ = Math.cos(this.yaw);
     return this.cellPose;
@@ -171,7 +194,7 @@ export class LandCamera {
     this.emitState();
   }
 
-  startWalking(entrance = false): void {
+  startWalking(entrance = false, view?: (typeof RING.views)[number]): void {
     if (this.walking || this.flying || this.modal || this.suspended) return;
     this.walking = true;
     this.touring = false;
@@ -181,13 +204,18 @@ export class LandCamera {
     this.camera.getWorldDirection(this.offset);
     this.yaw = Math.atan2(this.offset.x, this.offset.z);
     this.pitch = Math.max(-J.pitchLimit, Math.min(J.pitchLimit, Math.asin(this.offset.y)));
-    if (entrance || this.sharedEntrance) {
+    if (view && !this.sharedEntrance) {
+      this.position.x = view[1];
+      this.position.z = view[2];
+      this.yaw = (view[3] * Math.PI) / 180;
+      this.pitch = this.avatar ? view[4] : -view[4];
+    } else if (entrance || this.sharedEntrance) {
       this.position.x = J.entries[0][0];
       this.position.z = J.entries[0][1];
       this.yaw = Math.PI;
       this.pitch = 0;
     }
-    const eastPrototype = this.avatar !== undefined;
+    const eastPrototype = this.nineGardens;
     if (sampleLandHeight(this.position.x, this.position.z, eastPrototype) === null) {
       let nearest = Infinity;
       for (const entry of J.entries) {
@@ -262,7 +290,7 @@ export class LandCamera {
       const dz = (forwardZ * axis.z + forwardX * axis.x) * walkSpeed * dt;
       const oldX = this.position.x,
         oldZ = this.position.z;
-      moveLandPosition(this.position, dx, dz, this.avatar !== undefined, this.allowsGroundStep);
+      moveLandPosition(this.position, dx, dz, this.nineGardens, this.allowsGroundStep);
       const movedX = this.position.x - oldX;
       const movedZ = this.position.z - oldZ;
       const traveledDistance = Math.hypot(movedX, movedZ);
@@ -271,11 +299,12 @@ export class LandCamera {
         this.steps %= J.stepDistance;
         this.events.emit('player:step', this.stepEvent);
       }
-      const floor = sampleLandHeight(this.position.x, this.position.z, this.avatar !== undefined)!;
-      // 第一人称贴眼高，第三人称贴脚底；共用同一地面采样与趋缓系数。
-      const restHeight = this.avatar ? 0 : J.eyeHeight;
-      this.position.y +=
-        (floor + restHeight - this.position.y) * (1 - Math.exp(-dt * J.heightEase));
+      const floor = sampleLandHeight(this.position.x, this.position.z, this.nineGardens)!;
+      // 眼位可缓动，脚底必须同步命中本步坡面，否则上坡穿板、下坡悬空。
+      if (this.avatar) this.position.y = floor;
+      else
+        this.position.y +=
+          (floor + J.eyeHeight - this.position.y) * (1 - Math.exp(-dt * J.heightEase));
       if (this.avatar) {
         this.avatar.root.position.copy(this.position);
         this.avatar.updateFlightMotion(dt, 'ground', 0, 0, !this.reducedMotion);
@@ -364,6 +393,7 @@ export class LandCamera {
     this.walking = false;
     this.flying = true;
     this.landing = false;
+    this.landingTarget = null;
     this.takeoffClimbing = this.position.y < LAND_FLIGHT.minAltitude;
     this.navigationElapsedMs = LAND_FLIGHT.navigationUpdateMs;
     this.stopFlightVelocity();
@@ -371,36 +401,80 @@ export class LandCamera {
     this.events.emit('land:flightNotice', { message: '已起飞：WASD 平移，E/Q 升降，V 请求降落。' });
   }
 
-  /** 只允许在当前 x/z 有合法可走地面且下落通道无遮挡时启动降落。 */
-  private beginLanding(): void {
-    const ground = sampleLandHeight(this.position.x, this.position.z, this.avatar !== undefined);
-    if (ground === null) {
-      this.events.emit('land:flightNotice', {
-        message: '当前位置下方没有安全步行面；请飞到庭院游线或台阶上方再降落。',
-      });
-      return;
+  /**
+   * 在当前位置或附近寻找安全落点。正下方有树冠、屋檐或落在水面时，
+   * 沿由近及远的同心环找一个可落脚且下落通道畅通的位置；
+   * 搜索半径刻意小于莲池半径，水面不会被当成陆地。
+   */
+  private findLandingSpot(): { x: number; z: number; height: number } | null {
+    const probe = (x: number, z: number): { x: number; z: number; height: number } | null => {
+      const ground = sampleLandHeight(x, z, this.avatar !== undefined);
+      if (ground === null) return null;
+      const clearance = this.position.y - ground;
+      if (clearance <= 0) return null;
+      if (!this.hasVerticalClearance(-1, clearance, x, this.position.y, z)) return null;
+      return { x, z, height: ground };
+    };
+    const exact = probe(this.position.x, this.position.z);
+    if (exact) return exact;
+
+    const { radii, samples } = LAND_FLIGHT.landingSearch;
+    const bounds = (this.avatar ? LAND_WORLD.prototype : PURE_LAND).bounds;
+    const inset = LAND_FLIGHT.worldInset;
+    for (const radius of radii) {
+      for (let index = 0; index < samples; index++) {
+        const angle = (index * Math.PI * 2) / samples;
+        const x = this.position.x + Math.cos(angle) * radius;
+        const z = this.position.z + Math.sin(angle) * radius;
+        if (
+          x < bounds.minX + inset ||
+          x > bounds.maxX - inset ||
+          z < bounds.minZ + inset ||
+          z > bounds.maxZ - inset
+        )
+          continue;
+        const spot = probe(x, z);
+        if (spot) return spot;
+      }
     }
-    const clearance = this.position.y - ground;
-    if (!this.hasVerticalClearance(-1, clearance)) {
+    return null;
+  }
+
+  /** 只要当前位置或近旁存在安全落点就启动降落，不要求必须在铺装游线上方。 */
+  private beginLanding(): void {
+    const spot = this.findLandingSpot();
+    if (!spot) {
       this.events.emit('land:flightNotice', {
-        message: '下方有屋檐、树冠或构件遮挡；请移到开阔地面上方再降落。',
+        message: '附近没有安全落点（水面或世界边界外）；请飞到陆地上方再降落。',
       });
       return;
     }
     this.landing = true;
     this.takeoffClimbing = false;
-    this.landingHeight = ground;
+    this.landingHeight = spot.height;
+    this.landingTarget =
+      spot.x === this.position.x && spot.z === this.position.z ? null : { x: spot.x, z: spot.z };
     this.flightVelocity.x = 0;
     this.flightVelocity.z = 0;
-    this.events.emit('land:flightNotice', { message: '正在平稳降落…' });
+    this.events.emit('land:flightNotice', {
+      message: this.landingTarget
+        ? '正下方不适合落脚，已就近调整到开阔地面，正在平稳降落…'
+        : '正在平稳降落…',
+    });
   }
 
   /**
    * 切换模式时才做一次竖直净空射线，不放进每帧热路径。
    * 射线目标列表排除角色根节点，避免把自身误判为障碍；如果任何静态物体挡住
-   * 角色到目标高度的垂直通道，就拒绝起飞/降落，避免通过屋顶或树冠。
+   * 角色到目标高度的垂直通道，就换一个落点，避免穿过屋顶或树冠。
    */
-  private hasVerticalClearance(directionY: 1 | -1, distance: number): boolean {
+  private hasVerticalClearance(
+    directionY: 1 | -1,
+    distance: number,
+    atX = this.position.x,
+    atY = this.position.y,
+    atZ = this.position.z,
+  ): boolean {
     if (!this.occluder || distance <= 0) return true;
     this.occluder.updateMatrixWorld(true);
     this.clearanceTargets.length = 0;
@@ -411,11 +485,7 @@ export class LandCamera {
         if (child !== this.avatar?.root) this.clearanceTargets.push(child);
       }
     }
-    this.armAnchor.set(
-      this.position.x,
-      this.position.y + (directionY > 0 ? LAND_AVATAR.headHeight + 0.2 : 0.15),
-      this.position.z,
-    );
+    this.armAnchor.set(atX, atY + (directionY > 0 ? LAND_AVATAR.headHeight + 0.2 : 0.15), atZ);
     this.armDirection.set(0, directionY, 0);
     const rayLength =
       directionY > 0 ? Math.max(0, LAND_FLIGHT.minAltitude - this.armAnchor.y) : distance;
@@ -491,6 +561,23 @@ export class LandCamera {
     if (this.position.x === minX || this.position.x === maxX) this.flightVelocity.x = 0;
     if (this.position.z === minZ || this.position.z === maxZ) this.flightVelocity.z = 0;
 
+    // 就近落点与当前位置不同时，在下降过程中平缓横移；速度独立于水平惯性，
+    // 落地前到位后清空，避免恢复步行时残留目标。
+    if (this.landing && this.landingTarget) {
+      const dx = this.landingTarget.x - this.position.x;
+      const dz = this.landingTarget.z - this.position.z;
+      const remaining = Math.hypot(dx, dz);
+      const step = Math.min(remaining, LAND_FLIGHT.landingSearch.glideSpeed * dt);
+      if (remaining <= 0.001 || step === remaining) {
+        this.position.x = this.landingTarget.x;
+        this.position.z = this.landingTarget.z;
+        this.landingTarget = null;
+      } else {
+        this.position.x += (dx / remaining) * step;
+        this.position.z += (dz / remaining) * step;
+      }
+    }
+
     this.position.y += this.flightVelocity.y * dt;
     if (this.takeoffClimbing) {
       if (this.position.y >= LAND_FLIGHT.minAltitude) {
@@ -506,6 +593,7 @@ export class LandCamera {
       this.flying = false;
       this.walking = true;
       this.landing = false;
+      this.landingTarget = null;
       this.flightVelocity.y = 0;
       this.restoreWalkCamera();
       this.emitState();
@@ -544,7 +632,7 @@ export class LandCamera {
 
   /** 位置 HUD 最多每 200ms 发布一次，避免每帧事件与 DOM 写入。 */
   private updateNavigation(deltaMs: number): void {
-    if (!this.avatar || (!this.walking && !this.flying)) return;
+    if (!this.nineGardens || (!this.walking && !this.flying)) return;
     this.navigationElapsedMs += deltaMs;
     if (this.navigationElapsedMs < LAND_FLIGHT.navigationUpdateMs) return;
     this.navigationElapsedMs %= LAND_FLIGHT.navigationUpdateMs;
@@ -628,6 +716,9 @@ export class LandCamera {
     if (this.occludedDistance !== null) {
       // 遮挡中：立即生效到允许臂长（穿墙不可接受），但不超过滚轮目标。
       this.armDistance = Math.min(this.armTarget, Math.max(0.6, this.occludedDistance));
+    } else if (this.armDistance > this.armTarget) {
+      // 缩近立即更新臂长，实际镜头仍由下方的相对偏移阻尼平滑跟随。
+      this.armDistance = this.armTarget;
     } else if (this.armDistance < this.armTarget) {
       this.armDistance = Math.min(
         this.armTarget,

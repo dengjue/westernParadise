@@ -1,0 +1,165 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 1040" width="1400" height="1040" role="img" aria-labelledby="title desc">
+  <title id="title">云水九境 · 山水游赏图</title>
+  <desc id="desc">北在上，东在右。莲庭居中，外环西南杏坡、西廊、西北松岭、北竹径、东北石涧、东水院、东南芦汀、南前庭相连。十二处金点为相邻区域的门户。朱圈为九处赏景机位，按实际世界坐标布置。</desc>
+  <defs>
+    <linearGradient id="paper" x2=".25" y2="1">
+      <stop stop-color="#c2dbd1"/><stop offset=".25" stop-color="#e7ecdc"/><stop offset=".54" stop-color="#fff7e2"/><stop offset="1" stop-color="#f2e6bc"/>
+    </linearGradient>
+    <linearGradient id="mineral" x2=".22" y2="1">
+      <stop stop-color="#174e54"/><stop offset=".41" stop-color="#38817b"/><stop offset=".85" stop-color="#94bc9c"/><stop offset="1" stop-color="#b7d6b4" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="shore" x2=".4" y2="1">
+      <stop stop-color="#498e8b"/><stop offset=".6" stop-color="#8dc5ba"/><stop offset="1" stop-color="#d0e1c9"/>
+    </linearGradient>
+    <linearGradient id="bank" x2="0" y2="1">
+      <stop stop-color="#8aa875"/><stop offset="1" stop-color="#ecdf98" stop-opacity=".25"/>
+    </linearGradient>
+    <pattern id="ripples" width="58" height="24" patternUnits="userSpaceOnUse">
+      <path d="M4 7h21m-11 3h27m-6 9h16" stroke="#fffbdc" fill="none" opacity=".58" stroke-width=".9"/>
+    </pattern>
+    <pattern id="silk" width="7" height="5" patternUnits="userSpaceOnUse">
+      <path d="M0 .5h7M.5 0v5" stroke="#91764c" opacity=".055" fill="none" stroke-width=".55"/>
+    </pattern>
+    <clipPath id="frame"><rect x="-360" y="-360" width="720" height="720"/></clipPath>
+    <g id="peak">
+      <path fill="url(#mineral)" d="M-136 12Q-96-10-80-57L-74-51Q-58-55-55-73L-44-70-25-109-21-105Q-6-149 6-142L18-133 25-99 32-102Q39-77 55-65L64-78 73-67Q80-16 132 8Z"/>
+      <path fill="#d5dcab" opacity=".64" d="M-109-7Q-84-27-80-57L-74-51-57-64-72-32-57-37-27-101-23-96Q-1-143 6-142L-2-102-14-86-22-60-25-79-54-22-60-29Z"/>
+      <path fill="none" stroke="#174c54" stroke-linecap="round" opacity=".54" d="M-26-87l-9 17m16-32-8 12m39-43Q7-98-9-74m22-43-3 17-12 38-13 21m18-31L-4-53M24-95l9 28 17 23m-2-11 8 9M-75-20l18-8m79-24 4 13 12 13"/>
+      <path d="M-94-18q25-7 33-24m57-80 7-16m18 17-1 37 8 26" fill="none" stroke="#e1c07c" stroke-width="1.1" opacity=".7"/>
+    </g>
+    <g id="mist" fill="#fff9e9">
+      <path d="M-134 2Q-96-2-58-2T-12-9Q-6-21 12-18Q22-29 35-22Q46-26 54-13Q71-12 90-7L63-5Q31-7 22-1Q16 2 42 3L113 5Q1 14-134 2Z" opacity=".73"/>
+      <path d="M-105 10q49-2 84 4t96-1M-72-6q28 3 50-7" fill="none" stroke="#fff9e9" stroke-width="1.6"/>
+    </g>
+    <g id="tree">
+      <path d="M0 1q-4-9 1-20l-2-11M0-8l-10-7M0-14l10-7" stroke="#503e36" stroke-width="2.5" fill="none"/>
+      <path fill="currentColor" d="M-20-13q0-5 6-5 2-7 10-4 0-4 6-4 5-4 10 0 5-2 6 5l5 4q-10 3-19 0l-4-2q5 8-20 6m8-13q3-7 10-7 6-5 10 3 7-1 9 4z"/>
+      <path d="M-18-16l5-2 8 1m-4-12 9-3 6 2m1 7 8 1" fill="none" stroke="#d5c981" stroke-width="1.2"/>
+    </g>
+    <g id="pines">
+      <use href="#tree" transform="translate(-26 -8) scale(.88)" color="#537e5e"/>
+      <use href="#tree" transform="translate(12 -12) scale(1.38)" color="#386854"/>
+      <use href="#tree" transform="translate(-7 4) scale(1.13)" color="#1c5349"/>
+      <use href="#tree" transform="translate(31 5) scale(.69)" color="#568466"/>
+    </g>
+    <g id="bamboo" fill="#396955">
+      <path fill="none" stroke="#617c41" stroke-width="1.9" d="M-9 0l-4-41M1 1l4-60M8 0l10-50M-2 0l-4-46"/>
+      <path d="M5-56q-18 1-22 14l12-9-5 11 15-16q9-3 22 5l-14-2 8 5zM-11-28l-15 13 6-11-15 5q14-11 24-7l16 3-8 1 4 7zM15-39l-13 11 6-11 6-2 21 9-15-3 6 12zM0-21l-8 17 10-9 9-3 12 9-6-9z"/>
+    </g>
+    <g id="flower">
+      <path d="M0 0l-4-14-10-9M-3-11l11-9 5-10" fill="none" stroke="#805444" stroke-width="2.7"/>
+      <path d="M-20-17q-9-8 0-13-3-8 10-8 6-10 13 0 8-6 13 4 14 2 6 11-9 6-13 1-9 7-13-1-9 12-16 6" fill="#d87d73"/>
+      <path d="M-22-24q-7-8 4-10 1-9 10-6 6-9 15 1 15-4 17 8l-8 5-7-3-3 3-15-1-6 6" fill="#ffcabc"/>
+      <path d="M-18-29l4-4m6-2 6-3m11 5 6 2m-18 6 4-5m-13 11 3-3" stroke="#fff5dc" stroke-width="4" stroke-linecap="round"/>
+    </g>
+    <g id="grove">
+      <use href="#flower" x="-33" y="-6"/><use href="#flower" transform="translate(0 -13) scale(1.4)"/>
+      <use href="#flower" x="30"/><use href="#flower" transform="translate(-9 7) scale(.8)"/>
+    </g>
+    <g id="roof">
+      <path fill="#a44d33" d="M-31 0h62v22h-62z"/><path fill="#f6d58e" d="M-27 3h9v16h-9zm15 0h8v16h-8zm16 0h8v16H4zm14 0h9v16h-9z"/>
+      <path fill="#1f5551" stroke="#c8994e" stroke-width="2" d="M-44-10q17 6 25-15h38q8 21 25 15l-9 9Q0 3-35-1Z"/>
+      <path fill="none" stroke="#e6bd66" stroke-width="2" d="M-37 22h74M-22-26h44m-47 13h50m-57 6h64"/>
+    </g>
+    <g id="reeds" stroke="#ad7c35" fill="none">
+      <path d="M-9 1l-6-26M0 0l2-35M5 0l9-20M-3 0l-3-23M-4 0l-14-12M-2 0l14-10"/>
+      <path stroke-width="4" stroke-linecap="round" d="M-15-25l-4-7M2-35l5-5M14-20l6-6M-6-23l1-4"/>
+    </g>
+    <g id="portal"><circle r="5" fill="#fdf4ce" stroke="#775335"/><circle r="3" fill="#c5903d"/></g>
+    <g id="stop"><circle r="6.5" stroke="#fff7dc" stroke-width="2" fill="#aa3d27"/><circle r="2.2" fill="#fff7dc"/></g>
+    <path id="ring" d="M-240-240Q-120-235 0-240T240-240V-46H252V83H240V240Q120 235 0 240T-240 240Q-235 120-240 0T-240-240Z"/>
+    <path id="cross" d="M-240 0h136v83h356M0-240V-84H-64V83M0 33V240"/>
+    <path id="water" d="M264-278q42 21 21 74t-8 65q9 32-7 49l-6 53q71-28 98 8v113q-30 11-92-11-39-17-110-7l-14-64q46-7 85-27 31-18 23-50t14-70q-15-41-4-133M360 151q-95-4-110 22t-5 59q17 36 115 11ZM-49-15H49V62H-49Z"/>
+  </defs>
+  <rect width="1400" height="1040" fill="#faf4de"/>
+  <g transform="translate(524 520) scale(1.385)" clip-path="url(#frame)">
+    <rect x="-360" y="-360" width="720" height="720" fill="url(#paper)"/>
+    <circle cx="112" cy="-293" r="32" fill="#e7945e" opacity=".77"/>
+    <g opacity=".51">
+      <use href="#peak" x="-225" y="-218"/><use href="#peak" x="-117" y="-253"/>
+      <use href="#peak" transform="translate(11 -240) scale(.92 .72)"/><use href="#peak" x="231" y="-233"/>
+      <use href="#mist" x="-35" y="-278"/><use href="#mist" x="127" y="-297"/>
+    </g>
+    <use href="#peak" transform="translate(-310 -155) scale(1.08 1.46)"/>
+    <use href="#peak" transform="translate(-182 -163) scale(.86 1.13)"/>
+    <use href="#peak" transform="translate(309 -143) scale(.92 1.47)"/>
+    <use href="#mist" x="-254" y="-227"/><use href="#mist" x="257" y="-199"/>
+    <use href="#peak" x="-346" y="59" opacity=".64"/>
+    <use href="#peak" x="342" y="8" opacity=".48"/>
+    <path fill="url(#bank)" d="M-371 204Q-275 88-109 148T140 167T374 304V360H-371Z"/>
+    <path fill="url(#bank)" d="M-360 316Q-170 168-7 270T360 263V360H-360Z"/>
+    <use href="#water" fill="url(#shore)" stroke="#699780" stroke-width="2"/>
+    <use href="#water" fill="url(#ripples)"/>
+    <path d="M234-280q1 45 14 53l-6-21 20 30-7-35 15 10-16-42" fill="#faf6da"/>
+    <use href="#pines" x="-268" y="-238"/><use href="#pines" x="-308" y="-138"/>
+    <use href="#pines" x="-159" y="-198"/><use href="#pines" x="-135" y="-125"/>
+    <use href="#pines" x="-321" y="-8"/><use href="#pines" x="-303" y="110"/>
+    <use href="#pines" x="211" y="-136"/><use href="#pines" x="314" y="-129"/>
+    <use href="#pines" x="180" y="14"/><use href="#pines" x="308" y="9"/>
+    <use href="#pines" x="156" y="133"/><use href="#pines" x="222" y="103"/>
+    <use href="#bamboo" x="-71" y="-238"/><use href="#bamboo" x="-18" y="-252"/>
+    <use href="#bamboo" x="34" y="-246"/><use href="#bamboo" x="73" y="-239"/>
+    <use href="#bamboo" x="-65" y="-169"/><use href="#bamboo" x="45" y="-155"/>
+    <use href="#grove" x="-306" y="246"/><use href="#grove" x="-255" y="203"/>
+    <use href="#grove" x="-182" y="231"/><use href="#grove" x="-291" y="320"/>
+    <use href="#grove" x="-155" y="307"/><use href="#flower" x="-193" y="111"/>
+    <use href="#reeds" x="268" y="215"/><use href="#reeds" x="307" y="263"/>
+    <use href="#reeds" x="215" y="229"/><use href="#reeds" x="338" y="274"/>
+    <use href="#mist" x="82" y="303"/><use href="#mist" x="-201" y="336"/>
+    <use href="#mist" x="-228" y="-84"/><use href="#mist" x="123" y="-99"/>
+    <g fill="none" stroke-linejoin="round">
+      <use href="#ring" stroke="#765536" stroke-width="6.5"/>
+      <use href="#ring" stroke="#ffedb3" stroke-width="4.6"/>
+      <use href="#cross" stroke="#fff9df" stroke-width="5"/>
+      <use href="#cross" stroke="#397160" stroke-width="2" stroke-dasharray="4 3"/>
+    </g>
+    <path d="M-254 70V15h28v55M-255 28h30" stroke="#ae4e34" stroke-width="4" fill="none"/>
+    <path fill="#fffee7" stroke="#385e54" stroke-width="1.8" fill-rule="evenodd" d="M-280 2h80v31h-80zM-252 19a12 12 0 1 0 24 0 12 12 0 1 0-24 0"/>
+    <path d="M-284-1q44 8 88 0" stroke="#33564c" stroke-width="5" fill="none"/>
+    <use href="#flower" x="-272" y="40"/>
+    <path d="M242 55v-75m20 0v75" fill="none" stroke="#896b43" stroke-width="2.5" stroke-dasharray="9 2"/>
+    <use href="#roof" transform="translate(307 29) scale(.72)"/>
+    <use href="#roof" transform="translate(-276 -251) scale(.52)"/>
+    <use href="#roof" transform="translate(0 201) scale(.77)"/>
+    <path fill="none" stroke="#af9253" stroke-width="3" d="M-56 59h112M-55-54h110v113H-55Z"/>
+    <use href="#roof" transform="translate(0 -58) scale(.85)"/>
+    <use href="#roof" transform="translate(0 -34) scale(1.14)"/>
+    <use href="#roof" transform="translate(0 -6) scale(1.44)"/>
+    <rect x="-360" y="-360" width="720" height="720" fill="url(#silk)"/>
+    <use href="#portal" x="-120" y="-240"/><use href="#portal" x="120" y="-240"/>
+    <use href="#portal" x="-120"/><use href="#portal" x="120" y="83"/>
+    <use href="#portal" x="-120" y="240"/><use href="#portal" x="120" y="240"/>
+    <use href="#portal" x="-240" y="-120"/><use href="#portal" x="-240" y="120"/>
+    <use href="#portal" y="-120"/><use href="#portal" y="120"/>
+    <use href="#portal" x="240" y="-120"/><use href="#portal" x="240" y="120"/>
+    <use href="#stop" y="85"/><use href="#stop" x="252" y="30"/><use href="#stop" x="240" y="180"/>
+    <use href="#stop" y="240"/><use href="#stop" x="-240" y="240"/><use href="#stop" x="-240" y="61"/>
+    <use href="#stop" x="-240" y="-240"/><use href="#stop" y="-240"/><use href="#stop" x="240" y="-240"/>
+    <g fill="#153f39" stroke="#fff7da" stroke-width="4.4" paint-order="stroke" text-anchor="middle" font-family="Noto Serif CJK SC,Songti SC,serif" font-size="19" font-weight="bold" letter-spacing="2">
+      <text x="-240" y="-207">松岭望阙</text><text y="-207">听风竹径</text><text x="240" y="-207">叠泉石涧</text>
+      <text x="-240" y="92">月洞花廊</text><text y="54">莲庭重檐</text><text x="192" y="40">苍林水院</text>
+      <text x="-240" y="273">杏雨回坡</text><text y="273">长风前庭</text><text x="220" y="161">芦汀晚照</text>
+    </g>
+  </g>
+  <g stroke="#b1975c" fill="none"><rect x="18" y="14" width="1012" height="1012"/><rect x="10" y="7" width="1380" height="1026" stroke-width="2"/></g>
+  <g fill="#214941" font-family="Noto Serif CJK SC,Songti SC,serif" text-anchor="middle">
+    <text x="1204" y="115" font-size="21" letter-spacing="9">极乐世界</text>
+    <text x="1208" y="202" font-size="66" letter-spacing="4" font-weight="bold">云水九境</text>
+    <text x="1205" y="250" font-size="24" letter-spacing="8" fill="#925632">山水游赏图</text>
+    <path d="M1080 289h260m-260 255h260m-260 254h260" stroke="#b1975c"/>
+    <g font-size="24" letter-spacing="4">
+      <text x="1207" y="352">上岭见金阙</text><text x="1207" y="397">穿花入月门</text>
+      <text x="1207" y="442">沿泉寻水院</text><text x="1207" y="487">风过一汀云</text>
+    </g>
+    <g text-anchor="start" font-size="20">
+      <use href="#stop" transform="translate(1119 599) scale(1.6)"/><text x="1160" y="606">九处赏景机位</text>
+      <use href="#portal" transform="translate(1119 649) scale(1.75)"/><text x="1160" y="656">十二处相邻门户</text>
+      <path d="M1099 699h40" stroke="#a88141" stroke-width="6"/><text x="1160" y="706">外环游线</text>
+      <path d="M1099 749h40" stroke="#397160" stroke-dasharray="6 4" stroke-width="4"/><text x="1160" y="756">归庭接引</text>
+    </g>
+    <text x="1210" y="858" font-size="20">北</text>
+    <path d="M1210 869l-15 44 15-10 15 10Z" fill="#a7442b"/>
+    <text x="1210" y="956" font-size="18">全域 720 × 720 米</text>
+    <text x="1210" y="986" font-size="16" fill="#776748">路线示意 · 山水非等高线</text>
+  </g>
+</svg>

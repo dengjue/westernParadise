@@ -29,6 +29,7 @@ function materialFixture(): PureLandMaterials {
     sculptureFold: new MeshStandardMaterial(),
     jade: new MeshStandardMaterial(),
     roof: new MeshStandardMaterial(),
+    giltTile: new MeshStandardMaterial(),
     tileEnd: new MeshStandardMaterial(),
     frieze: new MeshStandardMaterial(),
     wood: new MeshStandardMaterial(),
@@ -211,6 +212,11 @@ describe('建筑与导航共同尺寸', () => {
     expect(materialAt(7, 73)).toBe(materials.pathBronze);
     expect(materialAt(9, 75)).toBe(materials.pathBronze);
     expect(materialAt(9, -19)).toBe(materials.gold);
+  });
+
+  it('主殿上层鎏金瓦比庭中金饰更深，远眺时能与月白雾色分开', () => {
+    expect(LAND_CRAFT.material.giltTile.color).toBeLessThan(0xe5b659);
+    expect(LAND_CRAFT.material.giltTile.metalness).toBeLessThan(0.5);
   });
 });
 

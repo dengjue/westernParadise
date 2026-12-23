@@ -39,7 +39,7 @@ export const LAND_STRUCTURE = Object.freeze({
     count: 6,
     startX: 55,
     spacingX: 32,
-    startZ: -145,
+    startZ: -392,
     spacingZ: 38,
     // 六组楼阁错层退远；中心留出 48 米区块边界余量，减少屋檐/柱列碎批。
     offsets: [
@@ -148,7 +148,9 @@ export const LAND_CRAFT = Object.freeze({
   material: {
     stone: { roughness: 0.82, metalness: 0.02, bump: 0.035, scale: 0.42 },
     carvedStone: { roughness: 0.74, metalness: 0.02, bump: 0.012, scale: 0.7 },
-    gold: { roughness: 0.44, metalness: 0.82 },
+    gold: { roughness: 0.39, metalness: 0.68 },
+    // 主殿上层专用：比庭中金饰更深，远眺时从月白雾色里分出轮廓。
+    giltTile: { color: 0xe0a13c, roughness: 0.42, metalness: 0.4 },
     goldDark: { roughness: 0.48, metalness: 0.83 },
     pathBronze: { color: 0x8d7d5f, roughness: 0.76, metalness: 0.52 },
     wood: { roughness: 0.72, metalness: 0.0 },

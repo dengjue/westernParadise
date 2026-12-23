@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { sampleLandHeight } from '@/07-systems';
-import { moveLandPosition } from '@/02-core';
+import { landTerrainHeight, moveLandPosition, ringDistance } from '@/02-core';
 import { LAND_COLUMN_BOUNDS } from '@/01-shared';
 
 describe('极乐世界实际步行空间', () => {
@@ -13,6 +13,23 @@ describe('极乐世界实际步行空间', () => {
       previous = height!;
     }
   });
+  it('九境野外以与渲染相同的自然地形作为落脚面，水面和东庭否决仍然有效', () => {
+    const wild = [
+      [-260, -250],
+      [180, -220],
+      [-200, 190],
+    ] as const;
+    for (const [x, z] of wild) {
+      const height = sampleLandHeight(x, z, true);
+      expect(height, `野外 (${x},${z}) 应有落脚高度`).not.toBeNull();
+      expect(height).toBeCloseTo(landTerrainHeight(x, z, ringDistance(x, z)), 6);
+    }
+    // 核心庭院仍只认铺装面；水面和东庭花台继续拒绝。
+    expect(sampleLandHeight(20, 30, true)).toBeNull();
+    expect(sampleLandHeight(264, 16, true)).toBeNull();
+    expect(sampleLandHeight(400, 400, true)).toBeNull();
+  });
+
   it('禁止进入莲池、莲台和正殿实体柱', () => {
     expect(sampleLandHeight(20, 30)).toBeNull();
     expect(sampleLandHeight(0, -55)).toBeNull();

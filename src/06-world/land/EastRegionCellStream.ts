@@ -1,4 +1,4 @@
-import { Group } from 'three';
+import { Group, Mesh } from 'three';
 import { LAND_RENDER, LAND_WORLD } from '@/01-shared';
 import { LandCellQueue, prioritizeLandCells } from '@/02-core';
 import type { LandCellCameraPose, LandCellCandidate, LandCellQueueSnapshot } from '@/02-core';
@@ -74,10 +74,46 @@ export function createEastRegionCellStream(
     }
   }
 
+  const pond = LAND_WORLD.prototype.east.pond;
+  const pondColumn = Math.floor((pond.x - LAND_WORLD.cellOrigin.x) / cellSize);
+  const pondRow = Math.floor((pond.z - LAND_WORLD.cellOrigin.z) / cellSize);
+  const pondKey = `${pondColumn},${pondRow}`;
+  // 只有一个池心格。远处预取时依次首绘桥、水、岸石树木和双面叶片，
+  // 避免主景和倒影同一帧首次使用全部材质。近处直达不延迟任何网格。
+  let distantPond = false;
+  let reveal: Mesh[][] | undefined;
+  const stagePond = (root: Group): void => {
+    const water: Mesh[] = [],
+      banks: Mesh[] = [],
+      leaves: Mesh[] = [];
+    for (const mesh of root.children) {
+      if (!(mesh instanceof Mesh)) continue;
+      const material = mesh.material;
+      if (material === scenery.water) water.push(mesh);
+      else if (material === scenery.leaf || material === scenery.glow) leaves.push(mesh);
+      else if (
+        material === scenery.rock ||
+        material === materials.wood ||
+        scenery.crowns.includes(material)
+      )
+        banks.push(mesh);
+      else continue;
+      mesh.visible = false;
+    }
+    reveal = [water, banks, leaves];
+  };
+  const revealNext = (): void => {
+    if (!reveal) return;
+    for (const mesh of reveal.shift()!) mesh.visible = true;
+    if (!reveal.length) reveal = undefined;
+  };
   const queue = new LandCellQueue<EastRegionCellPayload>({
     maxConcurrent: MAX_CONCURRENT,
     maxPending: MAX_PENDING,
-    dispose: (payload) => payload.dispose(),
+    dispose: (payload) => {
+      if (payload.key === pondKey) reveal = undefined;
+      payload.dispose();
+    },
   });
   const scenery = createEastCourtPalette();
   const buildWaiters: CellBuildWaiter[] = [];
@@ -118,10 +154,12 @@ export function createEastRegionCellStream(
   };
 
   const scheduleOneBuildSlot = (): void => {
-    if (buildGrantScheduled || buildWaiters.length === 0) return;
+    if (buildGrantScheduled || (!reveal && buildWaiters.length === 0)) return;
     buildGrantScheduled = true;
     queueMicrotask(() => {
       buildGrantScheduled = false;
+      // 渲染之后的微任务才放开下一组，同帧多步追赶也不会合并首绘。
+      revealNext();
       grantOneBuildSlot();
     });
   };
@@ -145,13 +183,23 @@ export function createEastRegionCellStream(
       // 一轮同步更新（通常是一个 RAF 固定步）最多放行一个同步 cell factory；
       // 避免追赶步进在同一帧累积 permit，再由 queue 微任务泵连续创建整批几何。
       // 取消会移除等待 permit 的 loader，不留下悬挂任务。
+      distantPond =
+        (pose.x - pond.x) ** 2 + (pose.z - pond.z) ** 2 > LAND_RENDER.pondRevealDistance ** 2;
+      if (!distantPond) while (reveal) revealNext();
       scheduleOneBuildSlot();
       reconcileElapsedMs += Math.max(0, deltaMs);
       if (reconcileElapsedMs < RECONCILE_INTERVAL_MS) return;
       reconcileElapsedMs %= RECONCILE_INTERVAL_MS;
 
       const plan = prioritizeLandCells(candidates, pose, {
-        activeRadius: cellSize * 1.5,
+        // 整座桥和水面由池心格拥有。24 m 网格时，背向池心站在桥端也须保持它驻留。
+        activeRadius: Math.max(
+          cellSize * 1.5,
+          (LAND_WORLD.prototype.east.pond.bridge.maxZ -
+            LAND_WORLD.prototype.east.pond.bridge.minZ) /
+            2 +
+            cellSize / 2,
+        ),
         prefetchRadius: cellSize * 3,
         minimumForwardDot: 0.1,
         frontBias: cellSize * 0.75,
@@ -182,8 +230,10 @@ export function createEastRegionCellStream(
                 !disposed &&
                 desiredKeys.has(item.key) &&
                 queue.state(item.key) === 'ready'
-              )
+              ) {
+                if (distantPond && payload.key === pondKey) stagePond(payload.root);
                 regionRoot.add(payload.root);
+              }
             },
             () => {
               // queue 保留 error 状态供 snapshot 观察；离开需求集后才允许重试。

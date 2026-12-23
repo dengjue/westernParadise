@@ -20,6 +20,7 @@ export interface FrameTick {
 export interface AppEventMap {
   'land:view': { readonly index: number };
   'land:walk': Record<string, never>;
+  'land:visit': { readonly index: number };
   'land:tour': { readonly enabled: boolean };
   'land:modal': { readonly open: boolean };
   'land:suspend': { readonly suspended: boolean };

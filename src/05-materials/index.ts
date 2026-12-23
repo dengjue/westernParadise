@@ -9,6 +9,7 @@ export {
   createHallPlaqueSteps,
 } from './pureLand';
 export type { PureLandMaterials } from './pureLand';
+export { createLandGroundAtlas } from './landGroundAtlas';
 export { applyGardenWind, createGardenWind } from './landWind';
 export type { GardenWind } from './landWind';
 export { applyLandAtmosphere, LAND_HAZE_GLSL } from './landAtmosphere';

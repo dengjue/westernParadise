@@ -44,6 +44,7 @@ function materials(): PureLandMaterials {
     sculptureFold: new MeshStandardMaterial(),
     jade: new MeshStandardMaterial(),
     roof: new MeshStandardMaterial(),
+    giltTile: new MeshStandardMaterial(),
     tileEnd: new MeshStandardMaterial(),
     frieze: new MeshStandardMaterial(),
     wood: new MeshStandardMaterial(),

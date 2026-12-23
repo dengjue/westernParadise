@@ -54,7 +54,7 @@ export function resolveLandRegionSeed(worldSeed: number, regionId: string): numb
 }
 
 /**
- * 东侧灰盒区步行高度。水面不提供落脚点；跨池桥面和核心区主路使用统一高度源。
+ * 东侧水院步行高度。水面不提供落脚点；跨池桥面和核心区主路使用统一高度源。
  */
 export function sampleEastPrototypeHeight(x: number, z: number): number | null {
   const bodyRadius = LAND_STRUCTURE.navigation.bodyRadius;
@@ -62,7 +62,7 @@ export function sampleEastPrototypeHeight(x: number, z: number): number | null {
   const route = east.route;
   if (
     x >= route.minX + bodyRadius &&
-    x <= route.maxX - bodyRadius &&
+    x <= route.maxX - east.boundary.thickness - bodyRadius &&
     z >= route.minZ + bodyRadius &&
     z <= route.maxZ - bodyRadius
   )
@@ -75,24 +75,33 @@ export function sampleEastPrototypeHeight(x: number, z: number): number | null {
   if (
     x < bounds.minX + bodyRadius ||
     x > bounds.maxX - boundary.thickness - bodyRadius ||
-    z < bounds.minZ + boundary.thickness + bodyRadius ||
-    z > bounds.maxZ - boundary.thickness - bodyRadius
+    (Math.abs(x - LAND_WORLD.regionSize) > boundary.gateHalfWidth - bodyRadius &&
+      (z < bounds.minZ + boundary.thickness + bodyRadius ||
+        z > bounds.maxZ - boundary.thickness - bodyRadius))
   )
     return null;
 
   const { pond } = east;
+  const planting = east.roadsidePlanting;
+  for (const bed of planting.beds) {
+    if (
+      Math.abs(x - bed.x) < planting.bedWidth / 2 + bodyRadius &&
+      Math.abs(z - bed.z) < planting.bedDepth / 2 + bodyRadius
+    )
+      return null;
+  }
   const bridge = pond.bridge;
   const bridgeHalfWidth = bridge.width / 2 - bodyRadius;
   const onBridge =
-    Math.abs(x - bridge.centerX) <= bridgeHalfWidth &&
-    z >= bridge.minZ + bodyRadius &&
-    z <= bridge.maxZ - bodyRadius;
+    Math.abs(x - bridge.centerX) <= bridgeHalfWidth && z >= bridge.minZ && z <= bridge.maxZ;
   if (onBridge) {
     for (const side of [-1, 1] as const) {
       const railX = bridge.centerX + side * (bridge.width / 2 - 0.18);
       if (Math.abs(x - railX) < bodyRadius + 0.12) return null;
     }
-    return LAND_REGION_SURFACE_HEIGHT + bridge.rise;
+    // 沿桥长没有挡墙，脚位从实体端点开始爬坡，横向仍保留护栏净距。
+    const progress = Math.min(z - bridge.minZ, bridge.maxZ - z, bridge.rampLength);
+    return LAND_REGION_SURFACE_HEIGHT + bridge.rise * (progress / bridge.rampLength);
   }
 
   if (Math.hypot(x - pond.x, z - pond.z) <= pond.radius + bodyRadius) return null;

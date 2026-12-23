@@ -204,12 +204,38 @@ function* pavilionSteps(
         yield;
       }
     }
+    // 斗拱层：在每开间中央叠两级短枋，檐下由平带变成可读的承托结构。
+    if (LAND_DETAIL[detail].ornaments) {
+      const bays = b.width > 30 ? columns.hallCount : columns.pavilionCount;
+      const spanX = b.width - columns.insetX * 2;
+      const bay = spanX / (bays - 1);
+      const zBracket = b.z + side * (b.depth / 2 - 0.9);
+      for (let i = 0; i < bays - 1; i++) {
+        const cx = b.x - spanX / 2 + bay * (i + 0.5);
+        builder.box(m.goldDark, [cx, b.base + b.height - 0.62, zBracket], [bay * 0.46, 0.2, 0.52]);
+        builder.box(m.jade, [cx, b.base + b.height - 0.43, zBracket], [bay * 0.27, 0.16, 0.66]);
+        if (i % 4 === 3) yield;
+      }
+    }
     builder.box(
       m.jade,
       [b.x, b.base + b.height - 0.2, b.z + side * (b.depth / 2 - 0.8)],
       [b.width, 0.7, 0.55],
     );
     yield;
+    // 梁枋彩画带：把现有纹样贴图贴到枋的外侧面，与开间内的花板连成一条。
+    if (LAND_DETAIL[detail].ornaments) {
+      const band = new PlaneGeometry(b.width - 1.4, 0.28);
+      builder.shape(
+        band,
+        m.frieze,
+        [b.x, b.base + b.height - 0.2, b.z + side * (b.depth / 2 - 0.8 + 0.29)],
+        [1, 1, 1],
+        side > 0 ? 0 : Math.PI,
+      );
+      band.dispose();
+      yield;
+    }
     builder.box(
       m.gold,
       [b.x, b.base + b.height + 0.25, b.z + side * (b.depth / 2 - 0.8)],
@@ -320,6 +346,19 @@ function* hallSteps(
       LAND_STRUCTURE.courtHeight + height / 2,
       stairs.frontZ - (step + 0.5) * run,
     ]);
+    // 每隔几级在前缘留一段薄苔，台阶不变成一条条同样的新石带。
+    if (step % 3 === 1) {
+      builder.box(
+        m.jade,
+        [
+          stairs.x,
+          LAND_STRUCTURE.courtHeight + height + 0.012,
+          stairs.frontZ - (step + 0.5) * run - run * 0.34,
+        ],
+        [stairs.width * 0.86, 0.02, run * 0.13],
+      );
+      yield;
+    }
   }
   yield* pavilionSteps(builder, m, { ...h, base }, detail, false);
   // 上层檐下留出带状格窗，明暗交替让重檐的悬挑关系可读。
@@ -335,7 +374,7 @@ function* hallSteps(
   yield* createRoofSteps(
     builder,
     m,
-    { x: 0, z: h.z, width: 25, depth: 17, base: 29, height: 5 },
+    { x: 0, z: h.z, width: 25, depth: 17, base: 29, height: 5, gilt: true },
     detail,
   );
   builder.cylinder(m.goldDark, [0, 34.5, h.z], 0.7, 1.1);

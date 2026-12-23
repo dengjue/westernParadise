@@ -234,10 +234,13 @@
 }
 .land-settings {
   position: absolute;
+  z-index: 12;
+  max-height: calc(100dvh - 138px);
+  overflow-y: auto;
   right: 3.6%;
-  top: 40%;
+  top: clamp(84px, 50% - 210px, 40%);
   text-align: center;
-  width: 76px;
+  width: 108px;
   border-top: 1px solid var(--land-line);
   background: rgb(15 37 33 / 82%);
   padding: 0 9px 12px;
@@ -280,10 +283,27 @@
   font-size: 9px;
   color: rgb(245 236 212 / 60%);
 }
+.land-rain-label {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  color: var(--land-cream);
+  font-size: 12px;
+  accent-color: #648a76;
+}
+.land-mode-link {
+  display: block;
+  padding: 12px 0 5px;
+  font-size: 11px;
+  color: var(--land-gold);
+  text-decoration: none;
+}
 .land-quality {
   background: transparent;
   border: none;
-  width: 58px;
+  width: 90px;
   font-size: 11px !important;
   color: var(--land-cream) !important;
   padding: 2px 0;
@@ -385,6 +405,25 @@
   background: rgb(16 37 34 / 62%);
   pointer-events: none;
   backdrop-filter: blur(8px);
+}
+/* 桌面把导览和常驻设置分列；触屏的设置展开时暂时让出整块区域。 */
+@media (min-width: 701px) and (min-height: 521px) {
+  .land-navigation-hud {
+    right: auto;
+    left: 3.6%;
+    max-width: 32vw;
+    max-height: calc(100dvh - 225px);
+    overflow-y: auto;
+    pointer-events: auto;
+  }
+  .land-app .land-settings {
+    width: 110px;
+    top: max(84px, 50dvh - 240px);
+    max-height: calc(100dvh - 208px);
+  }
+}
+.land-settings.is-open ~ .land-navigation-hud {
+  visibility: hidden;
 }
 .land-navigation-mode,
 .land-navigation-heading {
@@ -736,7 +775,7 @@
   .land-settings {
     top: 30%;
     right: 20px;
-    width: 64px;
+    width: 110px;
   }
   .land-footer {
     left: 22px;

@@ -7,6 +7,8 @@ export interface LandCellCandidate {
 export interface LandCellCameraPose {
   readonly x: number;
   readonly z: number;
+  /** 仅步行且人物可见时绘制脚边的柔和暗部。飞行与无人物镜头不投影。 */
+  readonly groundedAvatar?: boolean;
   readonly forwardX: number;
   readonly forwardZ: number;
 }

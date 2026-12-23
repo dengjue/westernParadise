@@ -22,13 +22,20 @@ export { LAND_STRUCTURE, LAND_CRAFT, LAND_DETAIL, LAND_DETAIL_BY_QUALITY } from 
 export type { LandDetail } from './landCraft';
 export { LAND_GARDEN, LAND_GARDEN_QUALITY } from './landGarden';
 export { LAND_RENDER, LAND_RENDER_QUALITY } from './landRender';
-export { LAND_ATMOSPHERE, LAND_LIGHT_QUALITY, LAND_PMREM_ATLAS, LAND_TIMES } from './landLighting';
+export {
+  LAND_ATMOSPHERE,
+  LAND_LIGHT_QUALITY,
+  LAND_PMREM_ATLAS,
+  LAND_TIMES,
+  skyStarStrength,
+} from './landLighting';
 export { LAND_JOURNEY } from './landJourney';
 export { LAND_AVATAR, companionColor } from './landAvatar';
 export { companionHint, rendezvousHint, horizontalHint } from './companionHint';
 export { LAND_STOPS, LAND_TOURS, LAND_STOP_NOTES, landStopArrival, measureTour } from './landStops';
 export { LAND_FLIGHT, LAND_NAVIGATION } from './landFlight';
 export { LAND_REGION_SURFACE_HEIGHT, LAND_WORLD } from './landRegions';
+export { RING } from './landRing';
 export { LAND_SOUND } from './landSound';
 export {
   buildingColumns,

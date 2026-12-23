@@ -16,6 +16,8 @@ export { distanceLevel, ReflectionSchedule, AdaptiveRenderBudget } from './rende
 export { LandLightTransition } from './landLightTransition';
 export { sampleLandHeight, moveLandPosition } from './landNavigation';
 export { resolveLandNavigation } from './landNavigationInfo';
+export { ringDistance, ringHeight } from './landRing';
+export { landBankDistance, landTerrainHeight } from './landTerrain';
 export {
   landCellCoordinates,
   resolveLandRegion,

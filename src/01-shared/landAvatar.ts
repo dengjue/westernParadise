@@ -25,6 +25,18 @@ const APPEARANCE = Object.freeze({
   shoeColor: 0x51463b,
   robeFoldColor: 0x524350,
   featureColor: 0x51463b,
+  // 腰封与垂带：深袍中央的暖金点缀，让背影在中景也读出束腰结构。
+  sash: Object.freeze({
+    color: 0xc9a45f,
+    shadeColor: 0x8c6b3c,
+    y: 1.06,
+    height: 0.13,
+    radiusScale: 1.055,
+    knotRadius: 0.052,
+    tailLength: 0.46,
+    tailWidth: 0.07,
+    tailDepth: 0.022,
+  }),
   roughness: 0.84,
   torso: Object.freeze({
     // 站立时的半宽/前后半深。腰下接近直落，肩线由外肩向颈根抬高。

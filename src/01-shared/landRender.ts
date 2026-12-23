@@ -4,6 +4,8 @@ import type { QualityTier } from '@/00-types';
 export const LAND_RENDER = Object.freeze({
   cellSize: 48,
   cellCandidates: [24, 48],
+  /** 池心格在此距离外预取时，分帧首绘水面与岸景。 */
+  pondRevealDistance: 85,
   layers: { main: 0, reflection: 1, shadow: 2 },
   lod: {
     roof: { distances: [65, 150], hysteresis: 8 },

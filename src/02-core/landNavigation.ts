@@ -5,8 +5,12 @@ import {
   LAND_RAILINGS,
   LAND_STRUCTURE,
   PURE_LAND,
+  RING,
+  LAND_WORLD,
 } from '@/01-shared';
-import { sampleEastPrototypeHeight } from './landRegions';
+import { ringDistance, ringHeight } from './landRing';
+import { landTerrainHeight } from './landTerrain';
+import { resolveLandRegion, sampleEastPrototypeHeight } from './landRegions';
 
 /** 返回可走高度；柱础、格窗、墙、栏杆和侧亭地板与渲染共用数据。 */
 export function sampleLandHeight(x: number, z: number, eastPrototype = false): number | null {
@@ -40,7 +44,27 @@ export function sampleLandHeight(x: number, z: number, eastPrototype = false): n
       Math.min(1, Math.max(0, (stairs.frontZ - z) / (stairs.frontZ - stairs.backZ))) *
         (hall.base - base);
   }
-  if (height === null) return eastPrototype ? sampleEastPrototypeHeight(x, z) : null;
+  if (height === null) {
+    if (!eastPrototype) return null;
+    if (x >= RING.half && Math.abs(z) < RING.half) return sampleEastPrototypeHeight(x, z);
+    if (
+      Math.abs(x) <= LAND_WORLD.bounds.maxX &&
+      Math.abs(z) <= LAND_WORLD.bounds.maxZ &&
+      ringDistance(x, z) <= RING.width - nav.bodyRadius
+    )
+      return ringHeight(x, z);
+    // 东庭的水面、桥栏和花台没有落脚点，必须保留其否决结果。
+    const region = resolveLandRegion(x, z);
+    if (!region) return null;
+    const planned = sampleEastPrototypeHeight(x, z);
+    if (planned !== null) return planned;
+    // 核心庭院的莲池、台基与建筑留白由铺装路径独占，不能补成可行走地面。
+    if (region.id === 'core-court' || region.id === 'east-water-court') return null;
+    // 野外：用与渲染网格相同的自然地形高度。水面以下不是落脚点，
+    // 否则飞行降落到水下或步行走进浅滩。
+    const terrain = landTerrainHeight(x, z, ringDistance(x, z));
+    return terrain > PURE_LAND.waterY ? terrain : null;
+  }
   if (
     Math.abs(x - hall.x) < backWall.width / 2 + nav.bodyRadius &&
     Math.abs(z - hall.z - backWall.offsetZ) < backWall.depth / 2 + nav.bodyRadius

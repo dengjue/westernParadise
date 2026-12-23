@@ -8,6 +8,7 @@ import {
   LAND_RENDER,
   LAND_SOUND,
   LAND_WORLD,
+  RING,
   PURE_LAND,
   QUALITY_PROFILES,
   WEATHER_PRESETS,
@@ -40,6 +41,7 @@ import {
   createPureLandWorldSteps,
   LandPmremAtlasGate,
   loadLandPmremAtlas,
+  WeatherEffect,
 } from '@/06-world';
 import type { PureLandWorldOptions } from '@/06-world';
 import {
@@ -157,6 +159,7 @@ export function startPureLand(): () => void {
     quality: decision.tier,
     time: initialTime,
     noAudio: params.noAudio,
+    rain: params.weather === 'rain',
     thirdPerson,
     roomEntry:
       import.meta.env.MODE === 'multiplayer' && !raw.has('crowdcheck')
@@ -166,7 +169,7 @@ export function startPureLand(): () => void {
         : undefined,
   });
   document.title = '西方极乐世界 · 数字园境共创';
-  if (capabilities.webgl === 'none') throw new Error(COPY.noWebgl);
+  if (capabilities.webgl === 'none') throw new Error(`${COPY.noWebgl} ${RING.textTour}`);
   const context = createSceneContext(ui.viewport, {
     width: window.innerWidth,
     height: window.innerHeight,
@@ -189,7 +192,7 @@ export function startPureLand(): () => void {
     seed: params.seed,
     time: initialTime,
     reducedMotion: capabilities.reducedMotion,
-    regionPrototype: thirdPerson,
+    regionPrototype: true,
     ...(atlasGate ? { prebakedEnvironmentGate: atlasGate } : {}),
     cellOrigin: thirdPerson ? [LAND_WORLD.cellOrigin.x, LAND_WORLD.cellOrigin.z] : undefined,
     cellSize:
@@ -520,6 +523,7 @@ function startPureLandRuntime(options: PureLandRuntimeOptions): () => void {
     events,
     reducedMotion: capabilities.reducedMotion,
     avatar,
+    nineGardens: true,
     sharedEntrance: crowdMode || Boolean(endpoint),
     allowsGroundStep: endpoint ? remotes?.allowsGroundStep : undefined,
     occluder: avatar ? context.scene : undefined,
@@ -632,12 +636,29 @@ function startPureLandRuntime(options: PureLandRuntimeOptions): () => void {
           );
         })
       : undefined;
+  let weather = WEATHER_PRESETS[params.weather];
+  const rain = new WeatherEffect({
+    parent: world.root,
+    seed: params.seed,
+    preset: weather,
+    presets: Object.values(WEATHER_PRESETS),
+    reducedMotion: capabilities.reducedMotion,
+  });
+  world.setRain(weather.id === 'rain');
+  const removeWeather = events.on('weather:request', ({ to }) => {
+    const from = weather.id;
+    if (from === to) return;
+    weather = WEATHER_PRESETS[to];
+    world.setRain(to === 'rain');
+    rain.applyWeather(weather);
+    events.emit('weather:changed', { from, to });
+  });
   const audio = new AmbientAudio({
     eventTarget: window,
     events,
     contextFactory: () => new AudioContext(),
     seed: params.seed,
-    weather: WEATHER_PRESETS.clear,
+    weather,
     weatherPresets: WEATHER_PRESETS,
     noAudio: params.noAudio,
     spatial: true,
@@ -654,6 +675,11 @@ function startPureLandRuntime(options: PureLandRuntimeOptions): () => void {
         if (!camera.isWalking && !camera.isFlying) camera.startWalking(true);
       } else if (!joining) camera.update(delta);
       world.update(delta, camera.cellCameraPose);
+      if (weather.id === 'rain') {
+        rain.root.position.copy(context.camera.position);
+        rain.root.position.y -= LAND_SOUND.rainOffset;
+        rain.update(delta);
+      }
       audioElapsed += delta;
       if (audioElapsed >= LAND_SOUND.updateMs) {
         audioElapsed %= LAND_SOUND.updateMs;
@@ -798,6 +824,7 @@ function startPureLandRuntime(options: PureLandRuntimeOptions): () => void {
       () => frameCheck?.dispose(),
       () => remotes?.dispose(),
       removeTime,
+      removeWeather,
       removeBudget,
       removeTrap,
       removeModal,

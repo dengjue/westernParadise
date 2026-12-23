@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900" role="img" aria-labelledby="title desc">
+  <title id="title">云水九境 · 游赏总图</title>
+  <desc id="desc">北上东右。中央莲庭与东侧水院已有原型，赭色实线表示两区联系。虚线为七个候选区域与现有园境的规划游线。东北泉水向东南流，西侧山林向南渐开。</desc>
+  <defs>
+    <linearGradient id="paper" x2="0" y2="1"><stop stop-color="#e1e9dc"/><stop offset=".44" stop-color="#faf3df"/><stop offset="1" stop-color="#efe4c8"/></linearGradient>
+    <linearGradient id="jade" x2=".35" y2="1"><stop stop-color="#549994"/><stop offset="1" stop-color="#bfdbca"/></linearGradient>
+    <linearGradient id="ink" x2="0" y2="1"><stop stop-color="#336461"/><stop offset="1" stop-color="#adc3ac" stop-opacity=".15"/></linearGradient>
+    <g id="ridge">
+      <path fill="url(#ink)" d="M-150 45Q-90 18-80-22L-56-36-47-29Q-19-99 2-111L20-86 34-47 51-59Q80 12 148 43Z"/>
+      <path fill="#ecedda" opacity=".48" d="M-79-20L-56-36-47-29-25-68 2-111-12-49-3-55-38 9-46-13-82 16Z"/>
+    </g>
+    <g id="pine">
+      <path stroke="#604e39" stroke-width="3" d="M0 4L-2-44"/>
+      <path fill="currentColor" d="M-2-68L-17-41-10-42-24-23-14-26-29-8Q-1-2 26-11L11-26 21-25 7-43 14-42Z"/>
+      <path fill="#ecdfa1" opacity=".34" d="M-2-68L-17-41-10-42-24-23-14-26-29-8-9-17-3-30-10-27-1-45-7-43Z"/>
+    </g>
+    <g id="wood">
+      <use href="#pine" transform="translate(-47 0) scale(.8)" color="#739684"/>
+      <use href="#pine" transform="translate(27 -8) scale(1.25)" color="#608777"/>
+      <use href="#pine" transform="translate(-16 6) scale(1.45)" color="#305e56"/>
+      <use href="#pine" transform="translate(5 12) scale(.8)" color="#527968"/>
+      <use href="#pine" transform="translate(56 5) scale(.7)" color="#849d76"/>
+    </g>
+    <g id="roof">
+      <path fill="#804831" d="M-40 0H40V34H-40Z"/>
+      <path fill="#f9cd81" d="M-33 4H-15V29H-33ZM-9 4H9V29H-9ZM15 4H33V29H15Z"/>
+      <path fill="#254e4e" stroke="#c29b56" stroke-width="2" d="M-61-10Q-33-4-19-30H19Q33-4 61-10Q48 7 0 3Q-48 7-61-10Z"/>
+      <path stroke="#aa7844" stroke-width="4" d="M-49 34H49M-23-31H23"/>
+    </g>
+    <g id="wave" fill="none" stroke="#fff9de" stroke-width="2" opacity=".8">
+      <path d="M-45 0H12M-19 6H36M23-5H48"/>
+    </g>
+    <g id="bloom" fill="#d99682"><circle cx="-10" cy="0" r="16"/><circle cx="11" cy="1" r="13"/><circle cy="-13" r="16" fill="#ebbaa0"/></g>
+    <style>
+      text{font-family:"Noto Serif CJK SC","Songti SC",serif;fill:#214b46}
+      .name{font-size:24px;font-weight:700;letter-spacing:4px;text-anchor:middle;paint-order:stroke;stroke:#fbf4df;stroke-width:7;stroke-linejoin:round}
+      .note{font:17px "Noto Sans CJK SC",sans-serif;letter-spacing:2px}
+    </style>
+  </defs>
+  <path fill="url(#paper)" d="M0 0H1200V900H0Z"/>
+  <path fill="none" stroke="#b49863" d="M19 19H1181V881H19ZM42 808H1158"/>
+  <text x="64" y="93" font-size="53" letter-spacing="12" font-weight="700">云水九境</text>
+  <text class="note" x="66" y="130">园境游赏总图　／　空间意向 · 非等比例</text>
+  <g opacity=".45">
+    <use href="#ridge" transform="translate(475 211) scale(1.25)"/>
+    <use href="#ridge" transform="translate(735 196) scale(1.4 .88)"/>
+    <use href="#ridge" transform="translate(989 209) scale(1.1)"/>
+  </g>
+  <circle cx="844" cy="106" r="36" fill="#eaa471" opacity=".8"/>
+  <use href="#ridge" transform="translate(273 298) scale(1.53 1.36)"/>
+  <use href="#ridge" transform="translate(113 350) scale(.74 1.14)"/>
+  <use href="#ridge" transform="translate(931 253) scale(1.25 .72)"/>
+  <path fill="#91ad86" opacity=".24" d="M51 492Q120 297 365 288T766 234Q914 332 843 535T537 761Q72 773 51 492"/>
+  <path fill="url(#jade)" d="M955 176C841 222 1138 271 931 348C769 412 797 535 947 544C1089 553 859 595 797 645C680 740 960 789 1145 729Q1048 703 1085 618C1135 505 987 554 1052 480C1181 330 949 406 1015 320C1079 234 920 214 955 176Z"/>
+  <path fill="none" stroke="#fffbe6" stroke-width="4" d="M949 195Q949 211 979 229T999 264M955 192L968 212 997 230"/>
+  <use href="#wave" x="923" y="393"/><use href="#wave" x="1005" y="488"/><use href="#wave" x="906" y="712"/><use href="#wave" x="1020" y="663"/>
+  <use href="#wood" x="391" y="298"/><use href="#wood" x="527" y="243"/><use href="#wood" x="658" y="239"/>
+  <use href="#wood" x="766" y="313"/><use href="#wood" x="171" y="387"/><use href="#wood" x="332" y="434"/>
+  <use href="#wood" x="132" y="609"/><use href="#wood" x="370" y="706"/>
+  <use href="#wood" x="1100" y="393"/><use href="#wood" x="809" y="564"/>
+  <g fill="none" stroke-linecap="round">
+    <path stroke="#826443" stroke-width="3" stroke-dasharray="7 9" d="M600 428Q550 320 600 259C699 210 853 319 961 263Q1046 338 902 456Q1026 529 918 661C790 737 687 636 600 697Q426 792 255 672Q186 567 250 465Q360 343 245 275Q423 347 600 259M250 465Q393 535 600 460M600 697V570"/>
+    <path stroke="#fff8db" stroke-width="17" d="M600 570V414M600 460Q730 429 902 456"/>
+    <path stroke="#b45534" stroke-width="5" d="M600 570V414M600 460Q730 429 902 456"/>
+  </g>
+  <g fill="url(#jade)">
+    <ellipse cx="521" cy="511" rx="58" ry="36"/><ellipse cx="679" cy="511" rx="58" ry="36"/>
+  </g>
+  <use href="#wave" x="518" y="516"/><use href="#wave" x="677" y="509"/>
+  <use href="#bloom" transform="translate(491 496) scale(.49)"/><use href="#bloom" transform="translate(704 524) scale(.42)"/>
+  <use href="#roof" transform="translate(600 393) scale(1.37 1)"/><use href="#roof" transform="translate(600 363) scale(.92 .76)"/>
+  <use href="#roof" transform="translate(1023 420) scale(.72)"/>
+  <path stroke="#8d674a" stroke-width="23" d="M902 405V517"/><path stroke="#fff0c7" stroke-width="16" d="M902 405V517"/>
+  <path fill="none" stroke="#886445" stroke-width="9" d="M158 485L208 444H280L303 465"/>
+  <circle cx="250" cy="461" r="26" fill="#f9f1dc" stroke="#55756a" stroke-width="7"/>
+  <use href="#bloom" x="185" y="658"/><use href="#bloom" x="221" y="632"/><use href="#bloom" x="299" y="681"/>
+  <path fill="none" stroke="#9b6c3e" stroke-width="6" d="M559 704V655H641V704M548 655H652"/>
+  <circle cx="600" cy="570" r="8" fill="#af482e" stroke="#fff6de" stroke-width="3"/>
+  <g class="name">
+    <text x="245" y="294">松岭望阙</text><text x="600" y="276">听风竹径</text><text x="939" y="286">叠泉石涧</text>
+    <text x="250" y="527">月洞花廊</text><text x="600" y="458">莲庭重檐</text><text x="951" y="530">苍林水院</text>
+    <text x="245" y="731">杏雨回坡</text><text x="600" y="749">长风前庭</text><text x="919" y="681">芦汀晚照</text>
+  </g>
+  <text class="note" x="618" y="581">南入口</text>
+  <text x="1117" y="73" font-size="20" text-anchor="middle">北</text>
+  <path fill="#356259" d="M1117 84L1104 135 1117 124 1130 135Z"/>
+  <path stroke="#b45534" stroke-width="5" d="M67 845H125"/><path stroke="#826443" stroke-width="3" stroke-dasharray="7 9" d="M410 845H470"/>
+  <text class="note" x="142" y="852">已有原型 · 区域联系</text><text class="note" x="487" y="852">规划游线 · 七区待建</text><text class="note" x="851" y="852">候选范围　720 × 720 米</text>
+</svg>

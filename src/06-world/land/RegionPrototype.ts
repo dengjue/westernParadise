@@ -1,4 +1,4 @@
-import { Group, Mesh, RingGeometry } from 'three';
+import { BoxGeometry, CircleGeometry, Group, Mesh, RingGeometry } from 'three';
 import type { BufferGeometry } from 'three';
 import { LAND_CRAFT, LAND_REGION_SURFACE_HEIGHT, LAND_RENDER, LAND_WORLD } from '@/01-shared';
 import { LandCellResourceScope } from '@/02-core';
@@ -167,21 +167,30 @@ export function createEastRegionCellPayload(
           [maxX - minX, east.groundThickness, maxZ - minZ],
         );
       };
+      // 沿 Z 扫过互不重叠的铺装带，仅在石面左右补地基，避免同高闪烁。
+      const strips = [
+        ...east.gatePaths,
+        {
+          minX: approachMinX,
+          maxX: approachMaxX,
+          minZ: approachMinZ,
+          maxZ: approachMaxZ,
+        },
+      ].sort((a, b) => a.minZ - b.minZ);
       for (const [groundMinZ, groundMaxZ] of groundRanges) {
-        if (groundMaxZ <= groundMinZ) continue;
-        const cutMinZ = Math.max(groundMinZ, approachMinZ);
-        const cutMaxZ = Math.min(groundMaxZ, approachMaxZ);
-        const cutsApproach = approachMaxX > approachMinX && cutMaxZ > cutMinZ;
-        if (!cutsApproach) {
-          addGround(cellMinX, cellMaxX, groundMinZ, groundMaxZ);
-          continue;
+        let cursor = groundMinZ;
+        for (const strip of strips) {
+          const left = Math.max(cellMinX, strip.minX);
+          const right = Math.min(cellMaxX, strip.maxX);
+          const start = Math.max(cursor, strip.minZ);
+          const end = Math.min(groundMaxZ, strip.maxZ);
+          if (left >= right || start >= end) continue;
+          addGround(cellMinX, cellMaxX, cursor, start);
+          addGround(cellMinX, left, start, end);
+          addGround(right, cellMaxX, start, end);
+          cursor = end;
         }
-
-        // 铺装下不保留同高地基，避免支路区域出现共面闪烁；两侧地面仍覆盖本 cell。
-        addGround(cellMinX, cellMaxX, groundMinZ, cutMinZ);
-        addGround(cellMinX, approachMinX, cutMinZ, cutMaxZ);
-        addGround(approachMaxX, cellMaxX, cutMinZ, cutMaxZ);
-        addGround(cellMinX, cellMaxX, cutMaxZ, groundMaxZ);
+        addGround(cellMinX, cellMaxX, cursor, groundMaxZ);
       }
     }
 
@@ -243,19 +252,22 @@ export function createEastRegionCellPayload(
     const boundaryY = groundTop + boundary.height / 2;
     const boundaryCenterX = (bounds.minX + bounds.maxX) / 2;
     const northCenterZ = bounds.minZ + boundary.thickness / 2;
-    if (contains(boundaryCenterX, northCenterZ))
-      builder.box(
-        materials.carvedStone,
-        [boundaryCenterX, boundaryY, northCenterZ],
-        [bounds.maxX - bounds.minX, boundary.height, boundary.thickness],
-      );
     const southCenterZ = bounds.maxZ - boundary.thickness / 2;
-    if (contains(boundaryCenterX, southCenterZ))
-      builder.box(
-        materials.carvedStone,
-        [boundaryCenterX, boundaryY, southCenterZ],
-        [bounds.maxX - bounds.minX, boundary.height, boundary.thickness],
-      );
+    // 按格裁切两段墙，避免卸载门户时整条岸墙随之消失。
+    for (const wallZ of [northCenterZ, southCenterZ]) {
+      if (!contains((cellMinX + cellMaxX) / 2, wallZ)) continue;
+      for (const [left, right] of [
+        [cellMinX, Math.min(cellMaxX, boundaryCenterX - boundary.gateHalfWidth)],
+        [Math.max(cellMinX, boundaryCenterX + boundary.gateHalfWidth), cellMaxX],
+      ] as const) {
+        if (right > left)
+          builder.box(
+            materials.carvedStone,
+            [(left + right) / 2, boundaryY, wallZ],
+            [right - left, boundary.height, boundary.thickness],
+          );
+      }
+    }
     const eastCenterX = bounds.maxX - boundary.thickness / 2;
     const eastCenterZ = (bounds.minZ + bounds.maxZ) / 2;
     if (contains(eastCenterX, eastCenterZ))
@@ -279,6 +291,26 @@ export function createEastRegionCellPayload(
       water.geometry.computeBoundingBox();
       water.geometry.computeBoundingSphere();
       root.add(water);
+
+      // 浮叶随池心格驻留：贴在水面上方几厘米，缺口用两片错开的圆叶表现。
+      for (let i = 0; i < 8; i++) {
+        const angle = i * 2.39996323,
+          radius = pond.radius * (0.3 + (i % 3) * 0.11);
+        for (const split of [0, 1]) {
+          const pad = new Mesh(
+            ownGeometry(new CircleGeometry(0.8 + (i % 3) * 0.16, 14, 0.16 + split * 0.9, 2.5)),
+            scenic.leaf,
+          );
+          pad.rotation.x = -Math.PI / 2;
+          pad.name = 'east-court-floating-leaf';
+          pad.position.set(
+            pond.x + Math.cos(angle) * radius + split * 0.3,
+            groundTop + 0.052 + split * 0.002,
+            pond.z + Math.sin(angle) * radius,
+          );
+          root.add(pad);
+        }
+      }
 
       const shore = new Mesh(
         ownGeometry(new RingGeometry(pond.radius - 0.65, pond.radius, 64)),
@@ -312,19 +344,34 @@ export function createEastRegionCellPayload(
       const bridgeLength = bridge.maxZ - bridge.minZ;
       const bridgeHeight = LAND_REGION_SURFACE_HEIGHT + bridge.rise;
       const bridgeDeckThickness = LAND_CRAFT.floor.courtPavingThickness * 1.5;
+      const flatLength = bridgeLength - 2 * bridge.rampLength;
       builder.box(
         materials.stone,
         [bridge.centerX, bridgeHeight - bridgeDeckThickness / 2, bridgeCenterZ],
-        [bridge.width, bridgeDeckThickness, bridgeLength],
+        [bridge.width, bridgeDeckThickness, flatLength],
       );
       // 石边下探到支路表面，使原有高差读作短台阶，而非悬空黑缝。
       const skirt = bridge.rise - bridgeDeckThickness;
       builder.box(
         materials.carvedStone,
         [bridge.centerX, LAND_REGION_SURFACE_HEIGHT + skirt / 2, bridgeCenterZ],
-        [bridge.width - 0.06, skirt, bridgeLength - 0.02],
+        [bridge.width - 0.06, skirt, flatLength],
       );
       for (const side of [-1, 1] as const) {
+        // 剪切桥端石块的顶面，底面埋入地基；坡长与碰撞采样使用相同的水平投影。
+        const ramp = new BoxGeometry(bridge.width, bridgeDeckThickness, bridge.rampLength);
+        const vertices = ramp.getAttribute('position');
+        for (let i = 0; i < vertices.count; i++) {
+          if (vertices.getY(i) <= 0) continue;
+          const inner = side * vertices.getZ(i) < 0;
+          vertices.setY(i, bridgeDeckThickness / 2 + (inner ? bridge.rise : 0));
+        }
+        ramp.computeVertexNormals();
+        builder.shapeOwned(ramp, materials.stone, [
+          bridge.centerX,
+          LAND_REGION_SURFACE_HEIGHT - bridgeDeckThickness / 2,
+          bridgeCenterZ + (side * (flatLength + bridge.rampLength)) / 2,
+        ]);
         const x = bridge.centerX + side * (bridge.width / 2 - 0.18);
         const railCap = 0.15;
         builder.box(

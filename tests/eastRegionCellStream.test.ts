@@ -27,6 +27,54 @@ async function flushPromises(): Promise<void> {
 }
 
 describe('阶段 4 · 东侧 cell 有界运行时调度', () => {
+  it('远处池心分帧首绘，追赶步不合并；近处直达立即显示，离开后取消待显示项', async () => {
+    const { materials, owned } = createMaterials();
+    const parent = new Group();
+    const stream = createEastRegionCellStream(parent, materials, 48);
+    const far = { x: 240, z: -143, forwardX: 0, forwardZ: 1 };
+    const pond = () => parent.getObjectByName('region-prototype-east-pond');
+    for (const cancel of [true, false]) {
+      for (let i = 0; i < 24 && !pond(); i++) {
+        stream.update(far, 120);
+        await flushPromises();
+      }
+      const water = pond()!;
+      const shore = parent.getObjectByName('region-prototype-east-pond-shore')!;
+      expect(water.visible).toBe(false);
+      for (let i = 0; i < 8; i++) stream.update(far, 16);
+      await flushPromises();
+      expect(water.visible).toBe(true);
+      expect(shore.visible).toBe(false);
+      if (!cancel) {
+        stream.update({ ...far, x: 252, z: 30 }, 16);
+        expect(water.parent!.children.every((mesh) => mesh.visible)).toBe(true);
+      }
+      stream.update(null, 16);
+      await flushPromises();
+      expect(pond()).toBeUndefined();
+      expect(shore.visible).toBe(!cancel);
+    }
+    stream.dispose();
+    for (const material of owned) material.dispose();
+  });
+  it.each([24, 48])('%d 米分格从桥端向外看时桥面不会卸载', async (size) => {
+    const { materials, owned } = createMaterials();
+    const parent = new Group();
+    const stream = createEastRegionCellStream(parent, materials, size);
+    for (const [z, forwardZ] of [
+      [54, 1],
+      [-22, -1],
+    ] as const) {
+      for (let i = 0; i < 24; i++) {
+        stream.update({ x: 252, z, forwardX: 0, forwardZ }, 120);
+        await flushPromises();
+      }
+      expect(parent.getObjectByName('region-prototype-east-pond')).toBeDefined();
+      expect(stream.snapshot().mounted).toBeLessThanOrEqual(16);
+    }
+    stream.dispose();
+    for (const material of owned) material.dispose();
+  });
   it('每逻辑更新最多构建一个 cell，并按姿态装配/卸载驻留 payload', async () => {
     const { materials, owned } = createMaterials();
     const parent = new Group();

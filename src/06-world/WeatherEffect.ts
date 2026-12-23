@@ -52,6 +52,8 @@ export class WeatherEffect {
     });
     this.lines = new LineSegments(this.geometry, this.material);
     this.lines.name = 'weather-rain';
+    // 雨丝是随相机移动的光学效果，不能触发镜头回拉或阻挡飞行起降。
+    this.lines.raycast = () => {};
     this.lines.frustumCulled = false;
     this.root.add(this.lines);
     options.parent.add(this.root);

@@ -1,7 +1,7 @@
 import type { AppEventMap, Capabilities, EventBusLike, QualityTier, TimeOfDayId } from '@/00-types';
 import type { LandUiPreference } from '@/03-platform';
 import { mountLandDestination } from './LandDestination';
-import { companionColor, LAND_LIGHT, LAND_QUALITY, LAND_SOUND, PURE_LAND } from '@/01-shared';
+import { companionColor, LAND_LIGHT, LAND_QUALITY, LAND_SOUND, PURE_LAND, RING } from '@/01-shared';
 
 interface LandUiOptions {
   events: EventBusLike<AppEventMap>;
@@ -13,6 +13,7 @@ interface LandUiOptions {
   onQualityChoice: (tier: QualityTier | null) => void;
   time: TimeOfDayId;
   noAudio: boolean;
+  rain: boolean;
   thirdPerson: boolean;
   roomEntry?: 'link' | 'join';
 }
@@ -169,6 +170,8 @@ export function mountPureLandUi(root: HTMLElement, options: LandUiOptions) {
     if (chosen === null) url.searchParams.delete('quality');
     else url.searchParams.set('quality', chosen);
     url.searchParams.set('tod', currentTime);
+    if (rain.checked) url.searchParams.set('weather', 'rain');
+    else if (url.searchParams.get('weather') === 'rain') url.searchParams.delete('weather');
     window.location.href = url.href;
   });
   qualityLabel.append(quality);
@@ -185,12 +188,52 @@ export function mountPureLandUi(root: HTMLElement, options: LandUiOptions) {
   );
   volumeLabel.append(volume);
   settings.append(timeLabel, timeGroup, qualityLabel, volumeLabel);
+  const rainLabel = el('label', 'land-rain-label', '细雨');
+  const rain = el('input', 'land-rain');
+  rain.type = 'checkbox';
+  rain.checked = options.rain;
+  rain.addEventListener('change', () =>
+    events.emit('weather:request', { to: rain.checked ? 'rain' : 'clear' }),
+  );
+  rainLabel.append(rain);
+  settings.append(rainLabel);
   const closeSettings = (): void => {
     settings.classList.remove('is-open');
     settingsButton.setAttribute('aria-expanded', 'false');
     touch.hidden = !capabilities.touch || overlay.hidden || dialog.open;
     events.emit('land:modal', { open: dialog.open });
   };
+  if (options.roomEntry !== 'join') {
+    const label = el('label', 'land-quality-label', '云水九境');
+    const views = el('select', 'land-quality');
+    views.add(new Option('前往观景点', ''));
+    RING.views.forEach(([name], index) => views.add(new Option(name, String(index))));
+    views.addEventListener('change', () => {
+      if (!views.value) return;
+      const index = Number(views.value);
+      views.value = '';
+      closeSettings();
+      settingsButton.focus({ preventScroll: true });
+      events.emit('land:visit', { index });
+    });
+    label.append(views);
+    settings.append(label);
+    const cameraLink = el(
+      'a',
+      'land-mode-link',
+      options.thirdPerson ? '第一人称 ↗' : '第三人称 · 飞行 ↗',
+    );
+    cameraLink.title = '重新载入并切换游历视角';
+    const viewUrl = new URL(window.location.href);
+    viewUrl.searchParams.set('cam', options.thirdPerson ? 'first' : 'third');
+    cameraLink.href = viewUrl.href;
+    cameraLink.addEventListener('click', () => {
+      viewUrl.searchParams.set('tod', currentTime);
+      viewUrl.searchParams.set('weather', rain.checked ? 'rain' : 'clear');
+      cameraLink.href = viewUrl.href;
+    });
+    settings.append(cameraLink);
+  }
   settingsButton.addEventListener('click', () => {
     const open = settings.classList.toggle('is-open');
     settingsButton.setAttribute('aria-expanded', String(open));
@@ -337,7 +380,7 @@ export function mountPureLandUi(root: HTMLElement, options: LandUiOptions) {
   const navigationCoordinates = el('div', 'land-navigation-coordinates', 'X 0.0 · Y 0.0 · Z 0.0 m');
   const navigationHeading = el('div', 'land-navigation-heading', '北 · 0°');
   const navigationDestination = el('div', 'land-navigation-destination', '');
-  const guide = options.thirdPerson ? mountLandDestination() : null;
+  const guide = mountLandDestination();
   navigationHud.append(
     navigationMode,
     navigationCoordinates,
@@ -422,7 +465,7 @@ export function mountPureLandUi(root: HTMLElement, options: LandUiOptions) {
       flightButton.textContent = flying ? '降落 · V' : '起飞 · V';
       flightButton.setAttribute('aria-label', flying ? '请求安全降落' : '起飞');
       flightTouch.hidden = !capabilities.touch || !flying;
-      navigationHud.hidden = !options.thirdPerson || (!walking && !flying);
+      navigationHud.hidden = !walking && !flying;
       navigationMode.textContent = flying ? '飞行观察' : '步行漫游';
       tourButton.disabled = flying;
       overlay.classList.toggle('is-flying', flying);
@@ -430,7 +473,6 @@ export function mountPureLandUi(root: HTMLElement, options: LandUiOptions) {
   );
   removes.push(
     events.on('land:navigation', (info) => {
-      if (!options.thirdPerson) return;
       navigationMode.textContent = info.flying ? '飞行观察' : '步行漫游';
       navigationCoordinates.textContent = `X ${info.x.toFixed(1)} · Y ${info.y.toFixed(1)} · Z ${info.z.toFixed(1)} m`;
       navigationHeading.textContent = `${info.direction} · ${Math.round(info.headingDeg)}°`;

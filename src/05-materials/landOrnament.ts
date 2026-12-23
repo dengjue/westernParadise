@@ -69,6 +69,18 @@ export function* ornamentTextureSteps(
       ctx.save();
       ctx.translate(width / 2, height / 2);
       ctx.scale(side, 1);
+      // 卷草交点嵌联珠，沿用中莲的金线，远看仍有间隔分明的亮点。
+      for (const center of [181, 344]) {
+        ctx.beginPath();
+        ctx.moveTo(center - 32, 0);
+        ctx.quadraticCurveTo(center, -48, center + 32, 0);
+        ctx.quadraticCurveTo(center, 48, center - 32, 0);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(center, 0, 9, 0, Math.PI * 2);
+        ctx.fillStyle = palette.ink;
+        ctx.fill();
+      }
       for (const vertical of [-1, 1]) {
         onStage?.(`${kind}:frieze-curve`);
         ctx.beginPath();

@@ -11,6 +11,7 @@ import type { PureLandMaterials } from '@/05-materials';
 import type { LandBuilder } from './Builder';
 
 export interface RoofSpec {
+  gilt?: boolean;
   x: number;
   z: number;
   width: number;
@@ -107,6 +108,7 @@ function* createRoofBody(
   const settings = LAND_DETAIL[detail],
     craft = LAND_CRAFT.roof;
   const geometry = roofGeometry(b, detail);
+  const tile = b.gilt ? m.giltTile : m.roof;
   let geometryTransferred = false,
     underside: BufferGeometry | undefined,
     undersideTransferred = false;
@@ -124,7 +126,7 @@ function* createRoofBody(
     yield;
 
     geometryTransferred = true;
-    yield* builder.shapeOwnedSteps(geometry, m.roof, [b.x, b.base, b.z]);
+    yield* builder.shapeOwnedSteps(geometry, tile, [b.x, b.base, b.z]);
     undersideTransferred = true;
     yield* builder.shapeOwnedSteps(underside, m.wood, [b.x, b.base, b.z]);
   } finally {
@@ -186,7 +188,7 @@ function* createRoofBody(
             b.base + p.y - 0.1,
             b.z + p.z + side * 0.045,
           ];
-          builder.shape(barrel, m.roof, center);
+          builder.shape(barrel, tile, center);
           builder.shape(
             medallion,
             m.tileEnd,
@@ -199,7 +201,7 @@ function* createRoofBody(
             const r = roofPoint(u, row / 10, face, b.width, b.depth, b.height);
             rib.push([b.x + r.x, b.base + r.y + 0.07, b.z + r.z]);
           }
-          builder.tube(m.roof, rib, 0.075, 10);
+          builder.tube(tile, rib, 0.075, 10);
           yield;
         }
     } finally {

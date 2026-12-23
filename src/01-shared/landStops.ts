@@ -1,4 +1,14 @@
 import { LAND_JOURNEY } from './landJourney';
+import { RING } from './landRing';
+
+const outerStops = RING.stops.map(({ id, label, x, z }) => ({
+  id,
+  name: label,
+  point: [x, z] as const,
+}));
+const eastTurn = { id: 'east-bank', name: '东岸岔口', point: [240, 85] } as const;
+const northTurn = { id: 'north-bank', name: '桥北石路', point: [240, -46] } as const;
+const bridgeTurn = { id: 'bridge-turn', name: '水院北岸', point: [252, -46] } as const;
 
 /** 到达后留出离开半径，避免沿边缘走动时状态来回跳。 */
 export function landStopArrival(
@@ -22,6 +32,10 @@ export const LAND_STOPS = [
   // 取东廊近池一侧的可通行线，避开中线亭柱。
   { id: 'east-turn', name: '东廊南口', point: [61.5, 85] },
   { id: 'lotus-walk', name: '莲池东廊', point: [61.5, 24] },
+  eastTurn,
+  northTurn,
+  bridgeTurn,
+  ...outerStops,
 ] as const;
 
 /** 只在地面进入本站范围时出现；与站点 ID 一一对应。 */
@@ -34,6 +48,17 @@ export const LAND_STOP_NOTES: Readonly<Record<(typeof LAND_STOPS)[number]['id'],
   'grove-walk': '面向庭院，观察近处枝叶和远处建筑叠在一起的轮廓。',
   'east-turn': '向北沿东廊前行，把水面留在左手边。',
   'lotus-walk': '向西望向莲池，稍稍转动视角，比较水面反光与岸边的颜色。',
+  'east-bank': '向南穿过石栏的开口，沿树荫走向芦汀。',
+  'north-bank': '向东循石路走到桥头，再转向南。',
+  'bridge-turn': '循桥栏向南，隔水望亭。',
+  'water-bridge': '转向东面，看看青瓦下的暖木与林脊。',
+  reed: '回望东北，水面在苇穗之间展开。',
+  meadow: '向北穿过横门，长风吹过草坡，远处是重檐。',
+  apricot: '沿坡看杏花由近及远，留意树下的落瓣。',
+  moon: '回看廊间的月洞，圆窗框住来时的花坡。',
+  pine: '向东南俯望，看山下层叠的殿宇。',
+  bamboo: '在竹影间停步，听风从林梢经过。',
+  spring: '看东北方两级落水，从石壁流向浅潭。',
 };
 
 export const LAND_TOURS = [
@@ -44,6 +69,11 @@ export const LAND_TOURS = [
   },
   { id: 'grove-tour', name: '西侧宝林', stops: [LAND_STOPS[0], LAND_STOPS[4], LAND_STOPS[5]] },
   { id: 'lotus-tour', name: '东侧莲池', stops: [LAND_STOPS[0], LAND_STOPS[6], LAND_STOPS[7]] },
+  {
+    id: 'nine-tour',
+    name: '云水九境',
+    stops: [LAND_STOPS[0], eastTurn, ...outerStops.slice(1), northTurn, bridgeTurn, outerStops[0]!],
+  },
 ] as const;
 
 /** 预览使用逐段水平直线的总和，不根据角色位置推测实际步程。 */

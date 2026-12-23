@@ -43,7 +43,12 @@ export function applyGardenWind(material: MeshStandardMaterial, wind: GardenWind
         '#include <begin_vertex>',
         '#include <begin_vertex>\ntransformed = plantRotation * transformed;',
       );
+    // 薄片的背面比正面暗一档；双面材质只翻法线不翻色，容易读作同一片纸。
+    shader.fragmentShader = shader.fragmentShader.replace(
+      '#include <color_fragment>',
+      '#include <color_fragment>\nif(!gl_FrontFacing) diffuseColor.rgb *= 0.82;',
+    );
   };
-  material.customProgramCacheKey = () => 'land-garden-wind-v1';
+  material.customProgramCacheKey = () => 'land-garden-wind-v2';
   material.needsUpdate = true;
 }

@@ -7,12 +7,13 @@ const REGION_SIZE = CELL_SIZE * 5;
 const HALF_REGION = REGION_SIZE / 2;
 const MIN_WORLD = -REGION_SIZE * 1.5;
 const MAX_WORLD = REGION_SIZE * 1.5;
+const BOUNDS = { minX: MIN_WORLD, maxX: MAX_WORLD, minZ: MIN_WORLD, maxZ: MAX_WORLD } as const;
 const CORE = { x: 0, z: 0 };
 export const LAND_REGION_SURFACE_HEIGHT =
   LAND_STRUCTURE.courtHeight + LAND_CRAFT.floor.courtPavingRise;
 
 export const LAND_WORLD = Object.freeze({
-  bounds: { minX: MIN_WORLD, maxX: MAX_WORLD, minZ: MIN_WORLD, maxZ: MAX_WORLD },
+  bounds: BOUNDS,
   regionSize: REGION_SIZE,
   cellSize: CELL_SIZE,
   /** 北西角为索引原点；每个 240m 区域恰含 5×5 个 cell。 */
@@ -20,7 +21,7 @@ export const LAND_WORLD = Object.freeze({
   regions: [
     {
       id: 'northwest-ridge',
-      label: '西北山林',
+      label: '松岭望阙',
       seedKey: 'region:northwest-ridge',
       bounds: {
         minX: MIN_WORLD,
@@ -32,7 +33,7 @@ export const LAND_WORLD = Object.freeze({
     },
     {
       id: 'north-grove',
-      label: '北侧林径',
+      label: '听风竹径',
       seedKey: 'region:north-grove',
       bounds: {
         minX: -HALF_REGION,
@@ -44,7 +45,7 @@ export const LAND_WORLD = Object.freeze({
     },
     {
       id: 'northeast-spring',
-      label: '东北水源',
+      label: '叠泉石涧',
       seedKey: 'region:northeast-spring',
       bounds: {
         minX: HALF_REGION,
@@ -56,7 +57,7 @@ export const LAND_WORLD = Object.freeze({
     },
     {
       id: 'west-garden',
-      label: '西侧园林',
+      label: '月洞花廊',
       seedKey: 'region:west-garden',
       bounds: {
         minX: MIN_WORLD,
@@ -92,7 +93,7 @@ export const LAND_WORLD = Object.freeze({
     },
     {
       id: 'southwest-garden',
-      label: '西南回游园',
+      label: '杏雨回坡',
       seedKey: 'region:southwest-garden',
       bounds: {
         minX: MIN_WORLD,
@@ -104,7 +105,7 @@ export const LAND_WORLD = Object.freeze({
     },
     {
       id: 'south-forecourt',
-      label: '南侧前庭',
+      label: '长风前庭',
       seedKey: 'region:south-forecourt',
       bounds: {
         minX: -HALF_REGION,
@@ -116,7 +117,7 @@ export const LAND_WORLD = Object.freeze({
     },
     {
       id: 'southeast-garden',
-      label: '东南园林',
+      label: '芦汀晚照',
       seedKey: 'region:southeast-garden',
       bounds: {
         minX: HALF_REGION,
@@ -143,16 +144,16 @@ export const LAND_WORLD = Object.freeze({
     { from: 'east-water-court', to: 'southeast-garden', x: REGION_SIZE, z: HALF_REGION },
   ],
   prototype: {
-    /** 只给 ?cam=third 使用；其余七区未生成，边界也不开放到空白区域。 */
-    bounds: {
-      minX: -88,
-      maxX: MAX_WORLD,
-      minZ: -HALF_REGION,
-      maxZ: HALF_REGION,
-    },
-    enabledRegions: ['core-court', 'east-water-court'],
+    bounds: BOUNDS,
     east: {
       groundHeight: LAND_REGION_SURFACE_HEIGHT,
+      // 南北接引石边界：常驻石面与流式地基裁切共用，按 Z 不重叠。
+      gatePaths: [
+        { minX: 236, maxX: 244, minZ: 91, maxZ: 120 },
+        { minX: 236, maxX: 244, minZ: -120, maxZ: -50 },
+        { minX: 236, maxX: 256, minZ: -50, maxZ: -42 },
+        { minX: 248, maxX: 256, minZ: -42, maxZ: -23 },
+      ],
       groundThickness: 1.8,
       route: {
         minX: 80,
@@ -172,6 +173,7 @@ export const LAND_WORLD = Object.freeze({
           maxZ: 55,
           width: 8,
           rise: 0.28,
+          rampLength: 1.5,
           railHeight: 0.85,
         },
       },
@@ -254,6 +256,7 @@ export const LAND_WORLD = Object.freeze({
         },
       },
       boundary: {
+        gateHalfWidth: 7,
         height: 2.4,
         thickness: 1.2,
       },
