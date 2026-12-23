@@ -212,8 +212,9 @@ it('远林树冠轮廓随世界坐标错相，远近树形面数不变', () => {
   };
   const a = distant(-120, 180),
     b = distant(80, -60);
-  expect(a.geometry.index!.count / 3).toBe(26);
-  expect(b.geometry.index!.count / 3).toBe(26);
+  // 远林减面配对后，种子 402130 的示例树由 26 收为 22 三角形。
+  expect(a.geometry.index!.count / 3).toBe(22);
+  expect(b.geometry.index!.count / 3).toBe(22);
   // 每株远林的第一枚 canopy 顶点就是偏心亮顶，借表面编码排除木质树干。
   const topOffset = (mesh: Mesh, x: number, z: number): [number, number] => {
     const pos = mesh.geometry.getAttribute('position');
@@ -301,7 +302,7 @@ it('竹篱桩身微倾错落且不侵占可走带，地标面数不变', () => {
     if (z > -RING.half - 12 || z < -RING.half + 12) continue;
     expect(ringDistance(x, z)).toBeGreaterThan(RING.width);
   }
-  expect(mesh.geometry.index!.count / 3).toBe(17603);
+  expect(mesh.geometry.index!.count / 3).toBe(17593);
   mesh.geometry.dispose();
 });
 
@@ -382,7 +383,7 @@ it('石涧潭面与流水共用表面编码，地标合并网格面数不增', (
   let water = 0;
   for (let i = 0; i < uv.count; i++) if (uv.getY(i) === RING.surface.water) water++;
   expect(water).toBeGreaterThan(700);
-  expect(mesh.geometry.index!.count / 3).toBe(17603);
+  expect(mesh.geometry.index!.count / 3).toBe(17593);
   mesh.geometry.dispose();
 });
 
