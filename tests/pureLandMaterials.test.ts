@@ -1,9 +1,10 @@
-import { Material, MeshStandardMaterial, Texture } from 'three';
+import { CanvasTexture, Material, MeshStandardMaterial, Texture } from 'three';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { LAND_ATMOSPHERE, LAND_PMREM_ATLAS } from '../src/01-shared';
+import { LAND_ATMOSPHERE, LAND_PMREM_ATLAS, RING } from '../src/01-shared';
 import { Rng } from '../src/02-core';
 import type { CanvasFactory, PureLandMaterials } from '../src/05-materials';
 import { createPureLandMaterialsSteps } from '../src/05-materials';
+import { projectedStone } from '../src/05-materials/landStone';
 
 function createCanvasFactory(onPutImageData?: (image: ImageData) => void): CanvasFactory {
   return (width, height) => {
@@ -127,6 +128,31 @@ describe('createPureLandMaterialsSteps cancellation', () => {
     steps.return(undefined as unknown as PureLandMaterials);
 
     expect(textureDispose).toHaveBeenCalled();
+  });
+
+  it('keeps horizontal-only stone mottling without adding shader variants', () => {
+    const texture = new CanvasTexture(createCanvasFactory()(16, 16));
+    const material = projectedStone(texture, 0xffffff, {
+      roughness: 0.5,
+      metalness: 0.1,
+      bump: 0.02,
+      scale: 0.3,
+      grain: RING.detail.stoneGrain,
+    });
+    const shader = {
+      uniforms: {},
+      vertexShader: '#include <begin_vertex>',
+      fragmentShader: 'void main() {\n#include <color_fragment>\n}',
+    };
+    material.onBeforeCompile(shader as never, null as never);
+    expect(shader.fragmentShader).toContain('vec3 landStoneAxis()');
+    expect(shader.fragmentShader).toContain('if (landStoneAxis().y > 0.7)');
+    expect(shader.fragmentShader).toContain('float moss = sin(vStoneWorld.x*0.31');
+    expect(shader.fragmentShader).toContain(`(speck*0.5+0.5)*${RING.detail.stoneGrain.toFixed(3)}`);
+    expect(material.customProgramCacheKey()).toBe('land-stone-0.3');
+    expect(material.defines).toEqual({ STANDARD: '' });
+    material.dispose();
+    texture.dispose();
   });
 
   it('disposes assembled materials and textures before ownership is transferred', () => {

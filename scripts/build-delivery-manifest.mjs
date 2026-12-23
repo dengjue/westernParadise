@@ -70,6 +70,8 @@ const artifacts = [
   'reports/竹篱交界对照-60-61.jpg',
   '02-方案/62-云水九境-中档近地程序化细纹.md',
   'reports/中档地纹对照-61-62.jpg',
+  '02-方案/63-云水九境-白石台面苔斑与细颗粒.md',
+  'reports/白石台面对照-62-63.jpg',
 ].map((path) => ({ path, bytes: statSync(path).size }));
 
 const todo = readFileSync('AGENT_TODO.md', 'utf8');

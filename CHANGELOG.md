@@ -5,6 +5,11 @@
 
 ## [Unreleased]
 
+### 云水九境 · 63 号白石台面苔斑与细颗粒 · 2026-12-24
+
+- `projectedStone()` 复用 `vStoneWorld` 与屏幕导数，在水平石面（轴线 `y > 0.7`）叠世界坐标苔斑与细颗粒，立面与柱身不受影响；强度由 `RING.detail.stoneGrain` 配置，缓存键与纹理数不变。
+- `npm run verify` 55 文件 / 368 项通过；`verify:budget -- final63` 与五组 45 张离线实拍通过，预算不增；单文件 1,568,558 字节（1.496 MiB）。[63 号方案](02-方案/63-云水九境-白石台面苔斑与细颗粒.md)。
+
 ### 云水九境 · 62 号中档近地程序化细纹 · 2026-12-23
 
 - `ringMaterial()` 用编译期条件 `#if !defined(RING_ATLAS) && !defined(RING_LOW)` 为中档补一层世界坐标近地细纹，复用已有插值量、无新纹理/采样/define；强度由 `RING.detail.mediumGrain` 统一配置，高档图集与低档精简路径逐像素不变。

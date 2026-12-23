@@ -9,7 +9,7 @@ import {
   Texture,
 } from 'three';
 import type { Material } from 'three';
-import { LAND_CRAFT, LAND_GARDEN, PURE_LAND } from '@/01-shared';
+import { LAND_CRAFT, LAND_GARDEN, PURE_LAND, RING } from '@/01-shared';
 import { Rng } from '@/02-core';
 import type { CanvasFactory } from './courtyard';
 import { ornamentTextureSteps } from './landOrnament';
@@ -256,8 +256,15 @@ function createPureLandMaterialSet(
   const botany = LAND_GARDEN.material;
   roof.repeat.set(3, 2);
   return {
-    stone: ownMaterial(projectedStone(stone, palette.stone, craft.stone)),
-    carvedStone: ownMaterial(projectedStone(carvedStone, palette.stone, craft.carvedStone)),
+    stone: ownMaterial(
+      projectedStone(stone, palette.stone, { ...craft.stone, grain: RING.detail.stoneGrain }),
+    ),
+    carvedStone: ownMaterial(
+      projectedStone(carvedStone, palette.stone, {
+        ...craft.carvedStone,
+        grain: RING.detail.stoneGrain,
+      }),
+    ),
     tileEnd: ownMaterial(
       new MeshStandardMaterial({
         map: tileEnd,
