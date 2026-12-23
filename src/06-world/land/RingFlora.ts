@@ -251,6 +251,10 @@ export function groveTree(
     dz = Math.sin(phase) * lean;
   const trunk = (pine ? 0.54 : 0.43) * h;
   branch(batch, x, y, z, dx, distant ? h * 0.86 : trunk, dz, h * 0.038, c.wood);
+  // 近景冠形相位由世界坐标与既有树相位推导，不消耗 RNG；
+  // 相邻同树种、同高度的树冠因此不再共用固定倾角与十字剪影。
+  const variety = RING.crownVariety;
+  const crown = Math.sin(x * variety.phase + z * variety.cross + phase);
   // 远林按种子取两三枝与不等边数，拉远后不再是一排相同剪影。近景仍保持三枝。
   const limbs = distant ? 2 + (seed % 2) : 3;
   for (let j = 0; j < limbs; j++) {
@@ -273,13 +277,46 @@ export function groveTree(
       tuft(batch, cx, cy, cz, r * 1.24, depth, angle, lit, shadow, 4 + (seed % 3));
       continue;
     }
-    spray(batch, cx, cy, cz, r * 1.36, depth * 1.4, angle, 0.28, lit, shadow);
-    spray(batch, cx, cy, cz, r * 1.32, depth * 1.4, angle + 1.6, -0.45, lit, shadow);
-    spray(batch, cx, cy + depth * 0.28, cz, r * 1.19, r * 1.12, angle + 0.7, 1.12, lit, shadow);
+    spray(
+      batch,
+      cx,
+      cy,
+      cz,
+      r * (1.36 + crown * variety.reach),
+      depth * 1.4,
+      angle,
+      0.28 + crown * variety.tilt,
+      lit,
+      shadow,
+    );
+    spray(
+      batch,
+      cx,
+      cy,
+      cz,
+      r * (1.32 - crown * variety.reach * 0.7),
+      depth * 1.4,
+      angle + 1.6,
+      -0.45 + crown * variety.tilt * 0.8,
+      lit,
+      shadow,
+    );
+    spray(
+      batch,
+      cx,
+      cy + depth * 0.28,
+      cz,
+      r * (1.19 + crown * variety.reach * 0.5),
+      r * 1.12,
+      angle + 0.7,
+      1.12 - crown * variety.tilt,
+      lit,
+      shadow,
+    );
     // 松横向分叉，杏花外缘由不等大的侧簇组成，打破伞盖的直边。
     for (let k = 0; k < (accent ? 3 : 1); k++) {
-      const a = angle + k * 2.1 + 0.6;
-      const scale = 0.6 + 0.14 * Math.sin(a * 5);
+      const a = angle + k * 2.1 + 0.6 + crown * variety.azimuth;
+      const scale = 0.6 + 0.14 * Math.sin(a * 5 + crown * 1.7);
       const px = cx + Math.cos(a) * r * 0.77,
         pz = cz + Math.sin(a) * r * 0.77;
       const py = cy + depth * 0.38 * Math.cos(a * 4);

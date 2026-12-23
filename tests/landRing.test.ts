@@ -282,6 +282,29 @@ it('竹篱桩身微倾错落且不侵占可走带，地标面数不变', () => {
   mesh.geometry.dispose();
 });
 
+it('近景树冠簇形随世界坐标错相，树形面数不变', () => {
+  const tree = (x: number, z: number) => {
+    const batch = new RingBatch();
+    groveTree(batch, 402130, x, 0, z, 10, 'apricot');
+    return batch.mesh(new MeshBasicMaterial(), 'near');
+  };
+  const a = tree(-240, 240),
+    b = tree(120, -60);
+  expect(a.geometry.index!.count / 3).toBe(48);
+  expect(b.geometry.index!.count / 3).toBe(48);
+  // 第一团花簇的顶点高度含倾角贡献，同种子不同世界坐标应彼此错开。
+  const topRise = (mesh: Mesh) => {
+    const pos = mesh.geometry.getAttribute('position'),
+      uv = mesh.geometry.getAttribute('uv');
+    for (let i = 0; i < uv.count; i++)
+      if (uv.getX(i) === -1 && uv.getY(i) === 1) return pos.getY(i);
+    throw new Error('未找到近景花簇顶点');
+  };
+  expect(Math.abs(topRise(a) - topRise(b))).toBeGreaterThan(0.01);
+  a.geometry.dispose();
+  b.geometry.dispose();
+});
+
 it('芦汀苇丛聚簇收敛面数，观水窗附近保持留白', () => {
   const root = new Group();
   const build = createRingSteps(root, 37, false, { value: 0 });
