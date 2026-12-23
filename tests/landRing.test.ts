@@ -108,7 +108,7 @@ it('远岫山簇按角步与半径错峰，三角形数不变', () => {
     return batch.mesh(new MeshBasicMaterial(), 'horizon').geometry;
   };
   const jittered = build();
-  expect(jittered.index!.count / 3).toBe(29820);
+  expect(jittered.index!.count / 3).toBe(28896);
   const jitter = RING.landscape.horizonJitter as { angle: number; radius: number };
   const saved = { ...jitter };
   jitter.angle = 0;

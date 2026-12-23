@@ -325,7 +325,7 @@ function peak(
       const fold =
         Math.sin(angle * 3 + x) +
         0.5 * Math.sin(angle * 5 + z) +
-        0.4 * Math.sin(angle * 7 + x * 0.31 + z * 0.23);
+        0.4 * Math.sin(angle * RING.landscape.shoulderHarmonic + x * 0.31 + z * 0.23);
       const r = radius * width * (1 + fold * 0.24);
       // 皴纹：沿坡面方向的斜向明暗条带，生成期烘进顶点色，运行时零成本。
       const streak = Math.sin(angle * 5 + x * 0.6 + h * 0.9) * Math.sin(z * 0.42 - x * 0.18);
