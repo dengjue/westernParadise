@@ -64,6 +64,8 @@ const artifacts = [
   'reports/树皮石纹对照-52-58.jpg',
   '02-方案/59-云水九境-远林轮廓去重复.md',
   'reports/远林轮廓对照-58-59.jpg',
+  '02-方案/60-云水九境-月洞至松岭与竹径中段补景移位.md',
+  'reports/过渡补景对照-59-60.jpg',
 ].map((path) => ({ path, bytes: statSync(path).size }));
 
 const todo = readFileSync('AGENT_TODO.md', 'utf8');

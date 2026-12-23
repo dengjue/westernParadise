@@ -205,6 +205,40 @@ it('远林树冠轮廓随世界坐标错相，远近树形面数不变', () => {
   b.geometry.dispose();
 });
 
+it('月洞至松岭与竹径中段的过渡点密度达标，补景仍避开可走带', () => {
+  for (const [x, z] of RING.journey.rocks)
+    expect(ringDistance(x, z)).toBeGreaterThan(RING.width + 2);
+  const batch = new RingBatch();
+  landmarks(batch, new Rng(37));
+  for (const region of LAND_WORLD.regions) {
+    if (region.id === 'core-court' || region.id === 'east-water-court') continue;
+    const local = landscape(region, resolveLandRegionSeed(37, region.id)!);
+    const position = local
+      .mesh(new MeshBasicMaterial(), region.id)
+      .geometry.getAttribute('position');
+    for (let i = 0; i < position.count; i++) {
+      const x = position.getX(i),
+        y = position.getY(i),
+        z = position.getZ(i);
+      if (y - landTerrainHeight(x, z) > 1.4) batch.vertex(x, y, z, 0xffffff);
+    }
+  }
+  const mesh = batch.mesh(new MeshBasicMaterial(), 'density');
+  const position = mesh.geometry.getAttribute('position');
+  const density = (x: number, z: number) => {
+    let count = 0;
+    for (let i = 0; i < position.count; i++)
+      if (Math.hypot(position.getX(i) - x, position.getZ(i) - z) < 14) count++;
+    return count;
+  };
+  // 四处原本低于 30 的过渡采样点由移位补景补齐，不新增任何几何。
+  expect(density(-240, -47)).toBeGreaterThanOrEqual(30);
+  expect(density(-240, -83)).toBeGreaterThanOrEqual(30);
+  expect(density(132, -240)).toBeGreaterThanOrEqual(30);
+  expect(density(228, -240)).toBeGreaterThanOrEqual(30);
+  mesh.geometry.dispose();
+});
+
 it('石涧潭面与流水共用表面编码，地标合并网格面数不增', () => {
   const batch = new RingBatch();
   landmarks(batch, new Rng(37));
