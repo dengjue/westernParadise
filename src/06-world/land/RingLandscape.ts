@@ -360,13 +360,18 @@ function peak(
 export function horizon(batch: RingBatch, rng: Rng): void {
   // 三层远岫：颜色逐层变淡、间距逐层拉开。每层山脚用雾色、山顶用岭色，
   // 让轮廓在暖雾中自然消隐，而不是一整块纯色剪影。
-  for (const [index, layer] of RING.landscape.layers.entries())
+  const jitter = RING.landscape.horizonJitter;
+  for (const [index, layer] of RING.landscape.layers.entries()) {
+    const step = Math.PI / (layer.peaks / 2);
     for (let i = 0; i < layer.peaks; i++) {
-      const angle = ((i + index * 0.5) * Math.PI) / (layer.peaks / 2);
+      // 在等角基准上按角步错峰、按半径错落，山头不再沿方形周界等距排列；
+      // 只改山簇中心位置，峰数、面数与三层雾色渐变完全不变。
+      const angle = (i + index * 0.5) * step + rng.range(-step, step) * jitter.angle;
       const radius =
         (span * 1.5) / Math.max(Math.abs(Math.sin(angle)), Math.abs(Math.cos(angle))) +
         90 +
-        layer.gap;
+        layer.gap +
+        rng.range(-jitter.radius, jitter.radius);
       const x = Math.sin(angle) * radius,
         z = Math.cos(angle) * radius;
       const height = rng.range(26, 77) * layer.scale * (z > 0 ? 0.53 : 1);
@@ -379,4 +384,5 @@ export function horizon(batch: RingBatch, rng: Rng): void {
         peak(batch, baseX, baseZ, rise, lean, c[layer.top], c[layer.foot], layer.sides);
       }
     }
+  }
 }

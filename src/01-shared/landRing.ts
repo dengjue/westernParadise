@@ -253,6 +253,8 @@ export const RING = {
       [0.89, 0.28, 1],
       [1, 0, 1.15],
     ],
+    // 远岫山簇中心的方位/半径抖动，打破等角与方形边界的重复节奏。
+    horizonJitter: { angle: 0.44, radius: 14 },
     // 三重山岚向远处逐级减面。最外层只见雾中轮廓。
     layers: [
       { peaks: 60, sides: 10, gap: 95, top: 'ridge', foot: 'ridgeFoot', scale: 1 },

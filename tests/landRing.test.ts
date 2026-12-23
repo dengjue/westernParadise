@@ -100,6 +100,28 @@ it('远岫按层渐变，山脚暖雾与山顶冷岭使用不同顶点色', () =
   material.dispose();
 });
 
+it('远岫山簇按角步与半径错峰，三角形数不变', () => {
+  const build = () => {
+    const batch = new RingBatch();
+    horizon(batch, new Rng(42));
+    return batch.mesh(new MeshBasicMaterial(), 'horizon').geometry;
+  };
+  const jittered = build();
+  expect(jittered.index!.count / 3).toBe(29820);
+  const jitter = RING.landscape.horizonJitter as { angle: number; radius: number };
+  const saved = { ...jitter };
+  jitter.angle = 0;
+  jitter.radius = 0;
+  const uniform = build();
+  Object.assign(jitter, saved);
+  expect(jittered.getAttribute('position').count).toBe(uniform.getAttribute('position').count);
+  expect(jittered.getAttribute('position').array).not.toEqual(
+    uniform.getAttribute('position').array,
+  );
+  jittered.dispose();
+  uniform.dispose();
+});
+
 it('月洞借景与桥头框景退到游线外，仍在同一合并网格', () => {
   const batch = new RingBatch();
   landmarks(batch, new Rng(37));
