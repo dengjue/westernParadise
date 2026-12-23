@@ -72,6 +72,8 @@ const artifacts = [
   'reports/中档地纹对照-61-62.jpg',
   '02-方案/63-云水九境-白石台面苔斑与细颗粒.md',
   'reports/白石台面对照-62-63.jpg',
+  '02-方案/64-云水九境-芦汀苇丛疏密节奏.md',
+  'reports/芦汀苇丛对照-63-64.jpg',
 ].map((path) => ({ path, bytes: statSync(path).size }));
 
 const todo = readFileSync('AGENT_TODO.md', 'utf8');

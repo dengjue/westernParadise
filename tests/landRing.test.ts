@@ -282,6 +282,35 @@ it('竹篱桩身微倾错落且不侵占可走带，地标面数不变', () => {
   mesh.geometry.dispose();
 });
 
+it('芦汀苇丛聚簇收敛面数，观水窗附近保持留白', () => {
+  const root = new Group();
+  const build = createRingSteps(root, 37, false, { value: 0 });
+  let part = build.next();
+  while (!part.done) part = build.next();
+  part.value({ x: 240, z: 192, forwardX: 0, forwardZ: 1 }, 0);
+  const mesh = root.getObjectByName('ring-grasses') as Mesh;
+  expect(mesh).toBeDefined();
+  const uv = mesh.geometry.getAttribute('uv');
+  const pos = mesh.geometry.getAttribute('position');
+  let blade = 0,
+    inWindow = 0;
+  for (let i = 0; i < uv.count; i++) {
+    if (uv.getY(i) !== RING.surface.blade) continue;
+    blade++;
+    if (Math.abs(pos.getZ(i) - RING.coast.windowZ) < RING.coast.opening * 0.8) inWindow++;
+  }
+  // 聚簇后苇叶顶点显著少于均匀排布的 2630，观水窗附近留白仍成立。
+  expect(blade).toBeGreaterThan(1200);
+  expect(blade).toBeLessThan(2100);
+  expect(inWindow).toBeLessThan(150);
+  root.traverse((node) => {
+    if (node instanceof Mesh) {
+      node.geometry.dispose();
+      node.material.dispose();
+    }
+  });
+});
+
 it('石涧潭面与流水共用表面编码，地标合并网格面数不增', () => {
   const batch = new RingBatch();
   landmarks(batch, new Rng(37));

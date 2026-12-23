@@ -222,12 +222,17 @@ function reeds(batch: RingBatch, x0: number, z0: number, rng: Rng): void {
       continue;
     const gap = Math.abs(z - coast.windowZ);
     if (gap < coast.opening || (gap > coast.opening * 2 && Math.sin(z * 0.36) < -0.38)) continue;
+    // 世界坐标低频簇场把等距苇行聚成疏密不一的苇荡；观水窗附近保留原密度。
+    // 跳过整行会少提交叶片与花穗三角形，不增批次或纹理，也不消耗 RNG。
+    const { primary, cross, threshold } = RING.reedCluster;
+    const clump = Math.sin(z * primary + 0.7) * Math.cos(z * cross - x * 0.09);
+    if (gap >= coast.opening * 1.2 && clump < threshold) continue;
     for (let i = 0; i < 4; i++) {
       const px = x + rng.range(-1.7, 1.7),
         pz = z + rng.range(-0.4, 0.4);
       const y = groundY(px, pz, ringDistance(px, pz)) - 0.2;
       if (y < -0.95) continue;
-      const top = y + rng.range(1.15, 2.7);
+      const top = y + rng.range(1.15, 2.7) * (0.9 + 0.16 * clump);
       const lean = rng.range(0.12, 0.56);
       const bend = rng.range(-0.35, 0.67);
       const blade = (base: number, tip: number, width: number, shift: number, color: number) => {

@@ -30,6 +30,8 @@ export const RING = {
   fallenLeaves: 42,
   lowFallenLeaves: 18,
   coast: { inlet: 150, open: 180, bank: 246, far: 365, end: 250, windowZ: 182, opening: 3.1 },
+  // 苇丛世界坐标簇场：聚成疏密不一的苇荡，观水窗附近保持原密度。
+  reedCluster: { primary: 0.11, cross: 0.047, threshold: -0.28 },
   falls: {
     x: 246,
     z: -271,
