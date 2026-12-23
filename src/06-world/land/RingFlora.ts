@@ -113,18 +113,41 @@ function tuft(
   count = 5,
 ): void {
   const kind = surface.canopy;
-  const top = batch.vertex(x - radius * 0.17, y + depth, z, lit, 1.28, 0, kind);
-  const bottom = batch.vertex(x, y - depth * 0.72, z, shade, 0.75, 0, kind);
+  // 远林去重复：顶偏心方向与冠缘折皱都由世界坐标推导，相邻树冠不再共用同一朝向与三瓣轮廓；
+  // 只改已有顶点位置与顶点色，顶点数和三角形数不变，树位与 RNG 流也不动。
+  const lean = x * 0.11 + z * 0.17 + angle * 0.25;
+  const sway = Math.sin(x * 0.37 - z * 0.29);
+  const top = batch.vertex(
+    x + Math.cos(lean) * radius * 0.22,
+    y + depth * (1.06 + sway * 0.14),
+    z + Math.sin(lean) * radius * 0.22,
+    lit,
+    1.28,
+    0,
+    kind,
+  );
+  const bottom = batch.vertex(
+    x - Math.cos(lean) * radius * 0.08,
+    y - depth * (0.68 + Math.abs(sway) * 0.12),
+    z - Math.sin(lean) * radius * 0.08,
+    shade,
+    0.75,
+    0,
+    kind,
+  );
   const start = batch.count;
+  const darkPhase = Math.round(x + z);
   for (let i = 0; i < count; i++) {
     const a = angle + (i * Math.PI * 2) / count;
-    const fold = Math.sin(a * 3 + x * 1.6 + z);
-    const r = radius * (1 + fold * 0.18);
+    // 双频错相：低频定主枝伸展，高频定冠缘缺口，避免固定三瓣剪影反复出现。
+    const fold =
+      Math.sin(a * 3 + x * 1.6 + z) * 0.62 + Math.sin(a * 2 - x * 0.7 + y * 0.9 + z * 0.4) * 0.38;
+    const r = radius * (1 + fold * 0.21);
     const rim = batch.vertex(
       x + r * Math.cos(a),
-      y + fold * depth * 0.34,
+      y + fold * depth * 0.36 + sway * depth * 0.06,
       z + r * Math.sin(a),
-      i % 3 === 0 ? shade : lit,
+      (i + darkPhase) % 3 === 0 ? shade : lit,
       0.87 + 0.15 * fold,
       0,
       kind,

@@ -181,6 +181,30 @@ it('杏枝带折面弯折并独占树皮编码，近景树形面数不增', () =
   mesh.geometry.dispose();
 });
 
+it('远林树冠轮廓随世界坐标错相，远近树形面数不变', () => {
+  const distant = (x: number, z: number) => {
+    const batch = new RingBatch();
+    groveTree(batch, 402130, x, 0, z, 12, 'pine', true);
+    return batch.mesh(new MeshBasicMaterial(), 'distant');
+  };
+  const a = distant(-120, 180),
+    b = distant(80, -60);
+  expect(a.geometry.index!.count / 3).toBe(26);
+  expect(b.geometry.index!.count / 3).toBe(26);
+  // 每株远林的第一枚 canopy 顶点就是偏心亮顶，借表面编码排除木质树干。
+  const topOffset = (mesh: Mesh, x: number, z: number): [number, number] => {
+    const pos = mesh.geometry.getAttribute('position');
+    const uv = mesh.geometry.getAttribute('uv');
+    for (let i = 0; i < uv.count; i++)
+      if (uv.getY(i) === RING.surface.canopy) return [pos.getX(i) - x, pos.getZ(i) - z];
+    throw new Error('未找到远林树冠顶点');
+  };
+  // 顶偏心不再恒为 -X，不同世界坐标的树冠朝向彼此错开。
+  expect(topOffset(a, -120, 180)).not.toEqual(topOffset(b, 80, -60));
+  a.geometry.dispose();
+  b.geometry.dispose();
+});
+
 it('石涧潭面与流水共用表面编码，地标合并网格面数不增', () => {
   const batch = new RingBatch();
   landmarks(batch, new Rng(37));
