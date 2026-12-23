@@ -51,6 +51,10 @@ describe('片叶风动时的法线传递', () => {
     );
     expect(shader.fragmentShader).toContain('float speckle=sin(gardenPos.x*8.3');
     expect(shader.fragmentShader).toContain('float fiber=sin(gardenPos.y*11.3');
+    // 中档细纹由编译期条件隔离到「无图集且非低档」，不新增 define 或采样。
+    expect(shader.fragmentShader).toContain('#if !defined(RING_ATLAS) && !defined(RING_LOW)');
+    expect(shader.fragmentShader).toContain('float grain=sin(gardenXZ.x*9.7');
+    expect(shader.fragmentShader).toContain(`grain*${RING.detail.mediumGrain.toFixed(3)}`);
     // 朝天法线只匹配簇叶精确区间，树皮等更高编号不得被压平。
     expect(shader.fragmentShader).toContain(`if(abs(gardenKind-${RING.surface.spray}.0)<.5)`);
     // 流水、苇叶、岩石、树冠与树皮不得错用相邻类别的片元逻辑。

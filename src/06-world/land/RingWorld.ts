@@ -159,6 +159,13 @@ export function ringMaterial(
         // mottle / fine 已由顶点插值得到，这里只剩两次乘加。
         diffuseColor.rgb*=1.-((gardenMottle-.5)*.36+(gardenFine-.5)*.24)*${d.mottle.toFixed(3)};
 #endif
+#if !defined(RING_ATLAS) && !defined(RING_LOW)
+        // 中档无地表图集：用已有世界坐标插值补一层细地纹，石面收敛、草地略显颗粒；
+        // 不采样、不新增 varying 或 define，高档仍走图集、低档仍走精简路径。
+        float grain=sin(gardenXZ.x*9.7+sin(gardenXZ.y*6.3)*1.4)*
+          sin(gardenXZ.y*8.1-gardenXZ.x*5.2);
+        diffuseColor.rgb*=1.+grain*${d.mediumGrain.toFixed(3)}*(1.-.6*max(gardenKind,0.));
+#endif
 #ifndef RING_FAR
         // 在地面原片元上压暗脚下，避免叠透明阴影面。飞行时移出地图。
         vec2 offset=(gardenXZ-gardenFeet)/${RING.footShade.radius};

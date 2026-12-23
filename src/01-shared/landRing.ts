@@ -178,6 +178,8 @@ export const RING = {
   detail: {
     tintVariance: 0.085,
     mottle: 0.42,
+    // 中档无地表图集时的程序化细纹强度（高档走图集，低档关闭）。
+    mediumGrain: 0.045,
     canopyMottle: 0.3,
     // 树冠投影烘进地形顶点色：半径按树高取，杏花偏冷紫、松偏青。
     canopyShade: {
