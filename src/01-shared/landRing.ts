@@ -62,6 +62,8 @@ export const RING = {
     ribbonWave: { cross: 0.09, drop: 0.14, shade: 0.06 },
     // 水潭落水泡沫的微光幅度，配合世界坐标方位错向。
     foamGlint: 0.08,
+    // 共用崖石原语的世界坐标色斑幅度（生成期烘进顶点明暗）。
+    cragPatina: 0.07,
     trees: [
       [-14, -2, 12],
       [11, 1, 10],

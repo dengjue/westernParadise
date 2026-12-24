@@ -30,12 +30,14 @@ export function crag(
       const tone = layer === 3 ? (moss ? c.lichen : c.rim) : layer === 2 ? c.rock : c.crag;
       // 贴水岩石只在底部两层压向深青，干岩与崖松承托石保持原色。
       const wetBlend = wet && layer < 2 ? (layer === 0 ? 0.45 : 0.18) : 0;
+      // 大块色斑按世界坐标错开，崖壁与岸石不再整片同一明暗；只乘顶点明暗。
+      const patina = 1 + Math.sin(phase * 2.3 + t * 3.1 + angle) * RING.falls.cragPatina;
       const point = batch.vertex(
         x + tilt * t + Math.cos(angle) * width * radius,
         y + height * t * (1 + Math.sin(angle * 3 + phase) * 0.045),
         z + Math.sin(angle) * depth * radius,
         tone,
-        0.8 + 0.25 * edge + 0.16 * t,
+        (0.8 + 0.25 * edge + 0.16 * t) * patina,
         0,
         surface.rock,
         undefined,

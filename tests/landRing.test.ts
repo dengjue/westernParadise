@@ -511,6 +511,8 @@ it('石涧水绢左右边缘带横波，流瀑网格面数不变', () => {
   expect(foamAngles.size).toBeGreaterThan(20);
   expect(RING.falls.foamGlint).toBeGreaterThan(0);
   expect(RING.falls.foamGlint).toBeLessThan(0.2);
+  expect(RING.falls.cragPatina).toBeGreaterThan(0);
+  expect(RING.falls.cragPatina).toBeLessThan(0.15);
   expect(mesh.geometry.index!.count / 3).toBe(7360);
   mesh.geometry.dispose();
 });
