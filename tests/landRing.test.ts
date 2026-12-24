@@ -229,6 +229,31 @@ it('远林树冠轮廓随世界坐标错相，远近树形面数不变', () => {
   b.geometry.dispose();
 });
 
+it('花田阈值收敛使杏坡花斑更连贯，地形面数不变', () => {
+  const region = LAND_WORLD.regions.find((item) => item.id === 'southwest-garden')!;
+  const seed = resolveLandRegionSeed(37, region.id)!;
+  const measure = () => {
+    const mesh = landscape(region, seed).mesh(
+      new MeshBasicMaterial({ vertexColors: true }),
+      'flower',
+    );
+    const colors = mesh.geometry.getAttribute('color');
+    let pink = 0;
+    for (let i = 0; i < colors.count; i++) if (colors.getX(i) - colors.getY(i) > 0.08) pink++;
+    const triangles = mesh.geometry.index!.count / 3;
+    mesh.geometry.dispose();
+    return { pink, triangles };
+  };
+  const now = measure();
+  const detail = RING.detail as { flowerStart: number };
+  const saved = detail.flowerStart;
+  detail.flowerStart = 0.74;
+  const before = measure();
+  detail.flowerStart = saved;
+  expect(now.triangles).toBe(before.triangles);
+  expect(now.pink).toBeGreaterThan(before.pink);
+});
+
 it('月洞至松岭与竹径中段的过渡点密度达标，补景仍避开可走带', () => {
   for (const [x, z] of RING.journey.rocks)
     expect(ringDistance(x, z)).toBeGreaterThan(RING.width + 2);
