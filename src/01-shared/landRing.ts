@@ -282,7 +282,7 @@ export const RING = {
     // 三重山岚向远处逐级减面。最外层只见雾中轮廓。
     layers: [
       { peaks: 60, sides: 10, gap: 95, top: 'ridge', foot: 'ridgeFoot', scale: 1 },
-      { peaks: 52, sides: 9, gap: 125, top: 'mist', foot: 'mistFoot', scale: 1.5 },
+      { peaks: 52, sides: 8, gap: 125, top: 'mist', foot: 'mistFoot', scale: 1.5 },
       { peaks: 44, sides: 7, gap: 195, top: 'farRidge', foot: 'farFoot', scale: 2.1 },
     ],
     footY: -12,
