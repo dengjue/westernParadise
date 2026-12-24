@@ -147,6 +147,8 @@ const artifacts = [
   'reports/九境总览-99.jpg',
   '02-方案/101-云水九境-水面涌动幅度微增.md',
   'reports/水面涌动对照-99-101.jpg',
+  '02-方案/102-云水九境-树皮石面细纹加深.md',
+  'reports/树皮石纹对照-101-102.jpg',
 ].map((path) => ({ path, bytes: statSync(path).size }));
 
 const todo = readFileSync('AGENT_TODO.md', 'utf8');
