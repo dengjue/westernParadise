@@ -127,10 +127,21 @@ function basin(batch: RingBatch, x: number, y: number, z: number, radius: number
     const px = x + rng.range(-0.81, 0.81) * radius;
     const pz = z + rng.range(-0.14, 0.34) * radius;
     const r = rng.range(0.18, 0.8);
+    // 泡沫按自身世界坐标错开朝向并带轻微波光，不消耗 RNG、不增图元。
+    const angle = (px * 0.73 + pz * 1.17) * Math.PI;
+    const ca = Math.cos(angle),
+      sa = Math.sin(angle);
+    const glint = 1 + Math.sin(px * 1.9 + pz * 2.3) * falls.foamGlint;
     batch.triangle(
-      batch.vertex(px - r, y + 0.012, pz, c.flow, 0.92),
-      batch.vertex(px + r, y + 0.012, pz, c.foam, 0.86),
-      batch.vertex(px, y + 0.012, pz + r * 0.16, i % 3 === 0 ? c.spray : c.flow, 0.95),
+      batch.vertex(px - r * ca, y + 0.012, pz - r * sa, c.flow, 0.92 * glint),
+      batch.vertex(px + r * ca, y + 0.012, pz + r * sa, c.foam, 0.86 * glint),
+      batch.vertex(
+        px - r * sa * 0.16,
+        y + 0.012,
+        pz + r * ca * 0.16,
+        i % 3 === 0 ? c.spray : c.flow,
+        0.95 * glint,
+      ),
     );
   }
 }

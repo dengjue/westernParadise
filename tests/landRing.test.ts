@@ -493,6 +493,19 @@ it('石涧水绢左右边缘带横波，流瀑网格面数不变', () => {
     if (Math.abs(pos.getY(i) - pos.getY(i + 1)) > 0.005) rippled++;
   }
   expect(rippled).toBeGreaterThan(40);
+  // 潭面泡沫按世界坐标错向，不再是一排同向的小三角片。
+  const index = mesh.geometry.index!;
+  const foamAngles = new Set<string>();
+  for (let t = 0; t < index.count; t += 3) {
+    const a = index.getX(t),
+      b = index.getX(t + 1);
+    if (Math.abs(pos.getY(a) - pos.getY(b)) > 0.001) continue;
+    if (Math.hypot(pos.getX(b) - pos.getX(a), pos.getZ(b) - pos.getZ(a)) > 2) continue;
+    foamAngles.add(Math.atan2(pos.getZ(b) - pos.getZ(a), pos.getX(b) - pos.getX(a)).toFixed(1));
+  }
+  expect(foamAngles.size).toBeGreaterThan(20);
+  expect(RING.falls.foamGlint).toBeGreaterThan(0);
+  expect(RING.falls.foamGlint).toBeLessThan(0.2);
   expect(mesh.geometry.index!.count / 3).toBe(7360);
   mesh.geometry.dispose();
 });

@@ -60,6 +60,8 @@ export const RING = {
     basinRadius: 10.6,
     // 水绢左右边缘的横波幅度（米，明暗按同相位小幅错开）。
     ribbonWave: { cross: 0.09, drop: 0.14, shade: 0.06 },
+    // 水潭落水泡沫的微光幅度，配合世界坐标方位错向。
+    foamGlint: 0.08,
     trees: [
       [-14, -2, 12],
       [11, 1, 10],
