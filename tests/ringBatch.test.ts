@@ -75,6 +75,27 @@ describe('合并网格的分区微染与表面编码', () => {
     mesh.geometry.dispose();
   });
 
+  it('圆盘折皱随世界坐标错相且索引数不变', () => {
+    const build = (z: number) => {
+      const batch = new RingBatch();
+      batch.disc(0, 5, z, 1, 7, 0xffffff, 0x888888, 0.23);
+      return batch.mesh(new MeshBasicMaterial({ vertexColors: true }), 'disc').geometry;
+    };
+    const a = build(0),
+      b = build(7);
+    expect(a.index!.count).toBe(b.index!.count);
+    const pa = a.getAttribute('position'),
+      pb = b.getAttribute('position');
+    let maxFoldDiff = 0;
+    for (let i = 8; i < 15; i++)
+      maxFoldDiff = Math.max(maxFoldDiff, Math.abs(pa.getY(i) - pb.getY(i)));
+    expect(maxFoldDiff).toBeGreaterThan(0.005);
+    expect(RING.detail.discFold.amplitude).toBeGreaterThan(0);
+    expect(RING.detail.discFold.cross).toBeGreaterThan(0);
+    a.dispose();
+    b.dispose();
+  });
+
   it('檐下接触影保持冷青压暗且强度克制', () => {
     const [r, g, b] = RING.detail.contactTint;
     expect(r).toBeGreaterThan(0.6);

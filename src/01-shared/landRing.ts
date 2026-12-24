@@ -199,6 +199,8 @@ export const RING = {
     barkGrain: 0.14,
     // 门楼与花廊瓦垄的釉色明暗幅度（生成期烘进顶点色）。
     roofTileGlaze: 0.07,
+    // 灯顶与潭沫圆盘的折皱幅度及 Z 向相位，避免一排圆盘同褶。
+    discFold: { amplitude: 0.42, cross: 0.41 },
     canopyMottle: 0.3,
     // 冠影与檐下暗部半径的世界坐标起伏幅度，打散规整椭圆边缘。
     shadeWobble: 0.12,

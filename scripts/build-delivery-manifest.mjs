@@ -114,6 +114,8 @@ const artifacts = [
   'reports/潭面泡沫对照-82-83.jpg',
   '02-方案/84-云水九境-芦汀石涧微染强化.md',
   'reports/芦汀石涧微染对照-83-84.jpg',
+  '02-方案/85-云水九境-灯顶潭沫圆盘错褶.md',
+  'reports/灯顶潭沫对照-84-85.jpg',
 ].map((path) => ({ path, bytes: statSync(path).size }));
 
 const todo = readFileSync('AGENT_TODO.md', 'utf8');

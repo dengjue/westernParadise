@@ -134,13 +134,19 @@ export class RingBatch {
     const outer = this.points.length / 3;
     for (let i = 0; i < sides; i++) {
       const angle = (i * Math.PI * 2) / sides;
-      const fold = 0.72 + 0.42 * Math.sin(angle * 3 + x * 0.3);
+      // 折皱与明暗按世界坐标错相，避免沿 z 排开的灯顶/潭沫圆盘共用同一褶纹；
+      // 仅改已有外环顶点的位置与明暗，环数与索引结构不变。
+      const fold =
+        0.72 +
+        RING.detail.discFold.amplitude *
+          Math.sin(angle * 3 + x * 0.3 + z * RING.detail.discFold.cross);
+      const shade = 0.76 + 0.08 * Math.sin(angle * 2 + x * 0.7 + z * 0.5);
       this.vertex(
         x + Math.cos(angle) * radius,
         y - droop * radius * fold,
         z + Math.sin(angle) * radius,
         edgeColor,
-        0.76,
+        shade,
         wind,
         surface,
         tint,
