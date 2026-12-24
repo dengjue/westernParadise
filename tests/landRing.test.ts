@@ -229,6 +229,33 @@ it('远林树冠轮廓随世界坐标错相，远近树形面数不变', () => {
   b.geometry.dispose();
 });
 
+it('路缘野花风姿错落且细景格生成确定性不变', () => {
+  expect(RING.verge.sway).toBeGreaterThan(0);
+  expect(RING.verge.sway).toBeLessThan(0.3);
+  const build = () => {
+    const root = new Group();
+    const steps = createRingSteps(root, 37, false, { value: 0 });
+    let part = steps.next();
+    while (!part.done) part = steps.next();
+    part.value({ x: 0, z: 85, forwardX: 0, forwardZ: 1 }, 0);
+    part.value({ x: 0, z: 85, forwardX: 0, forwardZ: 1 }, 1);
+    const mesh = root.getObjectByName('ring-grasses') as Mesh;
+    const pos = Array.from(mesh.geometry.getAttribute('position').array);
+    const count = mesh.geometry.index!.count;
+    root.traverse((node) => {
+      if (node instanceof Mesh) {
+        node.geometry.dispose();
+        node.material.dispose();
+      }
+    });
+    return { pos, count };
+  };
+  const a = build(),
+    b = build();
+  expect(a.count).toBe(b.count);
+  expect(a.pos).toEqual(b.pos);
+});
+
 it('门楼瓦垄带世界坐标釉色明暗，地标面数不变', () => {
   const batch = new RingBatch();
   landmarks(batch, new Rng(37));

@@ -308,8 +308,10 @@ function grasses(x0: number, z0: number, rng: Rng, low: boolean): RingBatch {
               : id === 'southeast-garden'
                 ? c.reed
                 : c.light;
-      const cy = groundY(x, z, d) + 0.16;
-      const { dim, borderScale } = RING.verge;
+      // 世界坐标相位错开路缘野花的倾角与簇高，不消耗 RNG、不改位置与净距。
+      const { dim, borderScale, sway } = RING.verge;
+      const tilt = Math.sin(x * 0.37 + z * 0.29) * sway;
+      const cy = groundY(x, z, d) + 0.16 + tilt * 0.25;
       spray(
         batch,
         x,
@@ -318,7 +320,7 @@ function grasses(x0: number, z0: number, rng: Rng, low: boolean): RingBatch {
         0.62 * borderScale,
         0.39 * borderScale,
         x,
-        0.34,
+        0.34 + tilt,
         c.grass,
         c.moss,
         false,
@@ -332,7 +334,7 @@ function grasses(x0: number, z0: number, rng: Rng, low: boolean): RingBatch {
         0.55 * borderScale,
         0.38 * borderScale,
         x + 1.6,
-        -0.42,
+        -0.42 + tilt * 0.8,
         c.light,
         c.moss,
         false,
@@ -346,7 +348,7 @@ function grasses(x0: number, z0: number, rng: Rng, low: boolean): RingBatch {
         0.41 * borderScale,
         0.19 * borderScale,
         x + 0.6,
-        0.69,
+        0.69 - tilt,
         c.bud,
         bloom,
         false,

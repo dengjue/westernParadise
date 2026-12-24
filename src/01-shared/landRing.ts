@@ -131,7 +131,7 @@ export const RING = {
   eastShore: { from: -104, to: 110, spacing: 8, setback: 9, seed: 7481 },
   footShade: { radius: 0.72, strength: 0.59 },
   // 路缘灌丛与野花收敛：顶面提亮倍率由 spray 的 dim 统一收住，不改草格随机流。
-  verge: { dim: 0.74, shrubScale: 0.92, borderScale: 0.82 },
+  verge: { dim: 0.74, shrubScale: 0.92, borderScale: 0.82, sway: 0.14 },
   // 檐下与台基的椭圆暗部：中心、横纵半径、强度，烘进已有地形顶点色。
   contactShade: [
     { x: 0, z: 215, rx: 13, rz: 5, strength: 0.34 },
