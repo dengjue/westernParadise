@@ -48,7 +48,11 @@ function eastCourtGround(): MeshStandardMaterial {
          float stoneEnds = 1.0 - smoothstep(10.0, 27.0, abs(p.x));
          diffuseColor.rgb = mix(diffuseColor.rgb, eastMoss, terrace * (0.17 + 0.62 * mossMask));
          diffuseColor.rgb = mix(diffuseColor.rgb, eastStone,
-           terrace * stoneLine * stoneEnds * (0.12 + 0.30 * smoothstep(0.04, 0.87, detail + broad * 0.34)));`,
+           terrace * stoneLine * stoneEnds * (0.12 + 0.30 * smoothstep(0.04, 0.87, detail + broad * 0.34)));
+         // 复用九境地表细纹强度，给东院林地补近看细颗粒，不增采样或程序变体。
+         float floorGrit = sin(eastFloorXZ.x * 3.7 + eastFloorXZ.y * 2.9) *
+           sin(eastFloorXZ.y * 4.3 - eastFloorXZ.x * 1.9);
+         diffuseColor.rgb *= 1.0 + floorGrit * ${RING.detail.mediumGrain.toFixed(3)};`,
       );
   };
   ground.customProgramCacheKey = () => 'east-court-forest-floor-v1';

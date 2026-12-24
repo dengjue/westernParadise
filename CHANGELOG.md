@@ -5,6 +5,11 @@
 
 ## [Unreleased]
 
+### 云水九境 · 92 号东院林地细颗粒 · 2026-12-24
+
+- `EastCourtScenery.eastCourtGround()` 复用 `RING.detail.mediumGrain` 为东院林地补世界坐标细颗粒；不增采样、uniform 或着色器变体，缓存键不变。
+- `npm run verify` 55 文件 / 382 项通过；`verify:budget -- final92` 与五组 45 张离线实拍通过，预算不增；单文件 1,571,484 字节（1.499 MiB）。[92 号方案](02-方案/92-云水九境-东院林地细颗粒.md)。
+
 ### 云水九境 · 91 号东池水纹涌动起伏 · 2026-12-24
 
 - `EastCourtScenery` 的东池水面复用 `RING.detail.waterSwell` 叠低频涌动，细丝明暗按大尺度波群缓变；不增采样、uniform、program 或几何。

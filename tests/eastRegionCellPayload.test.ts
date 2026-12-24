@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import { Box3, Group, Mesh, MeshStandardMaterial, Raycaster, ShaderLib, Vector3 } from 'three';
 import type { WebGLRenderer } from 'three';
-import { LAND_REGION_SURFACE_HEIGHT, LAND_WORLD } from '@/01-shared';
+import { LAND_REGION_SURFACE_HEIGHT, LAND_WORLD, RING } from '@/01-shared';
 import type { PureLandMaterials } from '@/05-materials';
 import { sampleEastPrototypeHeight } from '@/02-core';
 import { createEastCourtPalette } from '@/06-world/land/EastCourtScenery';
@@ -54,6 +54,20 @@ function hasVertex(mesh: Mesh, x: number, y: number, z: number): boolean {
 }
 
 describe('阶段 4 · 东侧水院独立 cell payload', () => {
+  it('东院林地带世界坐标细颗粒且不新增着色器变体', () => {
+    const scenic = createEastCourtPalette();
+    const shader = {
+      uniforms: {},
+      vertexShader: '#include <begin_vertex>',
+      fragmentShader: 'void main() {\n#include <color_fragment>\n}',
+    };
+    scenic.ground.onBeforeCompile(shader as never, {} as WebGLRenderer);
+    expect(shader.fragmentShader).toContain('float floorGrit =');
+    expect(shader.fragmentShader).toContain(`floorGrit * ${RING.detail.mediumGrain.toFixed(3)}`);
+    expect(scenic.ground.customProgramCacheKey()).toBe('east-court-forest-floor-v1');
+    scenic.dispose();
+  });
+
   it('水纹与檐下暖色共享时段权重，晴昼不会保留暮色微光', () => {
     const scenic = createEastCourtPalette();
     const shader = { ...ShaderLib.standard, uniforms: { ...ShaderLib.standard.uniforms } };
