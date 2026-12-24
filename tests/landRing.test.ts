@@ -288,6 +288,11 @@ it('杏坡与竹径的分区微染拉开暖粉与青翠色差', () => {
   expect(bamboo[1]).toBeGreaterThan(bamboo[0]);
   expect(bamboo[1]).toBeGreaterThan(bamboo[2]);
   expect(apricot[0] - bamboo[0]).toBeGreaterThan(0.18);
+  const reed = RING.regionalTint['southeast-garden']!;
+  const spring = RING.regionalTint['northeast-spring']!;
+  expect(reed[0]).toBeGreaterThan(reed[2]);
+  expect(spring[2]).toBeGreaterThan(spring[0]);
+  expect(reed[0] - spring[0]).toBeGreaterThan(0.12);
   expect(Object.keys(RING.regionalTint)).toHaveLength(LAND_WORLD.regions.length);
 });
 

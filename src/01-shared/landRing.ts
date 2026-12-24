@@ -246,9 +246,9 @@ export const RING = {
   regionalTint: {
     'northwest-ridge': [0.94, 1.03, 1.01],
     'north-grove': [0.88, 1.1, 0.97],
-    'northeast-spring': [0.96, 1.04, 1.06],
+    'northeast-spring': [0.94, 1.05, 1.09],
     'east-water-court': [0.97, 1.03, 1.05],
-    'southeast-garden': [1.06, 1.02, 0.9],
+    'southeast-garden': [1.09, 1.03, 0.86],
     'south-forecourt': [1, 1.04, 0.97],
     'southwest-garden': [1.1, 0.96, 1.04],
     'west-garden': [0.98, 1, 1.04],
