@@ -75,6 +75,16 @@ describe('合并网格的分区微染与表面编码', () => {
     mesh.geometry.dispose();
   });
 
+  it('檐下接触影保持冷青压暗且强度克制', () => {
+    const [r, g, b] = RING.detail.contactTint;
+    expect(r).toBeGreaterThan(0.6);
+    expect(r).toBeLessThan(0.8);
+    expect(g).toBeGreaterThan(r);
+    expect(b).toBeGreaterThan(r);
+    expect(g).toBeLessThan(0.9);
+    expect(RING.contactShade.length).toBeGreaterThan(0);
+  });
+
   it('笔刷的明度收敛只改颜色，不改坐标与索引', () => {
     const a = new RingBatch(),
       b = new RingBatch();

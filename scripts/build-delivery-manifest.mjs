@@ -98,6 +98,8 @@ const artifacts = [
   'reports/地表斑驳对照-74-75.jpg',
   '02-方案/76-云水九境-花田成片阈值收敛.md',
   'reports/花田成片对照-75-76.jpg',
+  '02-方案/77-云水九境-檐下接触影加深.md',
+  'reports/檐下接触影对照-76-77.jpg',
 ].map((path) => ({ path, bytes: statSync(path).size }));
 
 const todo = readFileSync('AGENT_TODO.md', 'utf8');
