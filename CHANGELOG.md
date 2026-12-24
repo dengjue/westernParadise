@@ -5,6 +5,11 @@
 
 ## [Unreleased]
 
+### 云水九境 · 97 号文档链接与证据索引复核 · 2026-12-25
+
+- 新增 `npm run check:links` 与零依赖 `scripts/verify-doc-links.mjs`：扫描 100 份文档、474 处本地链接全部通过；修复 `AGENT_TODO.md` 中 58–95 号共 38 处 `../reports/…` 错误相对路径。
+- 运行时与单文件 1,571,482 字节（1.499 MiB）不变；`npm run verify` 55 文件 / 382 项通过。[97 号方案](02-方案/97-云水九境-文档链接与证据索引复核.md)。
+
 ### 云水九境 · 96 号五分钟离线环线长测 · 2026-12-25
 
 - 新增 `npm run verify:endurance` 与 `scripts/verify-offline-endurance.mjs`：离线 `file://` 下按 30 秒节拍循环九处观景点 5 分钟，每秒采样资源与帧间隔并拦截持续增长。

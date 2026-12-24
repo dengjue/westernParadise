@@ -137,6 +137,7 @@ const artifacts = [
   '02-方案/95-云水九境-脚下接触影微加深.md',
   'reports/脚下接触影对照-94-95.jpg',
   '02-方案/96-云水九境-五分钟离线环线长测.md',
+  '02-方案/97-云水九境-文档链接与证据索引复核.md',
 ].map((path) => ({ path, bytes: statSync(path).size }));
 
 const todo = readFileSync('AGENT_TODO.md', 'utf8');

@@ -1,5 +1,11 @@
 # AGENT_TODO.md · 探索任务清单
 
+## 云水九境 · [97 号文档链接与证据索引复核](02-方案/97-云水九境-文档链接与证据索引复核.md)
+
+- [x] 0 基线：沿用 95 版单文件（SHA-256 4ec111d1…），不改运行时与预算；新增 `npm run check:links` 门禁。
+- [x] 1 复核：扫描 100 份文档、477 处本地链接全通过；修复本清单中 58–95 号共 38 处 `../reports/…` 断链。
+- [x] 2 交付：`npm run verify` 55 文件 / 382 项、`check:links`、`verify:endurance`、`verify:budget -- final95`、`manifest -- final95` 全通过；单文件 1,571,482 字节（1.499 MiB）不变。
+
 ## 云水九境 · [96 号五分钟离线环线长测](02-方案/96-云水九境-五分钟离线环线长测.md)
 
 - [x] 0 基线：沿用 95 版单文件（SHA-256 4ec111d1…），不改运行时与预算；新增独立长测脚本与命令。
@@ -10,229 +16,229 @@
 
 - [x] 0 基线：冻结 94 版单文件（SHA-256 c63103b1…）与五组 45 张实拍；`RING.footShade` 两项数值微调。
 - [x] 1 复核：新编号方案先于实施，飞行移出逻辑与预算不变；补半径/强度范围断言。
-- [x] 2 交付：`npm run verify` 55 文件 / 382 项、`verify:budget -- final95`、`manifest -- final95` 与五组 45 张离线实拍全通过；单文件 1,571,482 字节（1.499 MiB），MD5 6911e87c…、SHA-256 4ec111d1…；预算不增，测试 Chrome 残留 0。[对照图](../reports/脚下接触影对照-94-95.jpg)。
+- [x] 2 交付：`npm run verify` 55 文件 / 382 项、`verify:budget -- final95`、`manifest -- final95` 与五组 45 张离线实拍全通过；单文件 1,571,482 字节（1.499 MiB），MD5 6911e87c…、SHA-256 4ec111d1…；预算不增，测试 Chrome 残留 0。[对照图](reports/脚下接触影对照-94-95.jpg)。
 
 ## 云水九境 · [94 号山岚淡雾微增](02-方案/94-云水九境-山岚淡雾微增.md)
 
 - [x] 0 基线：冻结 93 版单文件（SHA-256 b2a77987…）与五组 45 张实拍；`RING.detail.mountainVeil` 0.62 → 0.66 纯配置微调。
 - [x] 1 复核：新编号方案先于实施，雾带渐变与预算不变；补山岚权重范围断言。
-- [x] 2 交付：`npm run verify` 55 文件 / 382 项、`verify:budget -- final94`、`manifest -- final94` 与五组 45 张离线实拍全通过；单文件 1,571,483 字节（1.499 MiB），MD5 b7b93830…、SHA-256 c63103b1…；预算不增，测试 Chrome 残留 0。[对照图](../reports/山岚淡雾对照-93-94.jpg)。
+- [x] 2 交付：`npm run verify` 55 文件 / 382 项、`verify:budget -- final94`、`manifest -- final94` 与五组 45 张离线实拍全通过；单文件 1,571,483 字节（1.499 MiB），MD5 b7b93830…、SHA-256 c63103b1…；预算不增，测试 Chrome 残留 0。[对照图](reports/山岚淡雾对照-93-94.jpg)。
 
 ## 云水九境 · [93 号近层远岫减面与体积余量](02-方案/93-云水九境-近层远岫减面与体积余量.md)
 
 - [x] 0 基线：冻结 92 版单文件（SHA-256 26576d98…）与五组 45 张实拍；近层远岫边数 10→9，记录 1.5 MiB 余量边界。
 - [x] 1 复核：新编号方案先于实施，三层雾色与错峰不动；更新远岫 26,544 面数断言。
-- [x] 2 交付：`npm run verify` 55 文件 / 382 项、`verify:budget -- final93`、`manifest -- final93` 与五组 45 张离线实拍全通过；单文件 1,571,483 字节（1.499 MiB），MD5 5c24d57d…、SHA-256 b2a77987…；九站三角形各减约 2,520，测试 Chrome 残留 0。[对照图](../reports/近层远岫对照-92-93.jpg)。
+- [x] 2 交付：`npm run verify` 55 文件 / 382 项、`verify:budget -- final93`、`manifest -- final93` 与五组 45 张离线实拍全通过；单文件 1,571,483 字节（1.499 MiB），MD5 5c24d57d…、SHA-256 b2a77987…；九站三角形各减约 2,520，测试 Chrome 残留 0。[对照图](reports/近层远岫对照-92-93.jpg)。
 
 ## 云水九境 · [92 号东院林地细颗粒](02-方案/92-云水九境-东院林地细颗粒.md)
 
 - [x] 0 基线：冻结 91 版单文件（SHA-256 bfb362e5…）与五组 45 张实拍；复用 `RING.detail.mediumGrain` 配置林地细颗粒。
 - [x] 1 复核：新编号方案先于实施，缓存键与预算不变；补林地片元断言。
-- [x] 2 交付：`npm run verify` 55 文件 / 382 项、`verify:budget -- final92`、`manifest -- final92` 与五组 45 张离线实拍全通过；单文件 1,571,484 字节（1.499 MiB），MD5 4ea8c44f…、SHA-256 26576d98…；预算不增，测试 Chrome 残留 0。[对照图](../reports/东院林地对照-91-92.jpg)。
+- [x] 2 交付：`npm run verify` 55 文件 / 382 项、`verify:budget -- final92`、`manifest -- final92` 与五组 45 张离线实拍全通过；单文件 1,571,484 字节（1.499 MiB），MD5 4ea8c44f…、SHA-256 26576d98…；预算不增，测试 Chrome 残留 0。[对照图](reports/东院林地对照-91-92.jpg)。
 
 ## 云水九境 · [91 号东池水纹涌动起伏](02-方案/91-云水九境-东池水纹涌动起伏.md)
 
 - [x] 0 基线：冻结 90 版单文件（SHA-256 108d867f…）与五组 45 张实拍；东池水材质复用 `RING.detail.waterSwell`。
 - [x] 1 复核：新编号方案先于实施，岸缘与暮光逻辑不变；补东池涌动断言。
-- [x] 2 交付：`npm run verify` 55 文件 / 381 项、`verify:budget -- final91`、`manifest -- final91` 与五组 45 张离线实拍全通过；单文件 1,571,154 字节（1.498 MiB），MD5 cfefa782…、SHA-256 bfb362e5…；预算不增，测试 Chrome 残留 0。[对照图](../reports/东池涌动对照-90-91.jpg)。
+- [x] 2 交付：`npm run verify` 55 文件 / 381 项、`verify:budget -- final91`、`manifest -- final91` 与五组 45 张离线实拍全通过；单文件 1,571,154 字节（1.498 MiB），MD5 cfefa782…、SHA-256 bfb362e5…；预算不增，测试 Chrome 残留 0。[对照图](reports/东池涌动对照-90-91.jpg)。
 
 ## 云水九境 · [90 号东池浮叶疏密错向](02-方案/90-云水九境-东池浮叶疏密错向.md)
 
 - [x] 0 基线：冻结 88 版单文件（SHA-256 5d461acb…）与五组 45 张晨光实拍；`pond.leafJitter` 集中配置浮叶错动。
 - [x] 1 复核：新编号方案先于实施，16 片数量/14 段圆弧/材质不动；新增朝向多样与叶径范围断言。
-- [x] 2 交付：`npm run verify` 55 文件 / 381 项、`verify:budget -- final90`、`manifest -- final90` 与五组 45 张离线实拍全通过；单文件 1,570,902 字节（1.498 MiB），MD5 7fee19d3…、SHA-256 108d867f…；预算不增，测试 Chrome 残留 0。[对照图](../reports/东池浮叶对照-88-90.jpg)。
+- [x] 2 交付：`npm run verify` 55 文件 / 381 项、`verify:budget -- final90`、`manifest -- final90` 与五组 45 张离线实拍全通过；单文件 1,570,902 字节（1.498 MiB），MD5 7fee19d3…、SHA-256 108d867f…；预算不增，测试 Chrome 残留 0。[对照图](reports/东池浮叶对照-88-90.jpg)。
 
 ## 云水九境 · [89 号三时段与多档交叉复核](02-方案/89-云水九境-三时段与多档交叉复核.md)
 
 - [x] 0 基线：沿用 88 版单文件（SHA-256 5d461acb…），不改运行时源码与预算。
 - [x] 1 复核：补拍午/暮高档与晨光低/极高档共 36 张；程序链接通过、页面错误 0、外部请求 0；亮度午 161.8 > 晨 148.1 > 暮 133.9，极高档逐像素一致。
-- [x] 2 交付：`npm run verify` 55 文件 / 381 项、`verify:budget -- final88`、`manifest -- final88` 全通过；单文件 1,570,732 字节（1.498 MiB）不变。[三时段对照](../reports/三时段交叉复核-89.jpg)。
+- [x] 2 交付：`npm run verify` 55 文件 / 381 项、`verify:budget -- final88`、`manifest -- final88` 全通过；单文件 1,570,732 字节（1.498 MiB）不变。[三时段对照](reports/三时段交叉复核-89.jpg)。
 
 ## 云水九境 · [88 号花廊格扇漆光节奏](02-方案/88-云水九境-花廊格扇漆光节奏.md)
 
 - [x] 0 基线：冻结 87 版单文件（SHA-256 739218f6…）与五组 45 张实拍；`RING.detail.latticeGlaze` 集中配置格扇漆光。
 - [x] 1 复核：新编号方案先于实施，色相/条宽与 17,593 面数不动；补漆光幅度断言。
-- [x] 2 交付：`npm run verify` 55 文件 / 381 项、`verify:budget -- final88`、`manifest -- final88` 与五组 45 张离线实拍全通过；单文件 1,570,732 字节（1.498 MiB），MD5 4eb80558…、SHA-256 5d461acb…；预算不增，测试 Chrome 残留 0。[对照图](../reports/花廊格扇对照-87-88.jpg)。
+- [x] 2 交付：`npm run verify` 55 文件 / 381 项、`verify:budget -- final88`、`manifest -- final88` 与五组 45 张离线实拍全通过；单文件 1,570,732 字节（1.498 MiB），MD5 4eb80558…、SHA-256 5d461acb…；预算不增，测试 Chrome 残留 0。[对照图](reports/花廊格扇对照-87-88.jpg)。
 
 ## 云水九境 · [87 号崖石色斑错落](02-方案/87-云水九境-崖石色斑错落.md)
 
 - [x] 0 基线：冻结 86 版单文件（SHA-256 c4a80bc0…）与五组 45 张实拍；`RING.falls.cragPatina` 集中配置崖石色斑。
 - [x] 1 复核：新编号方案先于实施，色相/湿岩权重与 7,360/17,593 面数不动；补色斑幅度断言。
-- [x] 2 交付：`npm run verify` 55 文件 / 381 项、`verify:budget -- final87`、`manifest -- final87` 与五组 45 张离线实拍全通过；单文件 1,570,659 字节（1.498 MiB），MD5 aa634af6…、SHA-256 739218f6…；预算不增，测试 Chrome 残留 0。[对照图](../reports/崖石色斑对照-86-87.jpg)。
+- [x] 2 交付：`npm run verify` 55 文件 / 381 项、`verify:budget -- final87`、`manifest -- final87` 与五组 45 张离线实拍全通过；单文件 1,570,659 字节（1.498 MiB），MD5 aa634af6…、SHA-256 739218f6…；预算不增，测试 Chrome 残留 0。[对照图](reports/崖石色斑对照-86-87.jpg)。
 
 ## 云水九境 · [86 号中层远岫减面与阶段终评](02-方案/86-云水九境-中层远岫减面与阶段终评.md)
 
 - [x] 0 基线：冻结 85 版单文件（SHA-256 2a168506…）与五组 45 张实拍；中层远岫边数 9→8，远岫 27,804 面。
 - [x] 1 复核：新编号方案先于实施，三层雾色与错峰不动；更新远岫面数断言与 57 号五维阶段评分。
-- [x] 2 交付：`npm run verify` 55 文件 / 381 项、`verify:budget -- final86`、`manifest -- final86` 与五组 45 张离线实拍全通过；单文件 1,570,593 字节（1.498 MiB），MD5 6c99097c…、SHA-256 c4a80bc0…；九站三角形各减约 2,184，测试 Chrome 残留 0。[对照图](../reports/中层远岫对照-85-86.jpg)。
+- [x] 2 交付：`npm run verify` 55 文件 / 381 项、`verify:budget -- final86`、`manifest -- final86` 与五组 45 张离线实拍全通过；单文件 1,570,593 字节（1.498 MiB），MD5 6c99097c…、SHA-256 c4a80bc0…；九站三角形各减约 2,184，测试 Chrome 残留 0。[对照图](reports/中层远岫对照-85-86.jpg)。
 
 ## 云水九境 · [85 号灯顶潭沫圆盘错褶](02-方案/85-云水九境-灯顶潭沫圆盘错褶.md)
 
 - [x] 0 基线：冻结 84 版单文件（SHA-256 dbb97a12…）与五组 45 张实拍；`RING.detail.discFold` 集中配置圆盘折皱。
 - [x] 1 复核：新编号方案先于实施，环数与索引结构不变；新增错褶与面数回归用例。
-- [x] 2 交付：`npm run verify` 55 文件 / 381 项、`verify:budget -- final85`、`manifest -- final85` 与五组 45 张离线实拍全通过；单文件 1,570,593 字节（1.498 MiB），MD5 441a35aa…、SHA-256 2a168506…；预算不增，测试 Chrome 残留 0。[对照图](../reports/灯顶潭沫对照-84-85.jpg)。
+- [x] 2 交付：`npm run verify` 55 文件 / 381 项、`verify:budget -- final85`、`manifest -- final85` 与五组 45 张离线实拍全通过；单文件 1,570,593 字节（1.498 MiB），MD5 441a35aa…、SHA-256 2a168506…；预算不增，测试 Chrome 残留 0。[对照图](reports/灯顶潭沫对照-84-85.jpg)。
 
 ## 云水九境 · [84 号芦汀石涧微染强化](02-方案/84-云水九境-芦汀石涧微染强化.md)
 
 - [x] 0 基线：冻结 83 版单文件（SHA-256 908d9355…）与五组 45 张实拍；`RING.regionalTint` 两项纯配置微调。
 - [x] 1 复核：新编号方案先于实施，地表色带与近远切档不变；扩展芦汀暖调与石涧冷调断言。
-- [x] 2 交付：`npm run verify` 55 文件 / 380 项、`verify:budget -- final84`、`manifest -- final84` 与五组 45 张离线实拍全通过；单文件 1,570,476 字节（1.498 MiB），MD5 6ae96842…、SHA-256 dbb97a12…；预算不增，测试 Chrome 残留 0。[对照图](../reports/芦汀石涧微染对照-83-84.jpg)。
+- [x] 2 交付：`npm run verify` 55 文件 / 380 项、`verify:budget -- final84`、`manifest -- final84` 与五组 45 张离线实拍全通过；单文件 1,570,476 字节（1.498 MiB），MD5 6ae96842…、SHA-256 dbb97a12…；预算不增，测试 Chrome 残留 0。[对照图](reports/芦汀石涧微染对照-83-84.jpg)。
 
 ## 云水九境 · [83 号潭面泡沫错向](02-方案/83-云水九境-潭面泡沫错向.md)
 
 - [x] 0 基线：冻结 82 版单文件（SHA-256 68d20ce2…）与五组 45 张实拍；`RING.falls.foamGlint` 集中配置泡沫微光。
 - [x] 1 复核：新编号方案先于实施，RNG 与 7,360/17,593 面数不动；扩展泡沫朝向多样性断言。
-- [x] 2 交付：`npm run verify` 55 文件 / 380 项、`verify:budget -- final83`、`manifest -- final83` 与五组 45 张离线实拍全通过；单文件 1,570,475 字节（1.498 MiB），MD5 57ce7dec…、SHA-256 908d9355…；预算不增，测试 Chrome 残留 0。[对照图](../reports/潭面泡沫对照-82-83.jpg)。
+- [x] 2 交付：`npm run verify` 55 文件 / 380 项、`verify:budget -- final83`、`manifest -- final83` 与五组 45 张离线实拍全通过；单文件 1,570,475 字节（1.498 MiB），MD5 57ce7dec…、SHA-256 908d9355…；预算不增，测试 Chrome 残留 0。[对照图](reports/潭面泡沫对照-82-83.jpg)。
 
 ## 云水九境 · [82 号路缘野花风姿错落](02-方案/82-云水九境-路缘野花风姿错落.md)
 
 - [x] 0 基线：冻结 81 版单文件（SHA-256 078bddcf…）与五组 45 张实拍；`RING.verge.sway` 集中配置野花风姿幅度。
 - [x] 1 复核：新编号方案先于实施，不消耗 RNG；新增风姿幅度与细景格确定性断言。
-- [x] 2 交付：`npm run verify` 55 文件 / 380 项、`verify:budget -- final82`、`manifest -- final82` 与五组 45 张离线实拍全通过；单文件 1,570,341 字节（1.498 MiB），MD5 0f3e60ea…、SHA-256 68d20ce2…；预算不增，测试 Chrome 残留 0。[对照图](../reports/路缘野花对照-81-82.jpg)。
+- [x] 2 交付：`npm run verify` 55 文件 / 380 项、`verify:budget -- final82`、`manifest -- final82` 与五组 45 张离线实拍全通过；单文件 1,570,341 字节（1.498 MiB），MD5 0f3e60ea…、SHA-256 68d20ce2…；预算不增，测试 Chrome 残留 0。[对照图](reports/路缘野花对照-81-82.jpg)。
 
 ## 云水九境 · [81 号月洞后树石互换补疏](02-方案/81-云水九境-月洞后树石互换补疏.md)
 
 - [x] 0 基线：冻结 80 版单文件（SHA-256 46aa02c9…）与五组 45 张实拍；`RING.journey` 树石互换两处坐标。
 - [x] 1 复核：新编号方案先于实施，可走带净距 > 6 m；扩展 120m/132m 过渡密度断言。
-- [x] 2 交付：`npm run verify` 55 文件 / 379 项、`verify:budget -- final81`、`manifest -- final81` 与五组 45 张离线实拍全通过；单文件 1,570,284 字节（1.498 MiB），MD5 16f5c7ae…、SHA-256 078bddcf…；低密度点 42→40、预算不增，测试 Chrome 残留 0。[对照图](../reports/树石互换对照-80-81.jpg)。
+- [x] 2 交付：`npm run verify` 55 文件 / 379 项、`verify:budget -- final81`、`manifest -- final81` 与五组 45 张离线实拍全通过；单文件 1,570,284 字节（1.498 MiB），MD5 16f5c7ae…、SHA-256 078bddcf…；低密度点 42→40、预算不增，测试 Chrome 残留 0。[对照图](reports/树石互换对照-80-81.jpg)。
 
 ## 云水九境 · [80 号门楼瓦垄明暗节奏](02-方案/80-云水九境-门楼瓦垄明暗节奏.md)
 
 - [x] 0 基线：冻结 79 版单文件（SHA-256 851bd042…）与五组 45 张实拍；`RING.detail.roofTileGlaze` 集中配置瓦垄釉色波。
 - [x] 1 复核：新编号方案先于实施，色相与 17,593 面数不动；新增瓦垄色阶多样性回归。
-- [x] 2 交付：`npm run verify` 55 文件 / 379 项、`verify:budget -- final80`、`manifest -- final80` 与五组 45 张离线实拍全通过；单文件 1,570,285 字节（1.498 MiB），MD5 1409ff02…、SHA-256 46aa02c9…；预算不增，测试 Chrome 残留 0。[对照图](../reports/门楼瓦垄对照-79-80.jpg)。
+- [x] 2 交付：`npm run verify` 55 文件 / 379 项、`verify:budget -- final80`、`manifest -- final80` 与五组 45 张离线实拍全通过；单文件 1,570,285 字节（1.498 MiB），MD5 1409ff02…、SHA-256 46aa02c9…；预算不增，测试 Chrome 残留 0。[对照图](reports/门楼瓦垄对照-79-80.jpg)。
 
 ## 云水九境 · [79 号杏坡竹径微染强化](02-方案/79-云水九境-杏坡竹径微染强化.md)
 
 - [x] 0 基线：冻结 78 版单文件（SHA-256 a0df5039…）与五组 45 张实拍；`RING.regionalTint` 两项纯配置微调。
 - [x] 1 复核：新编号方案先于实施，地表色带与近远切档不变；新增暖粉/青翠色差断言。
-- [x] 2 交付：`npm run verify` 55 文件 / 378 项、`verify:budget -- final79`、`manifest -- final79` 与五组 45 张离线实拍全通过；单文件 1,570,210 字节（1.497 MiB），MD5 2296bb40…、SHA-256 851bd042…；预算不增，测试 Chrome 残留 0。[对照图](../reports/分区微染对照-78-79.jpg)。
+- [x] 2 交付：`npm run verify` 55 文件 / 378 项、`verify:budget -- final79`、`manifest -- final79` 与五组 45 张离线实拍全通过；单文件 1,570,210 字节（1.497 MiB），MD5 2296bb40…、SHA-256 851bd042…；预算不增，测试 Chrome 残留 0。[对照图](reports/分区微染对照-78-79.jpg)。
 
 ## 云水九境 · [78 号树冠接地影加深](02-方案/78-云水九境-树冠接地影加深.md)
 
 - [x] 0 基线：冻结 77 版单文件（SHA-256 5a3d0ecd…）与五组 45 张实拍；`RING.detail.canopyShade.strength` 0.34 → 0.40 纯配置微调。
 - [x] 1 复核：新编号方案先于实施，冷紫/冷青色相与边缘起伏不动；补强度与色调断言。
-- [x] 2 交付：`npm run verify` 55 文件 / 377 项、`verify:budget -- final78`、`manifest -- final78` 与五组 45 张离线实拍全通过；单文件 1,570,211 字节（1.497 MiB），MD5 843bfb13…、SHA-256 a0df5039…；预算不增，测试 Chrome 残留 0。[对照图](../reports/树冠接地影对照-77-78.jpg)。
+- [x] 2 交付：`npm run verify` 55 文件 / 377 项、`verify:budget -- final78`、`manifest -- final78` 与五组 45 张离线实拍全通过；单文件 1,570,211 字节（1.497 MiB），MD5 843bfb13…、SHA-256 a0df5039…；预算不增，测试 Chrome 残留 0。[对照图](reports/树冠接地影对照-77-78.jpg)。
 
 ## 云水九境 · [77 号檐下接触影加深](02-方案/77-云水九境-檐下接触影加深.md)
 
 - [x] 0 基线：冻结 76 版单文件（SHA-256 45100a4c…）与五组 45 张实拍；`RING.detail.contactTint` 纯配置压深。
 - [x] 1 复核：新编号方案先于实施，近远两档共用 `contactShade`；新增冷青色调与范围断言。
-- [x] 2 交付：`npm run verify` 55 文件 / 377 项、`verify:budget -- final77`、`manifest -- final77` 与五组 45 张离线实拍全通过；单文件 1,570,212 字节（1.497 MiB），MD5 c9521174…、SHA-256 5a3d0ecd…；预算不增，测试 Chrome 残留 0。[对照图](../reports/檐下接触影对照-76-77.jpg)。
+- [x] 2 交付：`npm run verify` 55 文件 / 377 项、`verify:budget -- final77`、`manifest -- final77` 与五组 45 张离线实拍全通过；单文件 1,570,212 字节（1.497 MiB），MD5 c9521174…、SHA-256 5a3d0ecd…；预算不增，测试 Chrome 残留 0。[对照图](reports/檐下接触影对照-76-77.jpg)。
 
 ## 云水九境 · [76 号花田成片阈值收敛](02-方案/76-云水九境-花田成片阈值收敛.md)
 
 - [x] 0 基线：冻结 75 版单文件（SHA-256 e4891e26…）与五组 45 张实拍；`RING.detail.flowerStart` 0.74 → 0.64 纯配置调整。
 - [x] 1 复核：新编号方案先于实施，近远两档共用 `field()`；新增花斑增长与面数不变回归用例。
-- [x] 2 交付：`npm run verify` 55 文件 / 376 项、`verify:budget -- final76`、`manifest -- final76` 与五组 45 张离线实拍全通过；单文件 1,570,212 字节（1.497 MiB），MD5 8dd94a4e…、SHA-256 45100a4c…；预算不增，测试 Chrome 残留 0。[对照图](../reports/花田成片对照-75-76.jpg)。
+- [x] 2 交付：`npm run verify` 55 文件 / 376 项、`verify:budget -- final76`、`manifest -- final76` 与五组 45 张离线实拍全通过；单文件 1,570,212 字节（1.497 MiB），MD5 8dd94a4e…、SHA-256 45100a4c…；预算不增，测试 Chrome 残留 0。[对照图](reports/花田成片对照-75-76.jpg)。
 
 ## 云水九境 · [75 号地表斑驳对比增强](02-方案/75-云水九境-地表斑驳对比增强.md)
 
 - [x] 0 基线：冻结 74 版单文件（SHA-256 9cdbb096…）与五组 45 张实拍；`RING.detail.mottle` 0.42 → 0.50 纯配置调整。
 - [x] 1 复核：新编号方案先于实施，低档不受影响；补斑驳系数范围与注入断言。
-- [x] 2 交付：`npm run verify` 55 文件 / 375 项、`verify:budget -- final75`、`manifest -- final75` 与五组 45 张离线实拍全通过；单文件 1,570,212 字节（1.497 MiB），MD5 b89c1fa8…、SHA-256 e4891e26…；预算不增，测试 Chrome 残留 0。[对照图](../reports/地表斑驳对照-74-75.jpg)。
+- [x] 2 交付：`npm run verify` 55 文件 / 375 项、`verify:budget -- final75`、`manifest -- final75` 与五组 45 张离线实拍全通过；单文件 1,570,212 字节（1.497 MiB），MD5 b89c1fa8…、SHA-256 e4891e26…；预算不增，测试 Chrome 残留 0。[对照图](reports/地表斑驳对照-74-75.jpg)。
 
 ## 云水九境 · [74 号树皮纵纹疏密起伏](02-方案/74-云水九境-树皮纵纹疏密起伏.md)
 
 - [x] 0 基线：冻结 73 版单文件（SHA-256 93070b9b…）与五组 45 张实拍；`RING.detail.barkGrain` 集中配置树皮强度并加世界坐标疏密波。
 - [x] 1 复核：新编号方案先于实施，低档仍由 `RING_LOW` 关掉；补编译期断言。
-- [x] 2 交付：`npm run verify` 55 文件 / 375 项、`verify:budget -- final74`、`manifest -- final74` 与五组 45 张离线实拍全通过；单文件 1,570,213 字节（1.497 MiB），MD5 c1124c5b…、SHA-256 9cdbb096…；预算不增，测试 Chrome 残留 0。[对照图](../reports/树皮疏密对照-73-74.jpg)。
+- [x] 2 交付：`npm run verify` 55 文件 / 375 项、`verify:budget -- final74`、`manifest -- final74` 与五组 45 张离线实拍全通过；单文件 1,570,213 字节（1.497 MiB），MD5 c1124c5b…、SHA-256 9cdbb096…；预算不增，测试 Chrome 残留 0。[对照图](reports/树皮疏密对照-73-74.jpg)。
 
 ## 云水九境 · [73 号远岫肩线与外山减面](02-方案/73-云水九境-远岫肩线与外山减面.md)
 
 - [x] 0 基线：冻结 72 版单文件（SHA-256 cd7d1ea6…）与五组 45 张实拍；最外层远岫边数 8→7、肩线谐波集中为 `RING.landscape.shoulderHarmonic`。
 - [x] 1 复核：新编号方案先于实施，雾色带与 RNG 流不动；更新远岫 28,896 面数回归。
-- [x] 2 交付：`npm run verify` 55 文件 / 375 项、`verify:budget -- final73`、`manifest -- final73` 与五组 45 张离线实拍全通过；单文件 1,570,084 字节（1.497 MiB），MD5 e8944232…、SHA-256 93070b9b…；九站三角形各减约 1,848，测试 Chrome 残留 0。[对照图](../reports/外山减面对照-72-73.jpg)。
+- [x] 2 交付：`npm run verify` 55 文件 / 375 项、`verify:budget -- final73`、`manifest -- final73` 与五组 45 张离线实拍全通过；单文件 1,570,084 字节（1.497 MiB），MD5 e8944232…、SHA-256 93070b9b…；九站三角形各减约 1,848，测试 Chrome 残留 0。[对照图](reports/外山减面对照-72-73.jpg)。
 
 ## 云水九境 · [72 号落瓣朝向错落](02-方案/72-云水九境-落瓣朝向错落.md)
 
 - [x] 0 基线：冻结 71 版单文件（SHA-256 8006077e…）与五组 45 张实拍；`RING.detail.fallenAspect` 集中配置落瓣短轴比例。
 - [x] 1 复核：新编号方案先于实施，图元与着色器不变；新增 34 片落瓣 25 种朝向回归用例。
-- [x] 2 交付：`npm run verify` 55 文件 / 375 项、`verify:budget -- final72`、`manifest -- final72` 与五组 45 张离线实拍全通过；单文件 1,570,038 字节（1.497 MiB），MD5 b9ddb5c7…、SHA-256 cd7d1ea6…；预算不增，测试 Chrome 残留 0。[对照图](../reports/落瓣朝向对照-71-72.jpg)。
+- [x] 2 交付：`npm run verify` 55 文件 / 375 项、`verify:budget -- final72`、`manifest -- final72` 与五组 45 张离线实拍全通过；单文件 1,570,038 字节（1.497 MiB），MD5 b9ddb5c7…、SHA-256 cd7d1ea6…；预算不增，测试 Chrome 残留 0。[对照图](reports/落瓣朝向对照-71-72.jpg)。
 
 ## 云水九境 · [71 号远林减面配对](02-方案/71-云水九境-远林减面配对.md)
 
 - [x] 0 基线：冻结 70 版单文件（SHA-256 8d018eaf…）与五组 45 张实拍；远景 `tuft()` 边数 4–6 → 4–5，与近景细节增加配对。
 - [x] 1 复核：新编号方案先于实施，树位/枝数/RNG/色板不动；更新示例远林 22 面与地标 17,593 面断言。
-- [x] 2 交付：`npm run verify` 55 文件 / 374 项、`verify:budget -- final71`、`manifest -- final71` 与五组 45 张离线实拍全通过；单文件 1,569,883 字节（1.497 MiB），MD5 d72f4c47…、SHA-256 8006077e…；九站三角形持平或下降，测试 Chrome 残留 0。[对照图](../reports/远林减面对照-70-71.jpg)。
+- [x] 2 交付：`npm run verify` 55 文件 / 374 项、`verify:budget -- final71`、`manifest -- final71` 与五组 45 张离线实拍全通过；单文件 1,569,883 字节（1.497 MiB），MD5 d72f4c47…、SHA-256 8006077e…；九站三角形持平或下降，测试 Chrome 残留 0。[对照图](reports/远林减面对照-70-71.jpg)。
 
 ## 云水九境 · [70 号水纹涌动起伏](02-方案/70-云水九境-水纹涌动起伏.md)
 
 - [x] 0 基线：冻结 69 版单文件（SHA-256 c28bcadf…）与五组 45 张实拍；`RING.detail.waterSwell` 集中配置涌动幅度。
 - [x] 1 复核：新编号方案先于实施，低档由 `RING_LOW` 沿用原公式；补编译期隔离断言。
-- [x] 2 交付：`npm run verify` 55 文件 / 374 项、`verify:budget -- final70`、`manifest -- final70` 与五组 45 张离线实拍全通过；单文件 1,569,883 字节（1.497 MiB），MD5 3b78f3da…、SHA-256 8d018eaf…；预算不增，测试 Chrome 残留 0。[对照图](../reports/水纹涌动对照-69-70.jpg)。
+- [x] 2 交付：`npm run verify` 55 文件 / 374 项、`verify:budget -- final70`、`manifest -- final70` 与五组 45 张离线实拍全通过；单文件 1,569,883 字节（1.497 MiB），MD5 3b78f3da…、SHA-256 8d018eaf…；预算不增，测试 Chrome 残留 0。[对照图](reports/水纹涌动对照-69-70.jpg)。
 
 ## 云水九境 · [69 号冠影檐影边缘起伏](02-方案/69-云水九境-冠影檐影边缘起伏.md)
 
 - [x] 0 基线：冻结 68 版单文件（SHA-256 27dc2776…）与五组 45 张实拍；`RING.detail.shadeWobble` 集中配置边缘起伏。
 - [x] 1 复核：新编号方案先于实施，中心暗度与近远 LOD 共用公式；新增边缘非对称回归用例。
-- [x] 2 交付：`npm run verify` 55 文件 / 374 项、`verify:budget -- final69`、`manifest -- final69` 与五组 45 张离线实拍全通过；单文件 1,569,530 字节（1.497 MiB），MD5 555c0a41…、SHA-256 c28bcadf…；预算不增，测试 Chrome 残留 0。[对照图](../reports/冠影起伏对照-68-69.jpg)。
+- [x] 2 交付：`npm run verify` 55 文件 / 374 项、`verify:budget -- final69`、`manifest -- final69` 与五组 45 张离线实拍全通过；单文件 1,569,530 字节（1.497 MiB），MD5 555c0a41…、SHA-256 c28bcadf…；预算不增，测试 Chrome 残留 0。[对照图](reports/冠影起伏对照-68-69.jpg)。
 
 ## 云水九境 · [68 号青石御道错边](02-方案/68-云水九境-青石御道错边.md)
 
 - [x] 0 基线：冻结 67 版单文件（SHA-256 32293987…）与五组 45 张实拍；撤回导致 +2 程序变体的玉材包浆试验，改走零程序成本的几何错边。
 - [x] 1 复核：新编号方案先于实施，`PURE_LAND.jadePath` 集中配置；新增石板错边与连续铺设回归用例。
-- [x] 2 交付：`npm run verify` 55 文件 / 373 项、`verify:budget -- final68`、`manifest -- final68` 与五组 45 张离线实拍全通过；单文件 1,569,445 字节（1.497 MiB），MD5 91c220b1…、SHA-256 27dc2776…；预算不增，测试 Chrome 残留 0。[对照图](../reports/青石御道对照-67-68.jpg)。
+- [x] 2 交付：`npm run verify` 55 文件 / 373 项、`verify:budget -- final68`、`manifest -- final68` 与五组 45 张离线实拍全通过；单文件 1,569,445 字节（1.497 MiB），MD5 91c220b1…、SHA-256 27dc2776…；预算不增，测试 Chrome 残留 0。[对照图](reports/青石御道对照-67-68.jpg)。
 
 ## 云水九境 · [67 号石涧水绢波纹](02-方案/67-云水九境-石涧水绢波纹.md)
 
 - [x] 0 基线：冻结 66 版单文件（SHA-256 b1d2c951…）与五组 45 张实拍；`RING.falls.ribbonWave` 集中配置水绢横波。
 - [x] 1 复核：新编号方案先于实施，岩唇顶行不动、顶点数不变；新增横波与 7,360 面数回归用例。
-- [x] 2 交付：`npm run verify` 55 文件 / 372 项、`verify:budget -- final67`、`manifest -- final67` 与五组 45 张离线实拍全通过；单文件 1,569,236 字节（1.497 MiB），MD5 1d88c7ea…、SHA-256 32293987…；预算不增，测试 Chrome 残留 0。[对照图](../reports/石涧水绢对照-66-67.jpg)。
+- [x] 2 交付：`npm run verify` 55 文件 / 372 项、`verify:budget -- final67`、`manifest -- final67` 与五组 45 张离线实拍全通过；单文件 1,569,236 字节（1.497 MiB），MD5 1d88c7ea…、SHA-256 32293987…；预算不增，测试 Chrome 残留 0。[对照图](reports/石涧水绢对照-66-67.jpg)。
 
 ## 云水九境 · [66 号远岫方位错峰](02-方案/66-云水九境-远岫方位错峰.md)
 
 - [x] 0 基线：冻结 65 版单文件（SHA-256 7de6da59…）与五组 45 张实拍；`RING.landscape.horizonJitter` 集中配置远岫错峰。
 - [x] 1 复核：新编号方案先于实施，山体原语与雾色不变；新增错峰与 29,820 面数回归用例。
-- [x] 2 交付：`npm run verify` 55 文件 / 371 项、`verify:budget -- final66`、`manifest -- final66` 与五组 45 张离线实拍全通过；单文件 1,569,079 字节（1.496 MiB），MD5 9be6aaac…、SHA-256 b1d2c951…；预算不增，测试 Chrome 残留 0。[对照图](../reports/远岫错峰对照-65-66.jpg)。
+- [x] 2 交付：`npm run verify` 55 文件 / 371 项、`verify:budget -- final66`、`manifest -- final66` 与五组 45 张离线实拍全通过；单文件 1,569,079 字节（1.496 MiB），MD5 9be6aaac…、SHA-256 b1d2c951…；预算不增，测试 Chrome 残留 0。[对照图](reports/远岫错峰对照-65-66.jpg)。
 
 ## 云水九境 · [65 号近景树冠簇形错相](02-方案/65-云水九境-近景树冠簇形错相.md)
 
 - [x] 0 基线：冻结 64 版单文件（SHA-256 7e3f99dd…）与五组 45 张实拍；`RING.crownVariety` 集中配置近景冠形相位。
 - [x] 1 复核：新编号方案先于实施，顶点数、RNG 流与色板不动；新增冠形错相与 48 面数回归用例。
-- [x] 2 交付：`npm run verify` 55 文件 / 370 项、`verify:budget -- final65`、`manifest -- final65` 与五组 45 张离线实拍全通过；单文件 1,568,951 字节（1.496 MiB），MD5 5e1bed1d…、SHA-256 7de6da59…；预算不增，测试 Chrome 残留 0。[对照图](../reports/近景树冠对照-64-65.jpg)。
+- [x] 2 交付：`npm run verify` 55 文件 / 370 项、`verify:budget -- final65`、`manifest -- final65` 与五组 45 张离线实拍全通过；单文件 1,568,951 字节（1.496 MiB），MD5 5e1bed1d…、SHA-256 7de6da59…；预算不增，测试 Chrome 残留 0。[对照图](reports/近景树冠对照-64-65.jpg)。
 
 ## 云水九境 · [64 号芦汀苇丛疏密节奏](02-方案/64-云水九境-芦汀苇丛疏密节奏.md)
 
 - [x] 0 基线：冻结 63 版单文件（SHA-256 3d27a3f4…）与五组 45 张实拍；`RING.reedCluster` 集中配置苇丛簇场。
 - [x] 1 复核：新编号方案先于实施，观水窗留白与 RNG 流不动；新增聚簇收敛与留白回归用例。
-- [x] 2 交付：`npm run verify` 55 文件 / 369 项、`verify:budget -- final64`、`manifest -- final64` 与五组 45 张离线实拍全通过；单文件 1,568,744 字节（1.496 MiB），MD5 072a3dd7…、SHA-256 7e3f99dd…；芦汀五档各减 762–814 三角形，测试 Chrome 残留 0。[对照图](../reports/芦汀苇丛对照-63-64.jpg)。
+- [x] 2 交付：`npm run verify` 55 文件 / 369 项、`verify:budget -- final64`、`manifest -- final64` 与五组 45 张离线实拍全通过；单文件 1,568,744 字节（1.496 MiB），MD5 072a3dd7…、SHA-256 7e3f99dd…；芦汀五档各减 762–814 三角形，测试 Chrome 残留 0。[对照图](reports/芦汀苇丛对照-63-64.jpg)。
 
 ## 云水九境 · [63 号白石台面苔斑与细颗粒](02-方案/63-云水九境-白石台面苔斑与细颗粒.md)
 
 - [x] 0 基线：冻结 62 版单文件（SHA-256 5dd86d2a…）与五组 45 张实拍；`projectedStone()` 复用世界导数增水平石面苔斑与颗粒。
 - [x] 1 复核：新编号方案先于实施，`RING.detail.stoneGrain` 集中配置；新增水平面隔离与缓存键回归用例。
-- [x] 2 交付：`npm run verify` 55 文件 / 368 项、`verify:budget -- final63`、`manifest -- final63` 与五组 45 张离线实拍全通过；单文件 1,568,558 字节（1.496 MiB），MD5 73df1b54…、SHA-256 3d27a3f4…；预算不增，测试 Chrome 残留 0。[对照图](../reports/白石台面对照-62-63.jpg)。
+- [x] 2 交付：`npm run verify` 55 文件 / 368 项、`verify:budget -- final63`、`manifest -- final63` 与五组 45 张离线实拍全通过；单文件 1,568,558 字节（1.496 MiB），MD5 73df1b54…、SHA-256 3d27a3f4…；预算不增，测试 Chrome 残留 0。[对照图](reports/白石台面对照-62-63.jpg)。
 
 ## 云水九境 · [62 号中档近地程序化细纹](02-方案/62-云水九境-中档近地程序化细纹.md)
 
 - [x] 0 基线：冻结 61 版单文件（SHA-256 3a7b19bd…）与五组 45 张实拍；`ringMaterial()` 新增中档专属细纹，`RING.detail.mediumGrain` 集中配置。
 - [x] 1 复核：新编号方案先于实施，编译期条件隔离高档图集与低档精简路径；补中档细纹断言。
-- [x] 2 交付：`npm run verify` 55 文件 / 367 项、`verify:budget -- final62`、`manifest -- final62` 与五组 45 张离线实拍全通过；单文件 1,567,736 字节（1.495 MiB），MD5 d530fce6…、SHA-256 5dd86d2a…；预算不增，高档/极高档/低档减动效九站逐像素一致，测试 Chrome 残留 0。[对照图](../reports/中档地纹对照-61-62.jpg)。
+- [x] 2 交付：`npm run verify` 55 文件 / 367 项、`verify:budget -- final62`、`manifest -- final62` 与五组 45 张离线实拍全通过；单文件 1,567,736 字节（1.495 MiB），MD5 d530fce6…、SHA-256 5dd86d2a…；预算不增，高档/极高档/低档减动效九站逐像素一致，测试 Chrome 残留 0。[对照图](reports/中档地纹对照-61-62.jpg)。
 
 ## 云水九境 · [61 号竹篱交界去整齐感](02-方案/61-云水九境-竹篱交界去整齐感.md)
 
 - [x] 0 基线：冻结 60 版单文件（SHA-256 06026c32…）与五组 45 张实拍；`fence()` 复用 `taper()` 已有参数完成竹桩微倾、色差与横竿起伏。
 - [x] 1 复核：新编号方案先于实施，桩距与顶点数不动；新增竹篱倾角、净距与 17,603 面数回归用例。
-- [x] 2 交付：`npm run verify` 55 文件 / 367 项、`verify:budget -- final61`、`manifest -- final61` 与五组 45 张离线实拍全通过；单文件 1,567,240 字节（1.495 MiB），MD5 93e10157…、SHA-256 3a7b19bd…；预算不增，测试 Chrome 残留 0。[对照图](../reports/竹篱交界对照-60-61.jpg)。
+- [x] 2 交付：`npm run verify` 55 文件 / 367 项、`verify:budget -- final61`、`manifest -- final61` 与五组 45 张离线实拍全通过；单文件 1,567,240 字节（1.495 MiB），MD5 93e10157…、SHA-256 3a7b19bd…；预算不增，测试 Chrome 残留 0。[对照图](reports/竹篱交界对照-60-61.jpg)。
 
 ## 云水九境 · [60 号月洞至松岭与竹径中段补景移位](02-方案/60-云水九境-月洞至松岭与竹径中段补景移位.md)
 
 - [x] 0 基线：冻结 59 版单文件（SHA-256 b3102277…）与五组 45 张实拍；逐点留一筛出五处结构冗余低石并移位，不改几何与 RNG。
 - [x] 1 复核：新编号方案先于实施；`scan-journey` 低密度点 46→42、零新增；新增过渡密度与净距回归用例。
-- [x] 2 交付：`npm run verify` 55 文件 / 366 项、`verify:budget -- final60`、`manifest -- final60` 与五组 45 张离线实拍全通过；单文件 1,567,040 字节（1.494 MiB），MD5 e7328a18…、SHA-256 06026c32…；预算不增，地标 17,603 面，测试 Chrome 残留 0。[对照图](../reports/过渡补景对照-59-60.jpg)。
+- [x] 2 交付：`npm run verify` 55 文件 / 366 项、`verify:budget -- final60`、`manifest -- final60` 与五组 45 张离线实拍全通过；单文件 1,567,040 字节（1.494 MiB），MD5 e7328a18…、SHA-256 06026c32…；预算不增，地标 17,603 面，测试 Chrome 残留 0。[对照图](reports/过渡补景对照-59-60.jpg)。
 
 ## 云水九境 · [59 号远林轮廓去重复](02-方案/59-云水九境-远林轮廓去重复.md)
 
 - [x] 0 基线：冻结 58 版单文件（SHA-256 79df4ecc…）与五组 45 张实拍；`tuft()` 顶偏心转向、双频折皱与明暗错相同面数落地。
 - [x] 1 复核：新编号方案先于实施，树位、枝数与 RNG 流不动；新增远林轮廓错相与 26 三角形回归用例。
-- [x] 2 交付：`npm run verify` 55 文件 / 365 项、`verify:budget -- final59`、`manifest -- final59` 与五组 45 张离线实拍全通过；单文件 1,567,038 字节（1.494 MiB），MD5 16e15187…、SHA-256 b3102277…；预算不增，测试 Chrome 残留 0。[对照图](../reports/远林轮廓对照-58-59.jpg)。
+- [x] 2 交付：`npm run verify` 55 文件 / 365 项、`verify:budget -- final59`、`manifest -- final59` 与五组 45 张离线实拍全通过；单文件 1,567,038 字节（1.494 MiB），MD5 16e15187…、SHA-256 b3102277…；预算不增，测试 Chrome 残留 0。[对照图](reports/远林轮廓对照-58-59.jpg)。
 
 ## 云水九境 · [58 号杏枝弯折与树皮石面细纹](02-方案/58-云水九境-杏枝弯折与树皮石面细纹.md)
 
 - [x] 0 基线：冻结 52 版单文件（SHA-256 64520278…）与五组 45 张实拍；`branch()` 三棱折面弯折与 `bark` 编码、树皮纵纹与近岩细颗粒同面数落地。
 - [x] 1 复核：新编号方案先于实施，`RING_BRUSH` 法线区间隔离；新增杏枝折面与面数回归测试。
-- [x] 2 交付：`npm run verify` 55 文件 / 364 项、`verify:budget -- final58`、`manifest -- final58` 与五组 45 张离线实拍全通过；单文件 1,566,830 字节（1.494 MiB），MD5 f862d1e2…、SHA-256 79df4ecc…；绘制、纹理、程序与三角形相对基线不增，测试 Chrome 残留 0。[对照图](../reports/树皮石纹对照-52-58.jpg)。
+- [x] 2 交付：`npm run verify` 55 文件 / 364 项、`verify:budget -- final58`、`manifest -- final58` 与五组 45 张离线实拍全通过；单文件 1,566,830 字节（1.494 MiB），MD5 f862d1e2…、SHA-256 79df4ecc…；绘制、纹理、程序与三角形相对基线不增，测试 Chrome 残留 0。[对照图](reports/树皮石纹对照-52-58.jpg)。
 
 ## 云水九境 · [57 号画面终评与后续路线](02-方案/57-云水九境-画面终评与后续路线.md)
 

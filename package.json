@@ -28,6 +28,7 @@
     "verify:single": "node scripts/verify-single.mjs",
     "verify:budget": "node scripts/verify-nine-budget.mjs",
     "verify:endurance": "node scripts/verify-offline-endurance.mjs",
+    "check:links": "node scripts/verify-doc-links.mjs",
     "manifest": "node scripts/build-delivery-manifest.mjs",
     "verify": "npm run typecheck && npm run check:layers && npm run check:content && npm run lint && npm run format:check && npm run test && npm run build && npm run build:single && npm run verify:single"
   },
