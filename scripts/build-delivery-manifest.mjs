@@ -143,6 +143,8 @@ const artifacts = [
   'reports/九境总览-95.jpg',
   '02-方案/99-云水九境-近林笔刷覆盖微调.md',
   'reports/近林笔刷对照-95-99.jpg',
+  '02-方案/100-云水九境-百号里程碑与交付复核.md',
+  'reports/九境总览-99.jpg',
 ].map((path) => ({ path, bytes: statSync(path).size }));
 
 const todo = readFileSync('AGENT_TODO.md', 'utf8');
