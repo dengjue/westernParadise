@@ -200,7 +200,8 @@ export const RING = {
     fallenAspect: 0.72,
     // 树冠投影烘进地形顶点色：半径按树高取，杏花偏冷紫、松偏青。
     canopyShade: {
-      strength: 0.34,
+      // 冠影接地强度：与檐下接触影同一层级，边缘由 shadeWobble 打散。
+      strength: 0.4,
       radius: 0.52,
       flower: [0.78, 0.84, 0.94],
       pine: [0.74, 0.88, 0.82],
