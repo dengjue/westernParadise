@@ -20,11 +20,14 @@ function roof(
     for (let i = -8; i < 8; i++) {
       const edge = (j: number, ridge: boolean, rim = false) => {
         const t = j / 8;
+        // 沿屋脊错开每片瓦的釉色明暗，打破一整排等亮的瓦垄；不改色相与几何。
+        const glaze = 1 + Math.sin((x + t * width) * 0.55 + side * 1.3) * RING.detail.roofTileGlaze;
         return batch.vertex(
           x + t * width * (ridge ? 0.38 : 0.5),
           y + (ridge ? 1.7 : t ** 6 * 0.96) - (rim ? 0.15 : 0),
           z + (ridge ? 0 : (side * depth) / 2),
           rim ? c.gold : ridge ? c.tile : c.dark,
+          glaze,
         );
       };
       batch.quad(edge(i, false), edge(i + 1, false), edge(i + 1, true), edge(i, true));

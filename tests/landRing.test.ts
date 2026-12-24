@@ -229,6 +229,30 @@ it('远林树冠轮廓随世界坐标错相，远近树形面数不变', () => {
   b.geometry.dispose();
 });
 
+it('门楼瓦垄带世界坐标釉色明暗，地标面数不变', () => {
+  const batch = new RingBatch();
+  landmarks(batch, new Rng(37));
+  const mesh = batch.mesh(new MeshBasicMaterial({ vertexColors: true }), 'roof');
+  const pos = mesh.geometry.getAttribute('position');
+  const colors = mesh.geometry.getAttribute('color');
+  const shades = new Set<string>();
+  for (let i = 0; i < pos.count; i++) {
+    if (
+      pos.getZ(i) > 210 &&
+      pos.getZ(i) < 220 &&
+      pos.getY(i) > 8 &&
+      pos.getY(i) < 10.5 &&
+      Math.abs(pos.getX(i)) < 12
+    )
+      shades.add(colors.getX(i).toFixed(4));
+  }
+  expect(shades.size).toBeGreaterThan(20);
+  expect(RING.detail.roofTileGlaze).toBeGreaterThan(0);
+  expect(RING.detail.roofTileGlaze).toBeLessThan(0.15);
+  expect(mesh.geometry.index!.count / 3).toBe(17593);
+  mesh.geometry.dispose();
+});
+
 it('杏坡与竹径的分区微染拉开暖粉与青翠色差', () => {
   const apricot = RING.regionalTint['southwest-garden']!;
   const bamboo = RING.regionalTint['north-grove']!;
