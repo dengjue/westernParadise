@@ -132,6 +132,8 @@ describe('片叶风动时的法线传递', () => {
       getImageData: () => ({ data: pixels }),
       putImageData() {},
     } as unknown as CanvasRenderingContext2D);
+    expect(coverage).toBeGreaterThanOrEqual(0.19);
+    expect(coverage).toBeLessThanOrEqual(0.22);
     const threshold = 255 * (1 - coverage);
     const mask = pixels.filter((_, i) => i % 4 === 3);
     expect(pixels.every((value, i) => i % 4 === 3 || value === 255)).toBe(true);

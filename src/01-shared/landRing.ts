@@ -186,7 +186,8 @@ export const RING = {
     bark: 7,
   },
   // 原有庭树叶脉贴图的 RGB 继续用于叶面，空闲 Alpha 上半画簇花，下段画竹枝。
-  brush: { size: 256, height: 384, seed: 915, coverage: 0.19, wind: 0.115 },
+  // 近林笔刷墨色覆盖：生成阈值与片元 discard 共用，略提一档让花叶更饱满。
+  brush: { size: 256, height: 384, seed: 915, coverage: 0.2, wind: 0.115 },
   /** 世界坐标程序化细节强度；低档由编译期开关关掉高频部分。 */
   detail: {
     tintVariance: 0.085,

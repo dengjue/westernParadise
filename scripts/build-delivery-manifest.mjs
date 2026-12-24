@@ -141,6 +141,8 @@ const artifacts = [
   '02-方案/96-云水九境-五分钟离线环线长测.md',
   '02-方案/98-云水九境-当前画面总览与证据索引.md',
   'reports/九境总览-95.jpg',
+  '02-方案/99-云水九境-近林笔刷覆盖微调.md',
+  'reports/近林笔刷对照-95-99.jpg',
 ].map((path) => ({ path, bytes: statSync(path).size }));
 
 const todo = readFileSync('AGENT_TODO.md', 'utf8');
