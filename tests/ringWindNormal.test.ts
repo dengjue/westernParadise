@@ -60,6 +60,8 @@ describe('片叶风动时的法线传递', () => {
     expect(shader.fragmentShader).toContain(`gardenFeet)/${RING.footShade.radius}`);
     expect(shader.fragmentShader).toContain('float swell=');
     expect(shader.fragmentShader).toContain(`+${RING.detail.waterSwell.toFixed(2)}*`);
+    expect(RING.detail.waterSwell).toBeGreaterThan(0.2);
+    expect(RING.detail.waterSwell).toBeLessThanOrEqual(0.35);
     expect(shader.fragmentShader).toContain('float fiber=sin(gardenPos.y*11.3');
     expect(shader.fragmentShader).toContain('float grainWave=');
     expect(shader.fragmentShader).toContain(`*${RING.detail.barkGrain.toFixed(3)}*grainWave`);

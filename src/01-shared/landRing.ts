@@ -197,8 +197,8 @@ export const RING = {
     mediumGrain: 0.045,
     // 中心白石水平台面的细颗粒幅度（苔斑固定为低对比，避免压暗金顶焦点）。
     stoneGrain: 0.022,
-    // 细水丝的低频涌动幅度（低档由 RING_LOW 关掉）。
-    waterSwell: 0.28,
+    // 细水丝的低频涌动幅度（低档由 RING_LOW 关掉，东池水面共用）。
+    waterSwell: 0.32,
     // 树皮纵纹强度（低档由 RING_LOW 关掉，波纹疏密沿世界坐标变化）。
     barkGrain: 0.14,
     // 门楼与花廊瓦垄的釉色明暗幅度（生成期烘进顶点色）。
