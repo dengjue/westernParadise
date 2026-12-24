@@ -317,6 +317,8 @@ it('月洞至松岭与竹径中段的过渡点密度达标，补景仍避开可�
   };
   // 四处原本低于 30 的过渡采样点由移位补景补齐，不新增任何几何。
   expect(density(-240, -47)).toBeGreaterThanOrEqual(30);
+  expect(density(-240, -59)).toBeGreaterThanOrEqual(30);
+  expect(density(-240, -71)).toBeGreaterThanOrEqual(30);
   expect(density(-240, -83)).toBeGreaterThanOrEqual(30);
   expect(density(132, -240)).toBeGreaterThanOrEqual(30);
   expect(density(228, -240)).toBeGreaterThanOrEqual(30);
