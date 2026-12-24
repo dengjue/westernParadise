@@ -53,6 +53,11 @@ describe('片叶风动时的法线传递', () => {
     expect(RING.detail.mottle).toBeGreaterThan(0.4);
     expect(RING.detail.mottle).toBeLessThanOrEqual(0.55);
     expect(shader.fragmentShader).toContain('float speckle=sin(gardenPos.x*8.3');
+    expect(RING.footShade.radius).toBeGreaterThan(0.6);
+    expect(RING.footShade.radius).toBeLessThan(1);
+    expect(RING.footShade.strength).toBeGreaterThan(0.5);
+    expect(RING.footShade.strength).toBeLessThan(0.75);
+    expect(shader.fragmentShader).toContain(`gardenFeet)/${RING.footShade.radius}`);
     expect(shader.fragmentShader).toContain('float swell=');
     expect(shader.fragmentShader).toContain(`+${RING.detail.waterSwell.toFixed(2)}*`);
     expect(shader.fragmentShader).toContain('float fiber=sin(gardenPos.y*11.3');

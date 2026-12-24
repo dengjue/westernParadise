@@ -134,6 +134,8 @@ const artifacts = [
   'reports/近层远岫对照-92-93.jpg',
   '02-方案/94-云水九境-山岚淡雾微增.md',
   'reports/山岚淡雾对照-93-94.jpg',
+  '02-方案/95-云水九境-脚下接触影微加深.md',
+  'reports/脚下接触影对照-94-95.jpg',
 ].map((path) => ({ path, bytes: statSync(path).size }));
 
 const todo = readFileSync('AGENT_TODO.md', 'utf8');
