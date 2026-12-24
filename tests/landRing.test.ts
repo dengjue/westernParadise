@@ -229,6 +229,17 @@ it('远林树冠轮廓随世界坐标错相，远近树形面数不变', () => {
   b.geometry.dispose();
 });
 
+it('杏坡与竹径的分区微染拉开暖粉与青翠色差', () => {
+  const apricot = RING.regionalTint['southwest-garden']!;
+  const bamboo = RING.regionalTint['north-grove']!;
+  expect(apricot[0]).toBeGreaterThan(apricot[1]);
+  expect(apricot[2]).toBeGreaterThan(apricot[1]);
+  expect(bamboo[1]).toBeGreaterThan(bamboo[0]);
+  expect(bamboo[1]).toBeGreaterThan(bamboo[2]);
+  expect(apricot[0] - bamboo[0]).toBeGreaterThan(0.18);
+  expect(Object.keys(RING.regionalTint)).toHaveLength(LAND_WORLD.regions.length);
+});
+
 it('花田阈值收敛使杏坡花斑更连贯，地形面数不变', () => {
   const region = LAND_WORLD.regions.find((item) => item.id === 'southwest-garden')!;
   const seed = resolveLandRegionSeed(37, region.id)!;

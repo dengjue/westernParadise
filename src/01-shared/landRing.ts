@@ -239,12 +239,12 @@ export const RING = {
    */
   regionalTint: {
     'northwest-ridge': [0.94, 1.03, 1.01],
-    'north-grove': [0.9, 1.07, 0.98],
+    'north-grove': [0.88, 1.1, 0.97],
     'northeast-spring': [0.96, 1.04, 1.06],
     'east-water-court': [0.97, 1.03, 1.05],
     'southeast-garden': [1.06, 1.02, 0.9],
     'south-forecourt': [1, 1.04, 0.97],
-    'southwest-garden': [1.06, 0.98, 1.02],
+    'southwest-garden': [1.1, 0.96, 1.04],
     'west-garden': [0.98, 1, 1.04],
     'core-court': [1, 1, 1],
   } as Readonly<Record<string, readonly [number, number, number]>>,
