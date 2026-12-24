@@ -49,6 +49,9 @@ describe('片叶风动时的法线传递', () => {
     expect(shader.fragmentShader).toContain(
       'float seam=smoothstep(.466+gardenDapple*.012,.499,edge)',
     );
+    expect(shader.fragmentShader).toContain(`gardenFine-.5)*.24)*${RING.detail.mottle.toFixed(3)}`);
+    expect(RING.detail.mottle).toBeGreaterThan(0.4);
+    expect(RING.detail.mottle).toBeLessThanOrEqual(0.55);
     expect(shader.fragmentShader).toContain('float speckle=sin(gardenPos.x*8.3');
     expect(shader.fragmentShader).toContain('float swell=');
     expect(shader.fragmentShader).toContain(`+${RING.detail.waterSwell.toFixed(2)}*`);
