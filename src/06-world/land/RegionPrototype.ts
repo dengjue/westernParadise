@@ -293,15 +293,17 @@ export function createEastRegionCellPayload(
       root.add(water);
 
       // 浮叶随池心格驻留：贴在水面上方几厘米，缺口用两片错开的圆叶表现。
+      // 半径、离心距离、缺口起始角与平面朝向按索引小幅错开，避免同心花环。
+      const jitter = pond.leafJitter;
       for (let i = 0; i < 8; i++) {
         const angle = i * 2.39996323,
-          radius = pond.radius * (0.3 + (i % 3) * 0.11);
+          radius = pond.radius * (0.3 + (i % 3) * 0.11) + Math.cos(i * 1.9) * jitter.spread;
         for (const split of [0, 1]) {
-          const pad = new Mesh(
-            ownGeometry(new CircleGeometry(0.8 + (i % 3) * 0.16, 14, 0.16 + split * 0.9, 2.5)),
-            scenic.leaf,
-          );
+          const size = 0.8 + (i % 3) * 0.16 + Math.sin(i * 2.3 + split) * jitter.size;
+          const arc = 0.16 + split * 0.9 + Math.sin(i * 1.7 + split * 0.6) * jitter.arc;
+          const pad = new Mesh(ownGeometry(new CircleGeometry(size, 14, arc, 2.5)), scenic.leaf);
           pad.rotation.x = -Math.PI / 2;
+          pad.rotation.z = angle + i * 0.37 + split * 0.8;
           pad.name = 'east-court-floating-leaf';
           pad.position.set(
             pond.x + Math.cos(angle) * radius + split * 0.3,

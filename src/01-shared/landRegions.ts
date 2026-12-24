@@ -166,6 +166,8 @@ export const LAND_WORLD = Object.freeze({
         x: 252,
         z: 16,
         radius: 30,
+        // 浮叶的半径、离心距离与缺口角错动幅度，打散同心圆花环。
+        leafJitter: { size: 0.08, spread: 0.9, arc: 0.25 },
         /** 横跨莲池南北向的简化步桥；端点落在可走岸面。 */
         bridge: {
           centerX: 252,

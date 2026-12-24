@@ -118,9 +118,15 @@ describe('阶段 4 · 东侧水院独立 cell payload', () => {
     const throughGap = new Raycaster(new Vector3(rail - 0.5, deck + 0.4, z), new Vector3(1), 0, 1);
     expect(throughGap.intersectObject(payload.root, true)).toHaveLength(0);
     expect(sampleEastPrototypeHeight(bridge.centerX, z)).toBe(deck);
-    expect(
-      payload.root.children.filter((child) => child.name === 'east-court-floating-leaf').length,
-    ).toBe(16);
+    const leaves = payload.root.children.filter(
+      (child) => child.name === 'east-court-floating-leaf',
+    );
+    expect(leaves.length).toBe(16);
+    // 浮叶平面朝向与叶径按索引错开，不再是一圈同向同心叶。
+    expect(new Set(leaves.map((leaf) => leaf.rotation.z.toFixed(3))).size).toBe(16);
+    const leafRadii = leaves.map((leaf) => (leaf as Mesh).geometry.boundingSphere!.radius);
+    expect(Math.max(...leafRadii) - Math.min(...leafRadii)).toBeGreaterThan(0.15);
+    expect(LAND_WORLD.prototype.east.pond.leafJitter.size).toBeGreaterThan(0);
     for (const side of [-1, 1]) {
       const edge = side < 0 ? bridge.minZ : bridge.maxZ;
       for (const fraction of [0, 0.1, 0.5, 0.9, 1]) {
