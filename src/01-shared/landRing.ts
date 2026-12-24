@@ -190,6 +190,8 @@ export const RING = {
     stoneGrain: 0.022,
     // 细水丝的低频涌动幅度（低档由 RING_LOW 关掉）。
     waterSwell: 0.28,
+    // 树皮纵纹强度（低档由 RING_LOW 关掉，波纹疏密沿世界坐标变化）。
+    barkGrain: 0.14,
     canopyMottle: 0.3,
     // 冠影与檐下暗部半径的世界坐标起伏幅度，打散规整椭圆边缘。
     shadeWobble: 0.12,

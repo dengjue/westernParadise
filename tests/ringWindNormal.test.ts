@@ -53,6 +53,8 @@ describe('片叶风动时的法线传递', () => {
     expect(shader.fragmentShader).toContain('float swell=');
     expect(shader.fragmentShader).toContain(`+${RING.detail.waterSwell.toFixed(2)}*`);
     expect(shader.fragmentShader).toContain('float fiber=sin(gardenPos.y*11.3');
+    expect(shader.fragmentShader).toContain('float grainWave=');
+    expect(shader.fragmentShader).toContain(`*${RING.detail.barkGrain.toFixed(3)}*grainWave`);
     // 中档细纹由编译期条件隔离到「无图集且非低档」，不新增 define 或采样。
     expect(shader.fragmentShader).toContain('#if !defined(RING_ATLAS) && !defined(RING_LOW)');
     expect(shader.fragmentShader).toContain('float grain=sin(gardenXZ.x*9.7');

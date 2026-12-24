@@ -153,7 +153,8 @@ export function ringMaterial(
         // 树皮纵纹：沿枝干高度的两路纤维错相，相位取世界坐标使邻枝不重复。
         float fiber=sin(gardenPos.y*11.3+gardenPos.x*3.7+gardenPos.z*2.9)*
           sin(gardenPos.y*4.1-gardenPos.x*6.3+gardenPos.z*1.9);
-        diffuseColor.rgb*=1.+fiber*.14;
+        float grainWave=.7+.3*sin(gardenPos.y*.9+gardenPos.x*.31-gardenPos.z*.27);
+        diffuseColor.rgb*=1.+fiber*${d.barkGrain.toFixed(3)}*grainWave;
 #endif
       }else if(abs(gardenKind-${s.blade}.0)<.5){
         diffuseColor.rgb*=.94+.24*gardenFine;
