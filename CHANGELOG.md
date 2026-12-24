@@ -5,6 +5,11 @@
 
 ## [Unreleased]
 
+### 云水九境 · 98 号当前画面总览与证据索引 · 2026-12-25
+
+- 由最新九站高档离线实拍合成 `reports/九境总览-95.jpg`（1800×1014、3×3 带站名标注），纳入 README 与 56 号交付清单索引；运行时与单文件 1,571,482 字节（1.499 MiB）不变。
+- `npm run verify` 55 文件 / 382 项、`check:links`、`verify:budget -- final95`、`manifest -- final95` 全通过。[98 号方案](02-方案/98-云水九境-当前画面总览与证据索引.md)。
+
 ### 云水九境 · 97 号文档链接与证据索引复核 · 2026-12-25
 
 - 新增 `npm run check:links` 与零依赖 `scripts/verify-doc-links.mjs`：扫描 100 份文档、474 处本地链接全部通过；修复 `AGENT_TODO.md` 中 58–95 号共 38 处 `../reports/…` 错误相对路径。
