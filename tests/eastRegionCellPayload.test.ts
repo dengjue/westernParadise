@@ -61,6 +61,8 @@ describe('阶段 4 · 东侧水院独立 cell payload', () => {
       shader as Parameters<typeof scenic.water.onBeforeCompile>[0],
       {} as WebGLRenderer,
     );
+    expect(shader.fragmentShader).toContain('float swell =');
+    expect(shader.fragmentShader).toContain('grain * (0.09 + broken * 0.09) * swell');
     const weight = shader.uniforms['eastWaterDusk']!;
     expect(weight.value).toBe(0);
     scenic.setDusk(0.5);

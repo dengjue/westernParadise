@@ -7,7 +7,7 @@ import {
   MeshStandardMaterial,
   RingGeometry,
 } from 'three';
-import { LAND_WORLD } from '@/01-shared';
+import { LAND_WORLD, RING } from '@/01-shared';
 import { Rng } from '@/02-core';
 import type { PureLandMaterials } from '@/05-materials';
 import type { LandBuilder } from './Builder';
@@ -79,7 +79,9 @@ export function createEastCourtPalette() {
          float rippleVisibility = 1.0 - smoothstep(0.7, 3.0, fwidth(phase));
          float grain = 0.5 + 0.5 * sin(phase) * rippleVisibility;
          float broken = smoothstep(-0.35, 0.85, cos(p.x * 53.0 + sin(p.y * 27.0) * 1.5));
-         diffuseColor.rgb *= 0.94 + grain * (0.09 + broken * 0.09);
+         // 与九境水面共用涌动幅度，让细丝明暗按大尺度波群缓变；不增采样或 uniform。
+         float swell = ${(1 - RING.detail.waterSwell).toFixed(2)} + ${RING.detail.waterSwell.toFixed(2)} * sin(p.x * 9.0 + p.y * 7.0);
+         diffuseColor.rgb *= 0.94 + grain * (0.09 + broken * 0.09) * swell;
          float shore = smoothstep(0.365, 0.48, length(p));
          float clusters = smoothstep(0.22, 0.84, sin(p.x * 28.0 - p.y * 37.0));
          float light = shore * clusters * broken * smoothstep(0.78, 1.0, grain);

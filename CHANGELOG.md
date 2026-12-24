@@ -5,6 +5,11 @@
 
 ## [Unreleased]
 
+### 云水九境 · 91 号东池水纹涌动起伏 · 2026-12-24
+
+- `EastCourtScenery` 的东池水面复用 `RING.detail.waterSwell` 叠低频涌动，细丝明暗按大尺度波群缓变；不增采样、uniform、program 或几何。
+- `npm run verify` 55 文件 / 381 项通过；`verify:budget -- final91` 与五组 45 张离线实拍通过，预算不增；单文件 1,571,154 字节（1.498 MiB）。[91 号方案](02-方案/91-云水九境-东池水纹涌动起伏.md)。
+
 ### 云水九境 · 90 号东池浮叶疏密错向 · 2026-12-24
 
 - `RegionPrototype.ts` 按 `LAND_WORLD.prototype.east.pond.leafJitter` 错开 16 片浮叶的叶径、离心距离、缺口角与平面朝向（16 种朝向），打散规整同心花环；网格数、圆弧分段、材质与预算不变。

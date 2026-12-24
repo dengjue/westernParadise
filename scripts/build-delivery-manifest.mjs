@@ -126,6 +126,8 @@ const artifacts = [
   'reports/三时段交叉复核-89.jpg',
   '02-方案/90-云水九境-东池浮叶疏密错向.md',
   'reports/东池浮叶对照-88-90.jpg',
+  '02-方案/91-云水九境-东池水纹涌动起伏.md',
+  'reports/东池涌动对照-90-91.jpg',
 ].map((path) => ({ path, bytes: statSync(path).size }));
 
 const todo = readFileSync('AGENT_TODO.md', 'utf8');
