@@ -224,7 +224,8 @@ export const RING = {
     shoreLipWidth: 1.8,
     // 中心区与外环地形接界的暖石过渡带：宽幅、强度、起伏频率与错边幅度。
     borderBand: { width: 18, strength: 0.55, noise: 0.05, jitter: 8 },
-    mountainVeil: 0.62,
+    // 山腰两道雾带的顶点色混合权重，适配三层远岫减面后的柔和山肩。
+    mountainVeil: 0.66,
     mountainLowBand: 14,
     mountainHighBand: 46,
     shoreFade: 0.3,
