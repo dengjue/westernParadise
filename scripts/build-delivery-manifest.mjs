@@ -149,6 +149,8 @@ const artifacts = [
   'reports/水面涌动对照-99-101.jpg',
   '02-方案/102-云水九境-树皮石面细纹加深.md',
   'reports/树皮石纹对照-101-102.jpg',
+  '02-方案/103-云水九境-中心外环过渡带微加宽.md',
+  'reports/中心边界过渡对照-102-103.jpg',
 ].map((path) => ({ path, bytes: statSync(path).size }));
 
 const todo = readFileSync('AGENT_TODO.md', 'utf8');
