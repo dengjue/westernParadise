@@ -203,6 +203,8 @@ export const RING = {
     roofTileGlaze: 0.07,
     // 灯顶与潭沫圆盘的折皱幅度及 Z 向相位，避免一排圆盘同褶。
     discFold: { amplitude: 0.42, cross: 0.41 },
+    // 花廊格扇木条的世界坐标漆光幅度（生成期烘进顶点明暗）。
+    latticeGlaze: 0.06,
     canopyMottle: 0.3,
     // 冠影与檐下暗部半径的世界坐标起伏幅度，打散规整椭圆边缘。
     shadeWobble: 0.12,

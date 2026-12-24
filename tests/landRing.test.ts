@@ -276,6 +276,8 @@ it('门楼瓦垄带世界坐标釉色明暗，地标面数不变', () => {
   expect(shades.size).toBeGreaterThan(20);
   expect(RING.detail.roofTileGlaze).toBeGreaterThan(0);
   expect(RING.detail.roofTileGlaze).toBeLessThan(0.15);
+  expect(RING.detail.latticeGlaze).toBeGreaterThan(0);
+  expect(RING.detail.latticeGlaze).toBeLessThan(0.15);
   expect(mesh.geometry.index!.count / 3).toBe(17593);
   mesh.geometry.dispose();
 });

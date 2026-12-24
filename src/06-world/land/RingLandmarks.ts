@@ -89,7 +89,9 @@ function gatehouse(batch: RingBatch): void {
 function lattice(batch: RingBatch, x: number, y: number, z: number, width: number) {
   const half = width / 2;
   const bar = (a: number, b: number, dz: number, dy: number, color: number) => {
-    const corner = (u: number, v: number) => batch.vertex(x, y + b + v, z + a + u, color);
+    // 按世界坐标错开每根格扇条的漆光，配合瓦垄节奏，不改色相与几何。
+    const shade = 1 + Math.sin((z + a) * 0.9 + (y + b) * 0.6) * RING.detail.latticeGlaze;
+    const corner = (u: number, v: number) => batch.vertex(x, y + b + v, z + a + u, color, shade);
     batch.quad(corner(0, 0), corner(dz, 0), corner(dz, dy), corner(0, dy));
   };
   for (let i = 0; i <= 8; i++) {

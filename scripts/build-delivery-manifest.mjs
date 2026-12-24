@@ -120,6 +120,8 @@ const artifacts = [
   'reports/中层远岫对照-85-86.jpg',
   '02-方案/87-云水九境-崖石色斑错落.md',
   'reports/崖石色斑对照-86-87.jpg',
+  '02-方案/88-云水九境-花廊格扇漆光节奏.md',
+  'reports/花廊格扇对照-87-88.jpg',
 ].map((path) => ({ path, bytes: statSync(path).size }));
 
 const todo = readFileSync('AGENT_TODO.md', 'utf8');
