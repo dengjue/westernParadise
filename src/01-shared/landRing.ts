@@ -233,9 +233,9 @@ export const RING = {
     mountainVeil: 0.68,
     mountainLowBand: 14,
     mountainHighBand: 46,
-    shoreFade: 0.3,
-    shoreWidth: 14,
-    speckleRock: 0.006,
+    shoreFade: 0.33,
+    shoreWidth: 15,
+    speckleRock: 0.008,
     rockBlend: 0.46,
     // 生成期地貌色：两层值噪声定湿/干，坡度定裸岩，花田阈值定成片花海。
     wetField: 0.045,
