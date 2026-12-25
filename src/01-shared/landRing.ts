@@ -203,11 +203,11 @@ export const RING = {
     // 树皮纵纹强度（低档由 RING_LOW 关掉，波纹疏密沿世界坐标变化）。
     barkGrain: 0.2,
     // 门楼与花廊瓦垄的釉色明暗幅度（生成期烘进顶点色）。
-    roofTileGlaze: 0.07,
+    roofTileGlaze: 0.08,
     // 灯顶与潭沫圆盘的折皱幅度及 Z 向相位，避免一排圆盘同褶。
-    discFold: { amplitude: 0.42, cross: 0.41 },
+    discFold: { amplitude: 0.46, cross: 0.44 },
     // 花廊格扇木条的世界坐标漆光幅度（生成期烘进顶点明暗）。
-    latticeGlaze: 0.06,
+    latticeGlaze: 0.07,
     // 冠层明暗起伏：复用 gardenFine 顶点插值，让花簇与竹梢内侧更有层次。
     canopyMottle: 0.36,
     // 冠影与檐下暗部半径的世界坐标起伏幅度，打散规整椭圆边缘。
