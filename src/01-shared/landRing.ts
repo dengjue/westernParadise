@@ -208,7 +208,8 @@ export const RING = {
     discFold: { amplitude: 0.42, cross: 0.41 },
     // 花廊格扇木条的世界坐标漆光幅度（生成期烘进顶点明暗）。
     latticeGlaze: 0.06,
-    canopyMottle: 0.3,
+    // 冠层明暗起伏：复用 gardenFine 顶点插值，让花簇与竹梢内侧更有层次。
+    canopyMottle: 0.36,
     // 冠影与檐下暗部半径的世界坐标起伏幅度，打散规整椭圆边缘。
     shadeWobble: 0.12,
     // 贴地落瓣的短轴比例，配合随机方位角避免一片同向菱形。
@@ -223,7 +224,8 @@ export const RING = {
     },
     // 檐下与台基椭圆接触影色调：略压深并保留冷青相，让建筑稳稳接地。
     contactTint: [0.74, 0.82, 0.8],
-    shoreLip: 0.14,
+    // 水线两侧一米的湿岸接触影，柔和衔接岸与水。
+    shoreLip: 0.17,
     shoreLipWidth: 1.8,
     // 中心区与外环地形接界的暖石过渡带：宽幅、强度、起伏频率与错边幅度。
     borderBand: { width: 20, strength: 0.62, noise: 0.05, jitter: 8 },

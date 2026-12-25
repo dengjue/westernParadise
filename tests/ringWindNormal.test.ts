@@ -75,6 +75,10 @@ describe('片叶风动时的法线传递', () => {
     expect(shader.fragmentShader).toContain(`grain*${RING.detail.mediumGrain.toFixed(3)}`);
     expect(RING.detail.mediumGrain).toBeGreaterThan(0.045);
     expect(RING.detail.mediumGrain).toBeLessThanOrEqual(0.055);
+    expect(RING.detail.canopyMottle).toBeGreaterThan(0.3);
+    expect(RING.detail.canopyMottle).toBeLessThanOrEqual(0.4);
+    expect(RING.detail.shoreLip).toBeGreaterThan(0.14);
+    expect(RING.detail.shoreLip).toBeLessThanOrEqual(0.2);
     // 朝天法线只匹配簇叶精确区间，树皮等更高编号不得被压平。
     expect(shader.fragmentShader).toContain(`if(abs(gardenKind-${RING.surface.spray}.0)<.5)`);
     // 流水、苇叶、岩石、树冠与树皮不得错用相邻类别的片元逻辑。
@@ -152,6 +156,20 @@ describe('片叶风动时的法线传递', () => {
       expect(area.subarray(0, size).every((alpha) => alpha === 255)).toBe(true);
       expect(area.subarray(-size).every((alpha) => alpha === 255)).toBe(true);
     }
+  });
+
+  it('近林笔刷分支复用冠层斑驳与 gardenFine 插值，不新增采样或 varying', () => {
+    const leaf = createLandGroundAtlas();
+    const material = ringMaterial({ value: 0 }, { value: 0 }, { leaf });
+    const shader = compile(material);
+    expect(shader.fragmentShader).toContain('#ifdef RING_BRUSH');
+    expect(shader.fragmentShader).toContain(`if(ink<${RING.brush.coverage}) discard;`);
+    expect(shader.fragmentShader).toContain(
+      `(.4+ink*1.16)*(1.+(gardenFine-.5)*${(RING.detail.canopyMottle * 0.5).toFixed(3)}*2.)`,
+    );
+    expect(shader.fragmentShader.match(/texture2D\(groveMask/g)).toHaveLength(1);
+    material.dispose();
+    leaf.dispose();
   });
 
   it('庭院花叶的风动用同一矩阵旋转法线，不出现光形脱节', () => {

@@ -121,7 +121,9 @@ export function ringMaterial(
       if(abs(gardenKind-${s.spray}.0)<.5){
         float ink=1.-texture2D(groveMask,vec2(gardenMottle,gardenFine)).a;
         if(ink<${RING.brush.coverage}) discard;
-        diffuseColor.rgb*=.4+ink*1.16;
+        // 近林 spray 复用冠层斑驳强度与已有 gardenFine 插值，给花簇/竹梢加一层柔和明暗起伏；
+        // 不新增采样或 varying，0.5 倍系数避免压过交叉叶片本身的明暗面。
+        diffuseColor.rgb*=(.4+ink*1.16)*(1.+(gardenFine-.5)*${(d.canopyMottle * 0.5).toFixed(3)}*2.);
       }else
 #endif
       if(abs(gardenKind-${s.water}.0)<.5){
