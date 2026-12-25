@@ -95,6 +95,19 @@ describe('阶段 4 · 东侧水院独立 cell payload', () => {
     scenic.dispose();
   });
 
+  it('路侧双树花台冠幅与树干比例克制，双树间距仍在石座内', () => {
+    const planting = LAND_WORLD.prototype.east.roadsidePlanting;
+    expect(planting.beds.length).toBeGreaterThan(0);
+    expect(planting.treeSpacing).toBeLessThan(planting.bedWidth);
+    expect(planting.trunkHeight).toBeGreaterThanOrEqual(2.6);
+    expect(planting.trunkHeight).toBeLessThanOrEqual(3.2);
+    expect(planting.canopy.lowerSize[0]).toBeGreaterThanOrEqual(2);
+    expect(planting.canopy.lowerSize[0]).toBeLessThanOrEqual(2.5);
+    expect(planting.canopy.upperSize[0]).toBeGreaterThanOrEqual(1.3);
+    expect(planting.canopy.upperSize[0]).toBeLessThan(planting.canopy.lowerSize[0]);
+    expect(planting.canopy.upperOffset).toBeGreaterThan(planting.canopy.lowerOffset);
+  });
+
   it('三株池树留在池内且避让步桥，冠幅高度保持克制', () => {
     const { pond, scenery } = LAND_WORLD.prototype.east;
     expect(scenery.trees).toHaveLength(3);

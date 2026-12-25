@@ -199,12 +199,13 @@ export const LAND_WORLD = Object.freeze({
         soilThickness: 0.14,
         treeSpacing: 4.8,
         trunkRadius: 0.22,
-        trunkHeight: 2.6,
+        trunkHeight: 2.9,
+        // 双树花台的浅色球冠略收，避免东院过渡视角里读作悬空大球。
         canopy: {
-          lowerOffset: 0.55,
-          lowerSize: [3.4, 2.4, 3.4],
-          upperOffset: 1.45,
-          upperSize: [2.3, 2.1, 2.3],
+          lowerOffset: 0.42,
+          lowerSize: [2.2, 1.7, 2.2],
+          upperOffset: 1.12,
+          upperSize: [1.5, 1.4, 1.5],
         },
       },
       landmark: {
