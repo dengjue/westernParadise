@@ -114,9 +114,9 @@ describe('阶段 4 · 东侧水院独立 cell payload', () => {
     for (const tree of scenery.trees) {
       expect(Math.hypot(tree.x - pond.x, tree.z - pond.z)).toBeLessThan(pond.radius);
       expect(Math.abs(tree.x - pond.bridge.centerX)).toBeGreaterThan(pond.bridge.width / 2 + 4);
-      expect(tree.height).toBeGreaterThanOrEqual(10);
+      expect(tree.height).toBeGreaterThanOrEqual(9.5);
       expect(tree.height).toBeLessThanOrEqual(16);
-      expect(tree.spread).toBeGreaterThanOrEqual(4);
+      expect(tree.spread).toBeGreaterThanOrEqual(4.4);
       expect(tree.spread).toBeLessThanOrEqual(7);
     }
   });

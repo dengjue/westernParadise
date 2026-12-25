@@ -209,6 +209,8 @@ const artifacts = [
   'reports/山岚雾带对照-129-131.jpg',
   '02-方案/132-云水九境-岸缘花晕与坡面细斑微提.md',
   'reports/岸缘细斑对照-131-132.jpg',
+  '02-方案/133-云水九境-东池宝树冠顶入画收敛.md',
+  'reports/东池宝树对照-132-133.jpg',
 ].map((path) => ({ path, bytes: statSync(path).size }));
 
 const todo = readFileSync('AGENT_TODO.md', 'utf8');
