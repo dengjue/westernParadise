@@ -59,7 +59,7 @@ export const RING = {
     cliffCount: 25,
     basinRadius: 10.6,
     // 水绢左右边缘的横波幅度（米，明暗按同相位小幅错开）。
-    ribbonWave: { cross: 0.09, drop: 0.14, shade: 0.06 },
+    ribbonWave: { cross: 0.09, drop: 0.17, shade: 0.06 },
     // 水潭落水泡沫的微光幅度，配合世界坐标方位错向。
     foamGlint: 0.09,
     // 共用崖石原语的世界坐标色斑幅度（生成期烘进顶点明暗）。
@@ -211,9 +211,9 @@ export const RING = {
     // 冠层明暗起伏：复用 gardenFine 顶点插值，让花簇与竹梢内侧更有层次。
     canopyMottle: 0.36,
     // 冠影与檐下暗部半径的世界坐标起伏幅度，打散规整椭圆边缘。
-    shadeWobble: 0.12,
+    shadeWobble: 0.15,
     // 贴地落瓣的短轴比例，配合随机方位角避免一片同向菱形。
-    fallenAspect: 0.72,
+    fallenAspect: 0.76,
     // 树冠投影烘进地形顶点色：半径按树高取，杏花偏冷紫、松偏青。
     canopyShade: {
       // 冠影接地强度：与檐下接触影同一层级，边缘由 shadeWobble 打散。

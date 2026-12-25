@@ -70,7 +70,7 @@ describe('合并网格的分区微染与表面编码', () => {
     expect(colors.getX(west)).toBeLessThan(1);
     // 同一半径上的东西两点因世界坐标相位不同，压暗程度不再完全对称。
     expect(Math.abs(colors.getX(east) - colors.getX(west))).toBeGreaterThan(0.001);
-    expect(RING.detail.shadeWobble).toBeGreaterThan(0);
+    expect(RING.detail.shadeWobble).toBeGreaterThanOrEqual(0.15);
     expect(RING.detail.shadeWobble).toBeLessThan(0.3);
     mesh.geometry.dispose();
   });
