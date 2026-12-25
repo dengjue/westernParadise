@@ -155,7 +155,8 @@ export const LAND_CRAFT = Object.freeze({
     pathBronze: { color: 0x8d7d5f, roughness: 0.76, metalness: 0.52 },
     wood: { roughness: 0.72, metalness: 0.0 },
     roof: { roughness: 0.63, metalness: 0.08, bump: 0.07 },
-    jade: { roughness: 0.4, metalness: 0.06 },
+    // 青石御道与玉饰共用：略低的粗糙度给水平石面一层柔润玉泽，仍保持石感而非镜面。
+    jade: { roughness: 0.34, metalness: 0.06 },
     sculpture: { color: 0xc6a35d, roughness: 0.46, metalness: 0.86 },
     fold: { color: 0xb69758, roughness: 0.53, metalness: 0.82 },
     ornament: { ground: '#234d42', ink: '#bd9c61', shade: '#142f29' },

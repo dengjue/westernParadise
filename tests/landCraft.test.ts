@@ -230,6 +230,8 @@ describe('建筑与导航共同尺寸', () => {
       return (ray.intersectObject(root, true)[0]!.object as Mesh).material;
     };
     expect(materialAt(0, 86)).toBe(materials.jade);
+    expect(LAND_CRAFT.material.jade.roughness).toBeGreaterThanOrEqual(0.3);
+    expect(LAND_CRAFT.material.jade.roughness).toBeLessThanOrEqual(0.4);
     expect(materialAt(0, 84.1)).toBe(materials.pathBronze);
     expect(materialAt(4, 86)).toBe(materials.pathBronze);
     expect(materialAt(7, 73)).toBe(materials.pathBronze);

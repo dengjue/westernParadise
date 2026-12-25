@@ -163,6 +163,8 @@ const artifacts = [
   'reports/东院西缘对照-107-108.jpg',
   '02-方案/109-云水九境-东院路侧花台冠幅收敛.md',
   'reports/东院花台对照-108-109.jpg',
+  '02-方案/110-云水九境-青石御道玉泽微提.md',
+  'reports/青石玉泽对照-109-110.jpg',
 ].map((path) => ({ path, bytes: statSync(path).size }));
 
 const todo = readFileSync('AGENT_TODO.md', 'utf8');
