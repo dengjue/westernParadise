@@ -104,6 +104,8 @@ describe('合并网格的分区微染与表面编码', () => {
     expect(b).toBeGreaterThan(r);
     expect(g).toBeLessThan(0.9);
     expect(RING.contactShade.length).toBeGreaterThan(0);
+    for (const spot of RING.contactShade.slice(4))
+      expect(spot.strength).toBeGreaterThanOrEqual(0.27);
     const canopy = RING.detail.canopyShade;
     expect(canopy.strength).toBeGreaterThanOrEqual(0.4);
     expect(canopy.strength).toBeLessThanOrEqual(0.45);

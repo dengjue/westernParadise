@@ -144,9 +144,10 @@ export const RING = {
     { x: -239.6, z: 30, rx: 11, rz: 14, strength: 0.3 },
     { x: 14, z: 212, rx: 6, rz: 6, strength: 0.3 },
     { x: -226, z: -213, rx: 6, rz: 6, strength: 0.3 },
-    { x: 246, z: 167, rx: 3, rz: 3, strength: 0.24 },
-    { x: -246, z: 37, rx: 3, rz: 3, strength: 0.24 },
-    { x: 258, z: -252, rx: 3, rz: 3, strength: 0.24 },
+    // 三处园林灯座略沉一档，与脚下/檐下接地影保持同一层级。
+    { x: 246, z: 167, rx: 3, rz: 3, strength: 0.27 },
+    { x: -246, z: 37, rx: 3, rz: 3, strength: 0.27 },
+    { x: 258, z: -252, rx: 3, rz: 3, strength: 0.27 },
   ],
   // 扫描空段后的定点补景，逐项避让可走带；全部并入既有合并网格。
   journey: {
