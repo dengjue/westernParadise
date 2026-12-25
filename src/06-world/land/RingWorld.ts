@@ -189,8 +189,9 @@ export function ringMaterial(
           // 缝宽随地貌起伏；少量石格的角被磨掉，不再整片同样齐整。
           float seam=smoothstep(.466+gardenDapple*.012,.499,edge)*(1.-step(.9,grain)*.45);
           float bevel=smoothstep(.36,.452,edge)*(1.-seam);
-          diffuseColor.rgb*=1.-gardenKind*(.12*grain+seam*(.24+.22*gardenRain)+.24*gardenRain);
-          diffuseColor.rgb*=(1.+(grain-.5)*.1*gardenKind)*(1.+bevel*.05*gardenKind);
+          // 缝略压深、倒角略提亮：复用已有缝宽与噪声，增强近看石板的凿边层次。
+          diffuseColor.rgb*=1.-gardenKind*(.12*grain+seam*(.27+.22*gardenRain)+.24*gardenRain);
+          diffuseColor.rgb*=(1.+(grain-.5)*.1*gardenKind)*(1.+bevel*.075*gardenKind);
           // 少量石板刻回纹：按格哈希稀疏选取，内方框只在砖面中央出现。
           if(grain<.15){
             float frame=smoothstep(.27,.30,edge)*(1.-smoothstep(.37,.40,edge));

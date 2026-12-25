@@ -49,6 +49,8 @@ describe('片叶风动时的法线传递', () => {
     expect(shader.fragmentShader).toContain(
       'float seam=smoothstep(.466+gardenDapple*.012,.499,edge)',
     );
+    expect(shader.fragmentShader).toContain('seam*(.27+.22*gardenRain)');
+    expect(shader.fragmentShader).toContain('bevel*.075*gardenKind');
     expect(shader.fragmentShader).toContain(`gardenFine-.5)*.24)*${RING.detail.mottle.toFixed(3)}`);
     expect(RING.detail.mottle).toBeGreaterThan(0.4);
     expect(RING.detail.mottle).toBeLessThanOrEqual(0.55);
