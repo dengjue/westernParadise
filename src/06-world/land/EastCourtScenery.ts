@@ -41,14 +41,19 @@ function eastCourtGround(): MeshStandardMaterial {
         `#include <color_fragment>
          vec2 p = eastFloorXZ - vec2(${landmark.x.toFixed(1)}, ${landmark.z.toFixed(1)});
          float terrace = 1.0 - smoothstep(0.60, 1.0, length((p + vec2(14.0, 9.0)) / vec2(57.0, 47.0)));
+         // 西缘过渡裙边：内院苔石椭圆到外环接界之间原有一片深青平色，
+         // 用同一世界坐标苔斑缓推过去，不新增采样或材质变体。
+         float apron = 1.0 - smoothstep(0.55, 1.0,
+           length((eastFloorXZ - vec2(185.0, 75.0)) / vec2(90.0, 95.0)));
+         float groundCover = max(terrace, apron * 0.85);
          float broad = sin(p.x * 0.23 + cos(p.y * 0.21) * 1.6) * cos(p.y * 0.24 + p.x * 0.11);
          float detail = sin(p.x * 0.78 - p.y * 0.22) * sin(p.y * 0.67 + p.x * 0.19);
          float mossMask = smoothstep(-0.58, 0.70, broad + 0.27 * detail);
          float stoneLine = 1.0 - smoothstep(1.5, 6.5, abs(p.y + sin(p.x * 0.17) * 3.4));
          float stoneEnds = 1.0 - smoothstep(10.0, 27.0, abs(p.x));
-         diffuseColor.rgb = mix(diffuseColor.rgb, eastMoss, terrace * (0.17 + 0.62 * mossMask));
+         diffuseColor.rgb = mix(diffuseColor.rgb, eastMoss, groundCover * (0.17 + 0.62 * mossMask));
          diffuseColor.rgb = mix(diffuseColor.rgb, eastStone,
-           terrace * stoneLine * stoneEnds * (0.12 + 0.30 * smoothstep(0.04, 0.87, detail + broad * 0.34)));
+           groundCover * stoneLine * stoneEnds * (0.12 + 0.30 * smoothstep(0.04, 0.87, detail + broad * 0.34)));
          // 复用九境地表细纹强度，给东院林地补近看细颗粒，不增采样或程序变体。
          float floorGrit = sin(eastFloorXZ.x * 3.7 + eastFloorXZ.y * 2.9) *
            sin(eastFloorXZ.y * 4.3 - eastFloorXZ.x * 1.9);

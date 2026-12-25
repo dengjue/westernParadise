@@ -159,6 +159,8 @@ const artifacts = [
   'reports/松岭右松对照-105-106.jpg',
   '02-方案/107-云水九境-环线中段过渡走查.md',
   'reports/环线中段走查-107.jpg',
+  '02-方案/108-云水九境-东院西缘苔石过渡裙边.md',
+  'reports/东院西缘对照-107-108.jpg',
 ].map((path) => ({ path, bytes: statSync(path).size }));
 
 const todo = readFileSync('AGENT_TODO.md', 'utf8');
