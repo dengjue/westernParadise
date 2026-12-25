@@ -97,7 +97,7 @@ it('远岫按层渐变，山脚暖雾与山顶冷岭使用不同顶点色', () =
     if (bottom.some((value, axis) => Math.abs(value - top[axis]!) > 0.01)) graded++;
   }
   expect(graded).toBeGreaterThan(100);
-  expect(RING.detail.mountainVeil).toBeGreaterThan(0.5);
+  expect(RING.detail.mountainVeil).toBeGreaterThanOrEqual(0.66);
   expect(RING.detail.mountainVeil).toBeLessThan(0.75);
   mesh.geometry.dispose();
   material.dispose();
