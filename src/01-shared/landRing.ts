@@ -242,14 +242,14 @@ export const RING = {
     fineField: 0.17,
     wetStart: 0.58,
     dryEnd: 0.42,
-    wetBlend: 0.55,
-    dryBlend: 0.4,
+    wetBlend: 0.58,
+    dryBlend: 0.43,
     slopeStart: 0.25,
     slopeBlend: 1.4,
     slopeMax: 0.5,
     flowerField: 0.12,
     // 花田成片阈值：收窄高位窄带使杏坡与西园的花斑更连贯，近远共用。
-    flowerStart: 0.64,
+    flowerStart: 0.62,
   },
   /**
    * 分区微染：只改顶点色的 RGB 比例，不为每个分区新建材质。

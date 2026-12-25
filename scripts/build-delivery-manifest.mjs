@@ -197,6 +197,8 @@ const artifacts = [
   'reports/路缘灌丛对照-122-125.jpg',
   '02-方案/126-云水九境-高档地表图集与岩斑微增.md',
   'reports/地表图集对照-125-126.jpg',
+  '02-方案/127-云水九境-地表干湿色斑与花田连贯微提.md',
+  'reports/干湿花田对照-126-127.jpg',
 ].map((path) => ({ path, bytes: statSync(path).size }));
 
 const todo = readFileSync('AGENT_TODO.md', 'utf8');
