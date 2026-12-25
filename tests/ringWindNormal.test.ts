@@ -124,6 +124,8 @@ describe('片叶风动时的法线传递', () => {
     expect(shader.uniforms['groundAtlas']).toEqual({ value: atlas });
     expect(shader.fragmentShader.split('void main')[0]).toContain('uniform sampler2D groundAtlas');
     expect(shader.fragmentShader.match(/texture2D\(groundAtlas/g)).toHaveLength(1);
+    expect(RING.groundAtlas.strength).toBeGreaterThanOrEqual(0.48);
+    expect(RING.groundAtlas.strength).toBeLessThan(0.55);
     for (const material of [
       medium,
       ringMaterial({ value: 0 }, { value: 0 }, { atlas, low: true }),

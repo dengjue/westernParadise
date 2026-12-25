@@ -17,7 +17,7 @@ export const RING = {
   slopeRise: 7,
   slopeRadius: 106,
   // 四种单色起伏分别写入 RGBA，整张重复一次为 4 米；128 是每种纹样的实际边长。
-  groundAtlas: { size: 128, strength: 0.44, scale: 0.25, seed: 7321 },
+  groundAtlas: { size: 128, strength: 0.48, scale: 0.25, seed: 7321 },
   // 地表每 3 米采样，七区共约九万三角形；草叶另按近景格生成。
   terrainStep: 3,
   distantStep: 12,
@@ -236,7 +236,7 @@ export const RING = {
     shoreFade: 0.3,
     shoreWidth: 14,
     speckleRock: 0.006,
-    rockBlend: 0.42,
+    rockBlend: 0.46,
     // 生成期地貌色：两层值噪声定湿/干，坡度定裸岩，花田阈值定成片花海。
     wetField: 0.045,
     fineField: 0.17,
