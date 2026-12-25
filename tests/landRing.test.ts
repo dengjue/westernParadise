@@ -423,6 +423,12 @@ it('近景树冠簇形随世界坐标错相，树形面数不变', () => {
     throw new Error('未找到近景花簇顶点');
   };
   expect(Math.abs(topRise(a) - topRise(b))).toBeGreaterThan(0.01);
+  expect(RING.crownVariety.tilt).toBeGreaterThanOrEqual(0.2);
+  expect(RING.crownVariety.tilt).toBeLessThanOrEqual(0.24);
+  expect(RING.crownVariety.reach).toBeGreaterThanOrEqual(0.09);
+  expect(RING.crownVariety.reach).toBeLessThanOrEqual(0.12);
+  expect(RING.crownVariety.azimuth).toBeGreaterThanOrEqual(0.4);
+  expect(RING.crownVariety.azimuth).toBeLessThanOrEqual(0.45);
   a.geometry.dispose();
   b.geometry.dispose();
 });

@@ -33,7 +33,7 @@ export const RING = {
   // 苇丛世界坐标簇场：聚成疏密不一的苇荡，观水窗附近保持原密度。
   reedCluster: { primary: 0.11, cross: 0.047, threshold: -0.28 },
   // 近景树冠簇形错相：按世界坐标扰动主簇倾角/半径与侧簇方位，幅度克制。
-  crownVariety: { phase: 0.37, cross: 0.53, tilt: 0.18, reach: 0.08, azimuth: 0.35 },
+  crownVariety: { phase: 0.37, cross: 0.53, tilt: 0.2, reach: 0.09, azimuth: 0.4 },
   falls: {
     x: 246,
     z: -271,
