@@ -99,7 +99,7 @@ describe('合并网格的分区微染与表面编码', () => {
   it('檐下接触影保持冷青压暗且强度克制', () => {
     const [r, g, b] = RING.detail.contactTint;
     expect(r).toBeGreaterThan(0.6);
-    expect(r).toBeLessThan(0.8);
+    expect(r).toBeLessThanOrEqual(0.74);
     expect(g).toBeGreaterThan(r);
     expect(b).toBeGreaterThan(r);
     expect(g).toBeLessThan(0.9);

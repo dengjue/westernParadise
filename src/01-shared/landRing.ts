@@ -135,7 +135,7 @@ export const RING = {
   ],
   eastShore: { from: -104, to: 110, spacing: 8, setback: 9, seed: 7481 },
   // 访客脚下软影半径与强度：与檐下/冠影接地层级一致，飞行时自动移出地图。
-  footShade: { radius: 0.8, strength: 0.64 },
+  footShade: { radius: 0.8, strength: 0.68 },
   // 路缘灌丛与野花收敛：顶面提亮倍率由 spray 的 dim 统一收住，不改草格随机流。
   verge: { dim: 0.74, shrubScale: 0.92, borderScale: 0.82, sway: 0.14 },
   // 檐下与台基的椭圆暗部：中心、横纵半径、强度，烘进已有地形顶点色。
@@ -223,7 +223,7 @@ export const RING = {
       pine: [0.74, 0.88, 0.82],
     },
     // 檐下与台基椭圆接触影色调：略压深并保留冷青相，让建筑稳稳接地。
-    contactTint: [0.74, 0.82, 0.8],
+    contactTint: [0.72, 0.8, 0.78],
     // 水线两侧一米的湿岸接触影，柔和衔接岸与水。
     shoreLip: 0.17,
     shoreLipWidth: 1.8,
