@@ -61,9 +61,9 @@ export const RING = {
     // 水绢左右边缘的横波幅度（米，明暗按同相位小幅错开）。
     ribbonWave: { cross: 0.09, drop: 0.14, shade: 0.06 },
     // 水潭落水泡沫的微光幅度，配合世界坐标方位错向。
-    foamGlint: 0.08,
+    foamGlint: 0.09,
     // 共用崖石原语的世界坐标色斑幅度（生成期烘进顶点明暗）。
-    cragPatina: 0.07,
+    cragPatina: 0.08,
     trees: [
       [-14, -2, 12],
       [11, 1, 10],
@@ -137,7 +137,7 @@ export const RING = {
   // 访客脚下软影半径与强度：与檐下/冠影接地层级一致，飞行时自动移出地图。
   footShade: { radius: 0.8, strength: 0.68 },
   // 路缘灌丛与野花收敛：顶面提亮倍率由 spray 的 dim 统一收住，不改草格随机流。
-  verge: { dim: 0.74, shrubScale: 0.92, borderScale: 0.82, sway: 0.14 },
+  verge: { dim: 0.76, shrubScale: 0.92, borderScale: 0.82, sway: 0.14 },
   // 檐下与台基的椭圆暗部：中心、横纵半径、强度，烘进已有地形顶点色。
   contactShade: [
     { x: 0, z: 215, rx: 13, rz: 5, strength: 0.34 },
