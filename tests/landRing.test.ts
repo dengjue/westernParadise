@@ -233,7 +233,10 @@ it('远林树冠轮廓随世界坐标错相，远近树形面数不变', () => {
 
 it('路缘野花风姿错落且细景格生成确定性不变', () => {
   expect(RING.verge.sway).toBeGreaterThan(0);
+  expect(RING.verge.sway).toBeGreaterThanOrEqual(0.16);
   expect(RING.verge.sway).toBeLessThan(0.3);
+  expect(RING.falls.ribbonWave.cross).toBeGreaterThanOrEqual(0.1);
+  expect(RING.falls.ribbonWave.shade).toBeGreaterThanOrEqual(0.07);
   const build = () => {
     const root = new Group();
     const steps = createRingSteps(root, 37, false, { value: 0 });

@@ -59,7 +59,7 @@ export const RING = {
     cliffCount: 25,
     basinRadius: 10.6,
     // 水绢左右边缘的横波幅度（米，明暗按同相位小幅错开）。
-    ribbonWave: { cross: 0.09, drop: 0.17, shade: 0.06 },
+    ribbonWave: { cross: 0.1, drop: 0.17, shade: 0.07 },
     // 水潭落水泡沫的微光幅度，配合世界坐标方位错向。
     foamGlint: 0.09,
     // 共用崖石原语的世界坐标色斑幅度（生成期烘进顶点明暗）。
@@ -137,7 +137,7 @@ export const RING = {
   // 访客脚下软影半径与强度：与檐下/冠影接地层级一致，飞行时自动移出地图。
   footShade: { radius: 0.8, strength: 0.68 },
   // 路缘灌丛与野花收敛：顶面提亮倍率由 spray 的 dim 统一收住，不改草格随机流。
-  verge: { dim: 0.76, shrubScale: 0.94, borderScale: 0.84, sway: 0.14 },
+  verge: { dim: 0.76, shrubScale: 0.94, borderScale: 0.84, sway: 0.16 },
   // 檐下与台基的椭圆暗部：中心、横纵半径、强度，烘进已有地形顶点色。
   contactShade: [
     { x: 0, z: 215, rx: 13, rz: 5, strength: 0.34 },
@@ -188,7 +188,7 @@ export const RING = {
   },
   // 原有庭树叶脉贴图的 RGB 继续用于叶面，空闲 Alpha 上半画簇花，下段画竹枝。
   // 近林笔刷墨色覆盖：生成阈值与片元 discard 共用，略提一档让花叶更饱满。
-  brush: { size: 256, height: 384, seed: 915, coverage: 0.2, wind: 0.115 },
+  brush: { size: 256, height: 384, seed: 915, coverage: 0.2, wind: 0.125 },
   /** 世界坐标程序化细节强度；低档由编译期开关关掉高频部分。 */
   detail: {
     tintVariance: 0.095,
