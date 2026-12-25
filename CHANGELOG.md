@@ -5,6 +5,11 @@
 
 ## [Unreleased]
 
+### 云水九境 · 116 号近林簇叶横向柔光 · 2026-12-25
+
+- 在 `ringMaterial()` 的 `RING_BRUSH` 分支复用簇叶 U 向插值 `gardenMottle`，乘一项 `(1.+(gardenMottle-.5)*.10)` 横向低对比渐变；与 115 号纵向起伏协同，不新增采样、varying、纹理或批次。
+- `npm run verify` 55 文件 / 386 项、五组 45 张离线实拍与预算门禁全通过；单文件 1,572,351 字节（低于 1.5 MiB 硬上限 513 字节）。[116 号方案](02-方案/116-云水九境-近林簇叶横向柔光.md)。
+
 ### 云水九境 · 115 号冠层斑驳与水岸接触影微提 · 2026-12-25
 
 - `RING.detail.canopyMottle` 0.30 → 0.36、`shoreLip` 0.14 → 0.17；首次实拍发现 `canopyMottle` 原只接在 `canopy` 编码，九境近林走 `RING_BRUSH` 的 `spray` 分支，故把同一强度以 0.5 倍复用进该分支的 `gardenFine` 插值，不新增采样或 varying。

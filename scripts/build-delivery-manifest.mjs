@@ -175,6 +175,8 @@ const artifacts = [
   'reports/九境总览-113.jpg',
   '02-方案/115-云水九境-冠层斑驳与水岸接触影微提.md',
   'reports/冠层水岸对照-113-115.jpg',
+  '02-方案/116-云水九境-近林簇叶横向柔光.md',
+  'reports/簇叶横向柔光对照-115-116.jpg',
 ].map((path) => ({ path, bytes: statSync(path).size }));
 
 const todo = readFileSync('AGENT_TODO.md', 'utf8');

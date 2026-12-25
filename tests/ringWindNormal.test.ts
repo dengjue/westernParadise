@@ -165,7 +165,7 @@ describe('片叶风动时的法线传递', () => {
     expect(shader.fragmentShader).toContain('#ifdef RING_BRUSH');
     expect(shader.fragmentShader).toContain(`if(ink<${RING.brush.coverage}) discard;`);
     expect(shader.fragmentShader).toContain(
-      `(.4+ink*1.16)*(1.+(gardenFine-.5)*${(RING.detail.canopyMottle * 0.5).toFixed(3)}*2.)`,
+      `(.4+ink*1.16)*(1.+(gardenFine-.5)*${(RING.detail.canopyMottle * 0.5).toFixed(3)}*2.)*(1.+(gardenMottle-.5)*.10)`,
     );
     expect(shader.fragmentShader.match(/texture2D\(groveMask/g)).toHaveLength(1);
     material.dispose();
