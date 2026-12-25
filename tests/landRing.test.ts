@@ -462,6 +462,8 @@ it('芦汀苇丛聚簇收敛面数，观水窗附近保持留白', () => {
   expect(blade).toBeGreaterThan(1200);
   expect(blade).toBeLessThan(2100);
   expect(inWindow).toBeLessThan(150);
+  expect(RING.reedCluster.threshold).toBeGreaterThanOrEqual(-0.25);
+  expect(RING.reedCluster.threshold).toBeLessThanOrEqual(-0.2);
   root.traverse((node) => {
     if (node instanceof Mesh) {
       node.geometry.dispose();
