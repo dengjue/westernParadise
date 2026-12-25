@@ -429,6 +429,8 @@ it('近景树冠簇形随世界坐标错相，树形面数不变', () => {
   expect(RING.crownVariety.reach).toBeLessThanOrEqual(0.12);
   expect(RING.crownVariety.azimuth).toBeGreaterThanOrEqual(0.4);
   expect(RING.crownVariety.azimuth).toBeLessThanOrEqual(0.45);
+  expect(RING.detail.tintVariance).toBeGreaterThanOrEqual(0.095);
+  expect(RING.detail.tintVariance).toBeLessThan(0.12);
   a.geometry.dispose();
   b.geometry.dispose();
 });

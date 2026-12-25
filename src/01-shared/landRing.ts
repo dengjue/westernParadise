@@ -137,7 +137,7 @@ export const RING = {
   // 访客脚下软影半径与强度：与檐下/冠影接地层级一致，飞行时自动移出地图。
   footShade: { radius: 0.8, strength: 0.68 },
   // 路缘灌丛与野花收敛：顶面提亮倍率由 spray 的 dim 统一收住，不改草格随机流。
-  verge: { dim: 0.76, shrubScale: 0.92, borderScale: 0.82, sway: 0.14 },
+  verge: { dim: 0.76, shrubScale: 0.94, borderScale: 0.84, sway: 0.14 },
   // 檐下与台基的椭圆暗部：中心、横纵半径、强度，烘进已有地形顶点色。
   contactShade: [
     { x: 0, z: 215, rx: 13, rz: 5, strength: 0.34 },
@@ -191,7 +191,7 @@ export const RING = {
   brush: { size: 256, height: 384, seed: 915, coverage: 0.2, wind: 0.115 },
   /** 世界坐标程序化细节强度；低档由编译期开关关掉高频部分。 */
   detail: {
-    tintVariance: 0.085,
+    tintVariance: 0.095,
     // 地表世界坐标斑驳强度：复用顶点插值，仅影响中/高/极高档，避免草坡过平。
     mottle: 0.55,
     // 中档无地表图集时的程序化细纹强度（高档走图集，低档关闭，东院林地共用）。

@@ -193,6 +193,8 @@ const artifacts = [
   'reports/环线中段复走查-123.jpg',
   '02-方案/124-云水九境-122版三时段交叉复核.md',
   'reports/三时段交叉复核-124.jpg',
+  '02-方案/125-云水九境-路缘灌丛与地表色差微提.md',
+  'reports/路缘灌丛对照-122-125.jpg',
 ].map((path) => ({ path, bytes: statSync(path).size }));
 
 const todo = readFileSync('AGENT_TODO.md', 'utf8');
