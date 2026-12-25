@@ -218,9 +218,10 @@ export const LAND_WORLD = Object.freeze({
       },
       scenery: {
         // 植物与礁石在原水域内，避开桥身；林脊根部在东边界外，仅作背景。
+        // 三株池树：近桥一株挪至对岸并略收冠幅，让桥上望东岸时树冠完整入画、浅色圆石不被近干遮住。
         trees: [
           { x: 273, z: 2, height: 15, spread: 6.7 },
-          { x: 269, z: 38, height: 12, spread: 5.4 },
+          { x: 280, z: 22, height: 10.5, spread: 4.8 },
           { x: 230, z: 2, height: 13, spread: 5.6 },
         ],
         shoreAngles: [0.22, 0.73, 1.08, 2.03, 2.52, 3.14, 3.69, 4.18, 5.22, 5.77, 6.05],
