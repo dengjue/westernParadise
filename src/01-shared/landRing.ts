@@ -231,8 +231,8 @@ export const RING = {
     borderBand: { width: 20, strength: 0.62, noise: 0.05, jitter: 8 },
     // 山腰两道雾带的顶点色混合权重，适配三层远岫减面后的柔和山肩。
     mountainVeil: 0.68,
-    mountainLowBand: 14,
-    mountainHighBand: 46,
+    mountainLowBand: 16,
+    mountainHighBand: 48,
     shoreFade: 0.33,
     shoreWidth: 15,
     speckleRock: 0.008,
@@ -286,7 +286,7 @@ export const RING = {
       [1, 0, 1.15],
     ],
     // 远岫山簇中心的方位/半径抖动，打破等角与方形边界的重复节奏。
-    horizonJitter: { angle: 0.44, radius: 14 },
+    horizonJitter: { angle: 0.46, radius: 15 },
     // 山肩第三路折皱谐波，适配 7–10 边的远岫采样而不走样。
     shoulderHarmonic: 4,
     // 三重山岚向远处逐级减面。最外层只见雾中轮廓。

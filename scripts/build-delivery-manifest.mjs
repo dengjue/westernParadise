@@ -211,6 +211,8 @@ const artifacts = [
   'reports/岸缘细斑对照-131-132.jpg',
   '02-方案/133-云水九境-东池宝树冠顶入画收敛.md',
   'reports/东池宝树对照-132-133.jpg',
+  '02-方案/134-云水九境-远岫雾带与错峰微调.md',
+  'reports/远岫错峰对照-133-134.jpg',
 ].map((path) => ({ path, bytes: statSync(path).size }));
 
 const todo = readFileSync('AGENT_TODO.md', 'utf8');
