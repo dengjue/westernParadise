@@ -557,6 +557,23 @@ it('中心南缘的过渡带让近界顶点偏向暖石，远处保持草色', (
   mesh.geometry.dispose();
 });
 
+it('松岭三松留在岭内，右翼松与观景亭右檐横向错开', () => {
+  const pines = RING.overlook.pines;
+  expect(pines).toHaveLength(3);
+  for (const [dx, dz, h] of pines) {
+    expect(Math.abs(dx)).toBeLessThan(30);
+    expect(dz).toBeGreaterThanOrEqual(0);
+    expect(h).toBeGreaterThanOrEqual(8);
+    expect(h).toBeLessThanOrEqual(16);
+  }
+  // 按望阙视线 yaw=52° 投影右翼松的横向位置，留出亭檐右缘的轮廓间隙。
+  const yaw = (52 * Math.PI) / 180;
+  const [dx, dz] = pines[1]!;
+  const lateral = -Math.cos(yaw) * dx! + Math.sin(yaw) * dz!;
+  expect(lateral).toBeGreaterThan(16.5);
+  expect(lateral).toBeLessThan(24);
+});
+
 it('九境落点可步行，三轮驻留切换后草叶全部释放，远近轮廓互斥', () => {
   const root = new Group();
   const build = createRingSteps(root, 42, true, { value: 0 });
