@@ -359,6 +359,11 @@ it('月洞至松岭与竹径中段的过渡点密度达标，补景仍避开可�
   expect(slopeRock).toBeDefined();
   expect(Math.hypot(-228 + 240, -102 + 89.5)).toBeGreaterThanOrEqual(16);
   expect(landTerrainHeight(-228, -102)).toBeGreaterThan(2);
+  // 杏坡路缘近石也落在上坡草面而非粉石路同高平面上。
+  const apricotRock = RING.journey.rocks.find(([x, z]) => x === -252 && z === 126);
+  expect(apricotRock).toBeDefined();
+  expect(landTerrainHeight(-252, 126)).toBeGreaterThan(1.5);
+  expect(ringDistance(-252, 126)).toBeGreaterThan(RING.width + 2);
   expect(density(-240, -47)).toBeGreaterThanOrEqual(30);
   expect(density(-240, -59)).toBeGreaterThanOrEqual(30);
   expect(density(-240, -71)).toBeGreaterThanOrEqual(30);
