@@ -63,7 +63,7 @@ describe('阶段 4 · 东侧水院独立 cell payload', () => {
     };
     scenic.ground.onBeforeCompile(shader as never, {} as WebGLRenderer);
     expect(shader.fragmentShader).toContain('float apron = 1.0 - smoothstep(0.55, 1.0');
-    expect(shader.fragmentShader).toContain('float groundCover = max(terrace, apron * 0.85)');
+    expect(shader.fragmentShader).toContain('float groundCover = max(terrace, apron * 0.95)');
     expect(shader.fragmentShader).toContain('float floorGrit =');
     expect(shader.fragmentShader).toContain(`floorGrit * ${RING.detail.mediumGrain.toFixed(3)}`);
     expect(scenic.ground.customProgramCacheKey()).toBe('east-court-forest-floor-v1');
