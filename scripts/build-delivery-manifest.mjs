@@ -238,6 +238,8 @@ const artifacts = [
   '02-方案/148-云水九境-器物折皱与饰面微提.md',
   '02-方案/149-云水九境-叠泉水绢横波与崖石色斑微提.md',
   'reports/叠泉水绢崖石对照-148-149.jpg',
+  '02-方案/150-云水九境-近林笔刷覆盖与冠层水岸微提.md',
+  'reports/近林笔刷对照-149-150.jpg',
 ].map((path) => ({ path, bytes: statSync(path).size }));
 
 const todo = readFileSync('AGENT_TODO.md', 'utf8');

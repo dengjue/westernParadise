@@ -76,9 +76,9 @@ describe('片叶风动时的法线传递', () => {
     expect(shader.fragmentShader).toContain(`grain*${RING.detail.mediumGrain.toFixed(3)}`);
     expect(RING.detail.mediumGrain).toBeGreaterThan(0.045);
     expect(RING.detail.mediumGrain).toBeLessThanOrEqual(0.055);
-    expect(RING.detail.canopyMottle).toBeGreaterThan(0.3);
+    expect(RING.detail.canopyMottle).toBeGreaterThanOrEqual(0.38);
     expect(RING.detail.canopyMottle).toBeLessThanOrEqual(0.4);
-    expect(RING.detail.shoreLip).toBeGreaterThan(0.14);
+    expect(RING.detail.shoreLip).toBeGreaterThanOrEqual(0.18);
     expect(RING.detail.shoreLip).toBeLessThanOrEqual(0.2);
     expect(RING.brush.wind).toBeGreaterThanOrEqual(0.125);
     expect(RING.brush.wind).toBeLessThan(0.15);
@@ -149,7 +149,7 @@ describe('片叶风动时的法线传递', () => {
       getImageData: () => ({ data: pixels }),
       putImageData() {},
     } as unknown as CanvasRenderingContext2D);
-    expect(coverage).toBeGreaterThanOrEqual(0.19);
+    expect(coverage).toBeGreaterThanOrEqual(0.21);
     expect(coverage).toBeLessThanOrEqual(0.22);
     const threshold = 255 * (1 - coverage);
     const mask = pixels.filter((_, i) => i % 4 === 3);

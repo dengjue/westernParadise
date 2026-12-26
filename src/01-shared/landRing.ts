@@ -190,7 +190,7 @@ export const RING = {
   },
   // 原有庭树叶脉贴图的 RGB 继续用于叶面，空闲 Alpha 上半画簇花，下段画竹枝。
   // 近林笔刷墨色覆盖：生成阈值与片元 discard 共用，略提一档让花叶更饱满。
-  brush: { size: 256, height: 384, seed: 915, coverage: 0.2, wind: 0.125 },
+  brush: { size: 256, height: 384, seed: 915, coverage: 0.21, wind: 0.125 },
   /** 世界坐标程序化细节强度；低档由编译期开关关掉高频部分。 */
   detail: {
     tintVariance: 0.095,
@@ -211,7 +211,7 @@ export const RING = {
     // 花廊格扇木条的世界坐标漆光幅度（生成期烘进顶点明暗）。
     latticeGlaze: 0.09,
     // 冠层明暗起伏：复用 gardenFine 顶点插值，让花簇与竹梢内侧更有层次。
-    canopyMottle: 0.36,
+    canopyMottle: 0.38,
     // 冠影与檐下暗部半径的世界坐标起伏幅度，打散规整椭圆边缘。
     shadeWobble: 0.15,
     // 贴地落瓣的短轴比例，配合随机方位角避免一片同向菱形。
@@ -227,7 +227,7 @@ export const RING = {
     // 檐下与台基椭圆接触影色调：略压深并保留冷青相，让建筑稳稳接地。
     contactTint: [0.72, 0.8, 0.78],
     // 水线两侧一米的湿岸接触影，柔和衔接岸与水。
-    shoreLip: 0.17,
+    shoreLip: 0.18,
     shoreLipWidth: 1.8,
     // 中心区与外环地形接界的暖石过渡带：宽幅、强度、起伏频率与错边幅度。
     borderBand: { width: 20, strength: 0.62, noise: 0.05, jitter: 8 },
