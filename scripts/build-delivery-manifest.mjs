@@ -222,6 +222,8 @@ const artifacts = [
   'reports/水面宽幅对照-137-139.jpg',
   '02-方案/140-云水九境-三时段与中段回归复核.md',
   'reports/三时段与中段复核-140.jpg',
+  '02-方案/141-云水九境-坡面裸岩与干湿分色微提.md',
+  'reports/坡面干湿对照-139-141.jpg',
 ].map((path) => ({ path, bytes: statSync(path).size }));
 
 const todo = readFileSync('AGENT_TODO.md', 'utf8');

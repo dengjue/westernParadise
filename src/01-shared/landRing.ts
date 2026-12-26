@@ -241,12 +241,12 @@ export const RING = {
     // 生成期地貌色：两层值噪声定湿/干，坡度定裸岩，花田阈值定成片花海。
     wetField: 0.045,
     fineField: 0.17,
-    wetStart: 0.58,
-    dryEnd: 0.42,
+    wetStart: 0.56,
+    dryEnd: 0.44,
     wetBlend: 0.58,
     dryBlend: 0.43,
-    slopeStart: 0.25,
-    slopeBlend: 1.4,
+    slopeStart: 0.22,
+    slopeBlend: 1.5,
     slopeMax: 0.5,
     flowerField: 0.12,
     // 花田成片阈值：收窄高位窄带使杏坡与西园的花斑更连贯，近远共用。

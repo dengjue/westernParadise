@@ -449,6 +449,10 @@ it('近景树冠簇形随世界坐标错相，树形面数不变', () => {
   expect(RING.detail.mountainHighBand).toBeGreaterThanOrEqual(48);
   expect(RING.landscape.horizonJitter.angle).toBeGreaterThanOrEqual(0.46);
   expect(RING.landscape.horizonJitter.radius).toBeGreaterThanOrEqual(15);
+  expect(RING.detail.slopeStart).toBeLessThanOrEqual(0.22);
+  expect(RING.detail.slopeBlend).toBeGreaterThanOrEqual(1.5);
+  expect(RING.detail.wetStart).toBeLessThanOrEqual(0.56);
+  expect(RING.detail.dryEnd).toBeGreaterThanOrEqual(0.44);
   a.geometry.dispose();
   b.geometry.dispose();
 });
