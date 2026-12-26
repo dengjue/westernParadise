@@ -426,11 +426,11 @@ it('近景树冠簇形随世界坐标错相，树形面数不变', () => {
     throw new Error('未找到近景花簇顶点');
   };
   expect(Math.abs(topRise(a) - topRise(b))).toBeGreaterThan(0.01);
-  expect(RING.crownVariety.tilt).toBeGreaterThanOrEqual(0.2);
+  expect(RING.crownVariety.tilt).toBeGreaterThanOrEqual(0.22);
   expect(RING.crownVariety.tilt).toBeLessThanOrEqual(0.24);
-  expect(RING.crownVariety.reach).toBeGreaterThanOrEqual(0.09);
+  expect(RING.crownVariety.reach).toBeGreaterThanOrEqual(0.1);
   expect(RING.crownVariety.reach).toBeLessThanOrEqual(0.12);
-  expect(RING.crownVariety.azimuth).toBeGreaterThanOrEqual(0.4);
+  expect(RING.crownVariety.azimuth).toBeGreaterThanOrEqual(0.43);
   expect(RING.crownVariety.azimuth).toBeLessThanOrEqual(0.45);
   expect(RING.detail.tintVariance).toBeGreaterThanOrEqual(0.095);
   expect(RING.detail.tintVariance).toBeLessThan(0.12);
@@ -455,8 +455,8 @@ it('近景树冠簇形随世界坐标错相，树形面数不变', () => {
     expect(rise).toBeLessThanOrEqual(12);
   }
   expect(RING.falls.trees[1]![0]).toBeGreaterThanOrEqual(14);
-  expect(RING.landscape.horizonJitter.angle).toBeGreaterThanOrEqual(0.46);
-  expect(RING.landscape.horizonJitter.radius).toBeGreaterThanOrEqual(15);
+  expect(RING.landscape.horizonJitter.angle).toBeGreaterThanOrEqual(0.48);
+  expect(RING.landscape.horizonJitter.radius).toBeGreaterThanOrEqual(16);
   expect(RING.detail.slopeStart).toBeLessThanOrEqual(0.22);
   expect(RING.detail.slopeBlend).toBeGreaterThanOrEqual(1.5);
   expect(RING.detail.wetStart).toBeLessThanOrEqual(0.56);

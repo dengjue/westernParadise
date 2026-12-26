@@ -33,7 +33,7 @@ export const RING = {
   // 苇丛世界坐标簇场：聚成疏密不一的苇荡，观水窗附近保持原密度。
   reedCluster: { primary: 0.11, cross: 0.047, threshold: -0.25 },
   // 近景树冠簇形错相：按世界坐标扰动主簇倾角/半径与侧簇方位，幅度克制。
-  crownVariety: { phase: 0.37, cross: 0.53, tilt: 0.2, reach: 0.09, azimuth: 0.4 },
+  crownVariety: { phase: 0.37, cross: 0.53, tilt: 0.22, reach: 0.1, azimuth: 0.43 },
   falls: {
     x: 246,
     z: -271,
@@ -288,7 +288,7 @@ export const RING = {
       [1, 0, 1.15],
     ],
     // 远岫山簇中心的方位/半径抖动，打破等角与方形边界的重复节奏。
-    horizonJitter: { angle: 0.46, radius: 15 },
+    horizonJitter: { angle: 0.48, radius: 16 },
     // 山肩第三路折皱谐波，适配 7–10 边的远岫采样而不走样。
     shoulderHarmonic: 4,
     // 三重山岚向远处逐级减面。最外层只见雾中轮廓。
