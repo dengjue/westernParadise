@@ -112,6 +112,13 @@ describe('阶段 4 · 东侧水院独立 cell payload', () => {
     expect(Math.hypot(first.x - 126, first.z - 57.5)).toBeGreaterThanOrEqual(25);
     expect(first.x - planting.bedWidth / 2).toBeGreaterThanOrEqual(120);
     expect(first.x + planting.bedWidth / 2).toBeLessThanOrEqual(168);
+    // 第四处花台东移退远，与苍林→芦汀中点机位 [246, 105] 保持 ≥50m，兼容 24/48m cell 归属。
+    const fourth = planting.beds[3]!;
+    expect(Math.hypot(fourth.x - 246, fourth.z - 105)).toBeGreaterThanOrEqual(50);
+    expect(fourth.x - planting.bedWidth / 2).toBeGreaterThanOrEqual(288);
+    expect(fourth.x + planting.bedWidth / 2).toBeLessThanOrEqual(312);
+    expect(fourth.z - planting.bedDepth / 2).toBeGreaterThanOrEqual(96);
+    expect(fourth.z + planting.bedDepth / 2).toBeLessThanOrEqual(120);
   });
 
   it('三株池树留在池内且避让步桥，冠幅高度保持克制', () => {
