@@ -240,6 +240,8 @@ const artifacts = [
   'reports/叠泉水绢崖石对照-148-149.jpg',
   '02-方案/150-云水九境-近林笔刷覆盖与冠层水岸微提.md',
   'reports/近林笔刷对照-149-150.jpg',
+  '02-方案/151-云水九境-中心外环暖石过渡带收口.md',
+  'reports/中心外环过渡对照-147-151.jpg',
 ].map((path) => ({ path, bytes: statSync(path).size }));
 
 const todo = readFileSync('AGENT_TODO.md', 'utf8');

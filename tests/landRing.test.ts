@@ -575,10 +575,11 @@ it('石涧潭面与流水共用表面编码，地标合并网格面数不增', (
 
 it('中心南缘的过渡带让近界顶点偏向暖石，远处保持草色', () => {
   const band = RING.detail.borderBand;
-  expect(band.width).toBeGreaterThan(0);
+  expect(band.width).toBeGreaterThanOrEqual(22);
   expect(band.width).toBeLessThanOrEqual(22);
-  expect(band.strength).toBeGreaterThan(0);
+  expect(band.strength).toBeGreaterThanOrEqual(0.65);
   expect(band.strength).toBeLessThanOrEqual(0.65);
+  expect(band.jitter).toBeGreaterThanOrEqual(9);
   const region = LAND_WORLD.regions.find((item) => item.id === 'south-forecourt')!;
   const batch = landscape(region, resolveLandRegionSeed(37, 'south-forecourt')!);
   const mesh = batch.mesh(new MeshBasicMaterial({ vertexColors: true }), 'band');
