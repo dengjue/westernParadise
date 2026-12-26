@@ -90,8 +90,8 @@ describe('合并网格的分区微染与表面编码', () => {
     for (let i = 8; i < 15; i++)
       maxFoldDiff = Math.max(maxFoldDiff, Math.abs(pa.getY(i) - pb.getY(i)));
     expect(maxFoldDiff).toBeGreaterThan(0.005);
-    expect(RING.detail.discFold.amplitude).toBeGreaterThanOrEqual(0.46);
-    expect(RING.detail.discFold.cross).toBeGreaterThanOrEqual(0.44);
+    expect(RING.detail.discFold.amplitude).toBeGreaterThanOrEqual(0.5);
+    expect(RING.detail.discFold.cross).toBeGreaterThanOrEqual(0.48);
     a.dispose();
     b.dispose();
   });

@@ -235,6 +235,7 @@ const artifacts = [
   'reports/东院裙边扩幅对照-142-146.jpg',
   '02-方案/147-云水九境-三时段与中段复核.md',
   'reports/三时段与中段复核-147.jpg',
+  '02-方案/148-云水九境-器物折皱与饰面微提.md',
 ].map((path) => ({ path, bytes: statSync(path).size }));
 
 const todo = readFileSync('AGENT_TODO.md', 'utf8');

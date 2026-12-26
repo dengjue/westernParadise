@@ -199,17 +199,17 @@ export const RING = {
     // 中档无地表图集时的程序化细纹强度（高档走图集，低档关闭，东院林地共用）。
     mediumGrain: 0.05,
     // 中心白石水平台面的细颗粒幅度（苔斑固定为低对比，避免压暗金顶焦点）。
-    stoneGrain: 0.036,
+    stoneGrain: 0.04,
     // 细水丝的低频涌动幅度（低档由 RING_LOW 关掉，东池水面共用）。
     waterSwell: 0.35,
     // 树皮纵纹强度（低档由 RING_LOW 关掉，波纹疏密沿世界坐标变化）。
     barkGrain: 0.22,
     // 门楼与花廊瓦垄的釉色明暗幅度（生成期烘进顶点色）。
-    roofTileGlaze: 0.08,
+    roofTileGlaze: 0.09,
     // 灯顶与潭沫圆盘的折皱幅度及 Z 向相位，避免一排圆盘同褶。
-    discFold: { amplitude: 0.46, cross: 0.44 },
+    discFold: { amplitude: 0.5, cross: 0.48 },
     // 花廊格扇木条的世界坐标漆光幅度（生成期烘进顶点明暗）。
-    latticeGlaze: 0.08,
+    latticeGlaze: 0.09,
     // 冠层明暗起伏：复用 gardenFine 顶点插值，让花簇与竹梢内侧更有层次。
     canopyMottle: 0.36,
     // 冠影与檐下暗部半径的世界坐标起伏幅度，打散规整椭圆边缘。
