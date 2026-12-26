@@ -523,7 +523,7 @@ it('贴地落瓣朝向错落，仍留在原有合并细景格内', () => {
   }
   expect(leaves).toBeGreaterThan(10);
   expect(angles.size).toBeGreaterThan(10);
-  expect(RING.detail.fallenAspect).toBeGreaterThanOrEqual(0.76);
+  expect(RING.detail.fallenAspect).toBeGreaterThanOrEqual(0.8);
   expect(RING.detail.fallenAspect).toBeLessThan(1);
   root.traverse((node) => {
     if (node instanceof Mesh) {

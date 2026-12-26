@@ -138,7 +138,7 @@ export const RING = {
   // 访客脚下软影半径与强度：与檐下/冠影接地层级一致，飞行时自动移出地图。
   footShade: { radius: 0.8, strength: 0.68 },
   // 路缘灌丛与野花收敛：顶面提亮倍率由 spray 的 dim 统一收住，不改草格随机流。
-  verge: { dim: 0.8, shrubScale: 0.94, borderScale: 0.84, sway: 0.16 },
+  verge: { dim: 0.82, shrubScale: 0.96, borderScale: 0.86, sway: 0.16 },
   // 檐下与台基的椭圆暗部：中心、横纵半径、强度，烘进已有地形顶点色。
   contactShade: [
     { x: 0, z: 215, rx: 13, rz: 5, strength: 0.34 },
@@ -216,7 +216,7 @@ export const RING = {
     // 冠影与檐下暗部半径的世界坐标起伏幅度，打散规整椭圆边缘。
     shadeWobble: 0.15,
     // 贴地落瓣的短轴比例，配合随机方位角避免一片同向菱形。
-    fallenAspect: 0.76,
+    fallenAspect: 0.8,
     // 树冠投影烘进地形顶点色：半径按树高取，杏花偏冷紫、松偏青。
     canopyShade: {
       // 冠影接地强度：与檐下接触影同一层级，边缘由 shadeWobble 打散。
