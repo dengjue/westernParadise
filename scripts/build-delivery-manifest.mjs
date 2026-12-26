@@ -254,6 +254,8 @@ const artifacts = [
   'reports/月洞北途近石对照-155-156.jpg',
   '02-方案/157-云水九境-近地细纹与山岚岸色微提.md',
   'reports/近地细纹山岚对照-156-157.jpg',
+  '02-方案/158-云水九境-157版三时段与中段复核.md',
+  'reports/三时段与中段复核-158.jpg',
 ].map((path) => ({ path, bytes: statSync(path).size }));
 
 const todo = readFileSync('AGENT_TODO.md', 'utf8');
