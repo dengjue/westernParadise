@@ -355,6 +355,10 @@ it('月洞至松岭与竹径中段的过渡点密度达标，补景仍避开可�
     return count;
   };
   // 四处原本低于 30 的过渡采样点由移位补景补齐，不新增任何几何。
+  const slopeRock = RING.journey.rocks.find(([x, z]) => x === -228 && z === -102);
+  expect(slopeRock).toBeDefined();
+  expect(Math.hypot(-228 + 240, -102 + 89.5)).toBeGreaterThanOrEqual(16);
+  expect(landTerrainHeight(-228, -102)).toBeGreaterThan(2);
   expect(density(-240, -47)).toBeGreaterThanOrEqual(30);
   expect(density(-240, -59)).toBeGreaterThanOrEqual(30);
   expect(density(-240, -71)).toBeGreaterThanOrEqual(30);
