@@ -214,6 +214,7 @@ const artifacts = [
   '02-方案/134-云水九境-远岫雾带与错峰微调.md',
   'reports/远岫错峰对照-133-134.jpg',
   '02-方案/135-云水九境-灯座接地影微加深.md',
+  '02-方案/136-云水九境-树皮与白石细纹再提半档.md',
 ].map((path) => ({ path, bytes: statSync(path).size }));
 
 const todo = readFileSync('AGENT_TODO.md', 'utf8');
