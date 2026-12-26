@@ -216,6 +216,8 @@ const artifacts = [
   '02-方案/135-云水九境-灯座接地影微加深.md',
   '02-方案/136-云水九境-树皮与白石细纹再提半档.md',
   '02-方案/137-云水九境-路缘明度与格扇漆光微提.md',
+  '02-方案/138-云水九境-137版驻留与总览复核.md',
+  'reports/九境总览-137.jpg',
 ].map((path) => ({ path, bytes: statSync(path).size }));
 
 const todo = readFileSync('AGENT_TODO.md', 'utf8');
