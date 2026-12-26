@@ -61,7 +61,7 @@ export const RING = {
     // 水绢左右边缘的横波幅度（米，明暗按同相位小幅错开）。
     ribbonWave: { cross: 0.1, drop: 0.17, shade: 0.07 },
     // 水潭落水泡沫的微光幅度，配合世界坐标方位错向。
-    foamGlint: 0.09,
+    foamGlint: 0.1,
     // 共用崖石原语的世界坐标色斑幅度（生成期烘进顶点明暗）。
     cragPatina: 0.08,
     trees: [
@@ -200,7 +200,7 @@ export const RING = {
     // 中心白石水平台面的细颗粒幅度（苔斑固定为低对比，避免压暗金顶焦点）。
     stoneGrain: 0.036,
     // 细水丝的低频涌动幅度（低档由 RING_LOW 关掉，东池水面共用）。
-    waterSwell: 0.32,
+    waterSwell: 0.35,
     // 树皮纵纹强度（低档由 RING_LOW 关掉，波纹疏密沿世界坐标变化）。
     barkGrain: 0.22,
     // 门楼与花廊瓦垄的釉色明暗幅度（生成期烘进顶点色）。

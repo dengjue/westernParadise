@@ -545,7 +545,7 @@ it('石涧水绢左右边缘带横波，流瀑网格面数不变', () => {
     foamAngles.add(Math.atan2(pos.getZ(b) - pos.getZ(a), pos.getX(b) - pos.getX(a)).toFixed(1));
   }
   expect(foamAngles.size).toBeGreaterThan(20);
-  expect(RING.falls.foamGlint).toBeGreaterThanOrEqual(0.08);
+  expect(RING.falls.foamGlint).toBeGreaterThanOrEqual(0.1);
   expect(RING.falls.foamGlint).toBeLessThan(0.2);
   expect(RING.falls.cragPatina).toBeGreaterThanOrEqual(0.07);
   expect(RING.falls.cragPatina).toBeLessThan(0.15);
