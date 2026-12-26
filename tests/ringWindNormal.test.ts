@@ -74,7 +74,7 @@ describe('片叶风动时的法线传递', () => {
     expect(shader.fragmentShader).toContain('#if !defined(RING_ATLAS) && !defined(RING_LOW)');
     expect(shader.fragmentShader).toContain('float grain=sin(gardenXZ.x*9.7');
     expect(shader.fragmentShader).toContain(`grain*${RING.detail.mediumGrain.toFixed(3)}`);
-    expect(RING.detail.mediumGrain).toBeGreaterThan(0.045);
+    expect(RING.detail.mediumGrain).toBeGreaterThanOrEqual(0.055);
     expect(RING.detail.mediumGrain).toBeLessThanOrEqual(0.055);
     expect(RING.detail.canopyMottle).toBeGreaterThanOrEqual(0.38);
     expect(RING.detail.canopyMottle).toBeLessThanOrEqual(0.4);

@@ -97,7 +97,7 @@ it('远岫按层渐变，山脚暖雾与山顶冷岭使用不同顶点色', () =
     if (bottom.some((value, axis) => Math.abs(value - top[axis]!) > 0.01)) graded++;
   }
   expect(graded).toBeGreaterThan(100);
-  expect(RING.detail.mountainVeil).toBeGreaterThanOrEqual(0.66);
+  expect(RING.detail.mountainVeil).toBeGreaterThanOrEqual(0.7);
   expect(RING.detail.mountainVeil).toBeLessThan(0.75);
   mesh.geometry.dispose();
   material.dispose();
@@ -444,7 +444,7 @@ it('近景树冠簇形随世界坐标错相，树形面数不变', () => {
   expect(RING.detail.dryBlend).toBeGreaterThanOrEqual(0.43);
   expect(RING.detail.flowerStart).toBeGreaterThanOrEqual(0.62);
   expect(RING.detail.flowerStart).toBeLessThanOrEqual(0.64);
-  expect(RING.detail.shoreFade).toBeGreaterThanOrEqual(0.33);
+  expect(RING.detail.shoreFade).toBeGreaterThanOrEqual(0.35);
   expect(RING.detail.shoreFade).toBeLessThan(0.4);
   expect(RING.detail.shoreWidth).toBeGreaterThanOrEqual(15);
   expect(RING.detail.speckleRock).toBeGreaterThanOrEqual(0.008);

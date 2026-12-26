@@ -198,7 +198,7 @@ export const RING = {
     // 地表世界坐标斑驳强度：复用顶点插值，仅影响中/高/极高档，避免草坡过平。
     mottle: 0.55,
     // 中档无地表图集时的程序化细纹强度（高档走图集，低档关闭，东院林地共用）。
-    mediumGrain: 0.05,
+    mediumGrain: 0.055,
     // 中心白石水平台面的细颗粒幅度（苔斑固定为低对比，避免压暗金顶焦点）。
     stoneGrain: 0.04,
     // 细水丝的低频涌动幅度（低档由 RING_LOW 关掉，东池水面共用）。
@@ -233,10 +233,10 @@ export const RING = {
     // 中心区与外环地形接界的暖石过渡带：宽幅、强度、起伏频率与错边幅度。
     borderBand: { width: 22, strength: 0.65, noise: 0.05, jitter: 9 },
     // 山腰两道雾带的顶点色混合权重，适配三层远岫减面后的柔和山肩。
-    mountainVeil: 0.68,
+    mountainVeil: 0.7,
     mountainLowBand: 16,
     mountainHighBand: 48,
-    shoreFade: 0.33,
+    shoreFade: 0.35,
     shoreWidth: 15,
     speckleRock: 0.008,
     rockBlend: 0.46,
