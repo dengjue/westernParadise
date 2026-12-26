@@ -141,10 +141,10 @@ export const RING = {
   verge: { dim: 0.82, shrubScale: 0.96, borderScale: 0.86, sway: 0.18 },
   // 檐下与台基的椭圆暗部：中心、横纵半径、强度，烘进已有地形顶点色。
   contactShade: [
-    { x: 0, z: 215, rx: 13, rz: 5, strength: 0.34 },
-    { x: -239.6, z: 30, rx: 11, rz: 14, strength: 0.3 },
-    { x: 14, z: 212, rx: 6, rz: 6, strength: 0.3 },
-    { x: -226, z: -213, rx: 6, rz: 6, strength: 0.3 },
+    { x: 0, z: 215, rx: 13, rz: 5, strength: 0.36 },
+    { x: -239.6, z: 30, rx: 11, rz: 14, strength: 0.32 },
+    { x: 14, z: 212, rx: 6, rz: 6, strength: 0.32 },
+    { x: -226, z: -213, rx: 6, rz: 6, strength: 0.32 },
     // 三处园林灯座略沉一档，与脚下/檐下接地影保持同一层级。
     { x: 246, z: 167, rx: 3, rz: 3, strength: 0.27 },
     { x: -246, z: 37, rx: 3, rz: 3, strength: 0.27 },
