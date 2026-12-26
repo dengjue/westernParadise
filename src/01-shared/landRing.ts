@@ -274,10 +274,10 @@ export const RING = {
     groveSpacing: 36,
     clearing: 0.64,
     // 近路花树多一圈碎花，树基与主枝在两个细节级别共享，竹丛疏密由种子给出。
-    flowerReach: 0.31,
-    pineReach: 0.22,
+    flowerReach: 0.33,
+    pineReach: 0.24,
     accentRange: 24,
-    bambooSpread: 1.25,
+    bambooSpread: 1.3,
     // 低频缓丘：波长远大于 12m 远景格，近/远网格采样一致，LOD 切换不跳变。
     undulation: { frequencyX: 0.045, frequencyZ: 0.052, amplitude: 0.45 },
     // 高度、相对宽度、横向偏移，最后一圈收拢封顶。

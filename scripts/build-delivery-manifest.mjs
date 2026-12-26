@@ -269,6 +269,8 @@ const artifacts = [
   '02-方案/164-云水九境-163版三时段与中段复核.md',
   'reports/九境总览-163.jpg',
   'reports/三时段与中段复核-164.jpg',
+  '02-方案/165-云水九境-杏松竹枝展幅微提.md',
+  'reports/杏松竹枝展幅对照-163-165.jpg',
 ].map((path) => ({ path, bytes: statSync(path).size }));
 
 const todo = readFileSync('AGENT_TODO.md', 'utf8');
