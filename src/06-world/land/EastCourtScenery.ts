@@ -44,7 +44,7 @@ function eastCourtGround(): MeshStandardMaterial {
          // 西缘过渡裙边：内院苔石椭圆到外环接界之间原有一片深青平色，
          // 用同一世界坐标苔斑缓推过去，不新增采样或材质变体。
          float apron = 1.0 - smoothstep(0.55, 1.0,
-           length((eastFloorXZ - vec2(185.0, 75.0)) / vec2(90.0, 95.0)));
+           length((eastFloorXZ - vec2(185.0, 75.0)) / vec2(100.0, 105.0)));
          float groundCover = max(terrace, apron * 0.95);
          float broad = sin(p.x * 0.23 + cos(p.y * 0.21) * 1.6) * cos(p.y * 0.24 + p.x * 0.11);
          float detail = sin(p.x * 0.78 - p.y * 0.22) * sin(p.y * 0.67 + p.x * 0.19);
