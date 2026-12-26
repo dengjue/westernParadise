@@ -447,6 +447,14 @@ it('近景树冠簇形随世界坐标错相，树形面数不变', () => {
   expect(RING.detail.speckleRock).toBeLessThan(0.012);
   expect(RING.detail.mountainLowBand).toBeGreaterThanOrEqual(16);
   expect(RING.detail.mountainHighBand).toBeGreaterThanOrEqual(48);
+  expect(RING.falls.trees).toHaveLength(4);
+  for (const [dx, dz, rise] of RING.falls.trees) {
+    expect(Math.abs(dx)).toBeLessThanOrEqual(18);
+    expect(Math.abs(dz)).toBeLessThanOrEqual(6);
+    expect(rise).toBeGreaterThanOrEqual(7);
+    expect(rise).toBeLessThanOrEqual(12);
+  }
+  expect(RING.falls.trees[1]![0]).toBeGreaterThanOrEqual(14);
   expect(RING.landscape.horizonJitter.angle).toBeGreaterThanOrEqual(0.46);
   expect(RING.landscape.horizonJitter.radius).toBeGreaterThanOrEqual(15);
   expect(RING.detail.slopeStart).toBeLessThanOrEqual(0.22);
