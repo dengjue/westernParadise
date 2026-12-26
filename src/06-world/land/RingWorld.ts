@@ -139,6 +139,8 @@ export function ringMaterial(
 #else
         diffuseColor.rgb*=1.08+.096*thread+.12*silk;
 #endif
+        // 复用顶点世界坐标插值加一层宽幅明暗起伏，大片静水不再一片均匀。
+        diffuseColor.rgb*=1.+(gardenMottle-.5)*.10;
       }else if(abs(gardenKind-${s.canopy}.0)<.5){
         diffuseColor.rgb*=1.+(gardenFine-.5)*${d.canopyMottle.toFixed(3)}*2.;
       }else if(abs(gardenKind-${s.rock}.0)<.5){

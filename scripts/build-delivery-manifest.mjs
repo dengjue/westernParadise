@@ -218,6 +218,8 @@ const artifacts = [
   '02-方案/137-云水九境-路缘明度与格扇漆光微提.md',
   '02-方案/138-云水九境-137版驻留与总览复核.md',
   'reports/九境总览-137.jpg',
+  '02-方案/139-云水九境-水面宽幅明暗起伏.md',
+  'reports/水面宽幅对照-137-139.jpg',
 ].map((path) => ({ path, bytes: statSync(path).size }));
 
 const todo = readFileSync('AGENT_TODO.md', 'utf8');
