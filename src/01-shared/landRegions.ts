@@ -186,7 +186,8 @@ export const LAND_WORLD = Object.freeze({
       /** 东区路侧的小尺度双树花台，位置避开主路、支路和 24m/48m cell 接缝。 */
       roadsidePlanting: {
         beds: [
-          { x: 132, z: 60 },
+          // 首处花台沿同一 cell 东移，让莲庭→苍林中点机位不再被浅色球冠近距压住右上角。
+          { x: 156, z: 60 },
           { x: 180, z: 108 },
           { x: 228, z: 60 },
           { x: 276, z: 108 },

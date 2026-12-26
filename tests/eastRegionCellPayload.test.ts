@@ -107,6 +107,11 @@ describe('阶段 4 · 东侧水院独立 cell payload', () => {
     expect(planting.canopy.upperSize[0]).toBeGreaterThanOrEqual(1.3);
     expect(planting.canopy.upperSize[0]).toBeLessThan(planting.canopy.lowerSize[0]);
     expect(planting.canopy.upperOffset).toBeGreaterThan(planting.canopy.lowerOffset);
+    // 首处花台与莲庭→苍林中点机位 [126, 57.5] 保持中景距离，浅色球冠不近距压住右上角。
+    const first = planting.beds[0]!;
+    expect(Math.hypot(first.x - 126, first.z - 57.5)).toBeGreaterThanOrEqual(25);
+    expect(first.x - planting.bedWidth / 2).toBeGreaterThanOrEqual(120);
+    expect(first.x + planting.bedWidth / 2).toBeLessThanOrEqual(168);
   });
 
   it('三株池树留在池内且避让步桥，冠幅高度保持克制', () => {
