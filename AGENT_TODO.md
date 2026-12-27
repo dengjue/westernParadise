@@ -1,5 +1,11 @@
 # AGENT_TODO.md · 探索任务清单
 
+## 云水九境 · [187 号 186 版驻留与总览复核](02-方案/187-云水九境-186版驻留与总览复核.md)
+
+- [x] 0 基线：沿用 186 版单文件（SHA-256 6d6459a0…），不改运行时与预算；复用 `verify:endurance` 与 `final186-high` 九站实拍。
+- [x] 1 复核：304 s 循环九境 10 轮、154 采样 / 388 帧；程序链接 true、错误 0、外部请求 0；纹理稳定 62、几何 249–291 无后半程增长。
+- [x] 2 交付：`npm run verify` 55 文件 / 386 项、`check:links`、`verify:endurance`、`verify:budget -- final186`、`manifest -- final186` 全通过；单文件 1,572,504 字节（低于 1.5 MiB 硬上限 360 字节）不变。[当前总览](reports/九境总览-186.jpg)。
+
 ## 云水九境 · [186 号暗部边缘与高档地纹再提](02-方案/186-云水九境-暗部边缘与高档地纹再提.md)
 
 - [x] 0 基线：冻结 185 版单文件（SHA-256 e009e90b…）与五组 45 张实拍；`shadeWobble` 0.18 → 0.21、`footShade.strength` 0.70 → 0.72、`shoreLip` 0.18 → 0.20、`groundAtlas.strength` 0.52 → 0.54。
