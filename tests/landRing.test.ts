@@ -295,7 +295,9 @@ it('杏坡与竹径的分区微染拉开暖粉与青翠色差', () => {
   expect(bamboo[1]).toBeGreaterThan(bamboo[0]);
   expect(bamboo[1]).toBeGreaterThan(bamboo[2]);
   expect(apricot[0] - bamboo[0]).toBeGreaterThan(0.18);
+  expect(apricot[0]).toBeGreaterThanOrEqual(1.12);
   const reed = RING.regionalTint['southeast-garden']!;
+  expect(reed[0]).toBeGreaterThanOrEqual(1.11);
   const spring = RING.regionalTint['northeast-spring']!;
   expect(reed[0]).toBeGreaterThan(reed[2]);
   expect(spring[2]).toBeGreaterThan(spring[0]);
@@ -451,6 +453,7 @@ it('近景树冠簇形随世界坐标错相，树形面数不变', () => {
   expect(RING.detail.tintVariance).toBeLessThan(0.12);
   expect(RING.detail.rockBlend).toBeGreaterThanOrEqual(0.5);
   expect(RING.detail.rockBlend).toBeLessThan(0.55);
+  expect(RING.detail.fineField).toBeGreaterThanOrEqual(0.18);
   expect(RING.detail.wetBlend).toBeGreaterThanOrEqual(0.6);
   expect(RING.detail.dryBlend).toBeGreaterThanOrEqual(0.45);
   expect(RING.detail.slopeMax).toBeGreaterThanOrEqual(0.55);
