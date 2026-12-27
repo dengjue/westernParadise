@@ -57,7 +57,7 @@ export const RING = {
     ],
     rockSides: 7,
     cliffCount: 25,
-    basinRadius: 10.6,
+    basinRadius: 11.0,
     // 水绢左右边缘的横波幅度（米，明暗按同相位小幅错开；顶行仍贴岩唇）。
     ribbonWave: { cross: 0.12, drop: 0.2, shade: 0.08 },
     // 水潭落水泡沫的微光幅度，配合世界坐标方位错向。
@@ -223,8 +223,8 @@ export const RING = {
       // 冠影接地强度：与檐下接触影同一层级，边缘由 shadeWobble 打散。
       strength: 0.45,
       radius: 0.55,
-      flower: [0.78, 0.84, 0.94],
-      pine: [0.74, 0.88, 0.82],
+      flower: [0.75, 0.82, 0.92],
+      pine: [0.71, 0.86, 0.8],
     },
     // 檐下与台基椭圆接触影色调：略压深并保留冷青相，让建筑稳稳接地。
     contactTint: [0.72, 0.8, 0.78],

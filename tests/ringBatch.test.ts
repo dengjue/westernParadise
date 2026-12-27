@@ -118,7 +118,9 @@ describe('合并网格的分区微染与表面编码', () => {
     expect(canopy.radius).toBeGreaterThanOrEqual(0.55);
     expect(canopy.radius).toBeLessThanOrEqual(0.6);
     expect(canopy.flower[2]).toBeGreaterThan(canopy.flower[0]);
+    expect(canopy.flower[0]).toBeLessThanOrEqual(0.76);
     expect(canopy.pine[1]).toBeGreaterThan(canopy.pine[0]);
+    expect(canopy.pine[0]).toBeLessThanOrEqual(0.72);
   });
 
   it('笔刷的明度收敛只改颜色，不改坐标与索引', () => {
