@@ -33,7 +33,7 @@ export const RING = {
   // 苇丛世界坐标簇场：聚成疏密不一的苇荡，观水窗附近保持原密度。
   reedCluster: { primary: 0.11, cross: 0.047, threshold: -0.25 },
   // 近景树冠簇形错相：按世界坐标扰动主簇倾角/半径与侧簇方位，幅度克制。
-  crownVariety: { phase: 0.37, cross: 0.53, tilt: 0.22, reach: 0.1, azimuth: 0.43 },
+  crownVariety: { phase: 0.37, cross: 0.53, tilt: 0.24, reach: 0.12, azimuth: 0.45 },
   falls: {
     x: 246,
     z: -271,
@@ -235,8 +235,8 @@ export const RING = {
     borderBand: { width: 22, strength: 0.65, noise: 0.05, jitter: 9 },
     // 山腰两道雾带的顶点色混合权重，适配三层远岫减面后的柔和山肩。
     mountainVeil: 0.73,
-    mountainLowBand: 16,
-    mountainHighBand: 48,
+    mountainLowBand: 18,
+    mountainHighBand: 50,
     shoreFade: 0.35,
     shoreWidth: 15,
     speckleRock: 0.011,
