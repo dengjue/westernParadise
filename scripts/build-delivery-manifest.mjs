@@ -293,6 +293,8 @@ const artifacts = [
   'reports/坡岩湿岸对照-172-175.jpg',
   '02-方案/176-云水九境-冠影冷青分色与潭面收口微提.md',
   'reports/冠影潭面对照-175-176.jpg',
+  '02-方案/177-云水九境-176版三时段与中段复核.md',
+  'reports/三时段与中段复核-177.jpg',
 ].map((path) => ({ path, bytes: statSync(path).size }));
 
 const todo = readFileSync('AGENT_TODO.md', 'utf8');
