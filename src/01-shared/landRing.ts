@@ -192,7 +192,7 @@ export const RING = {
   },
   // 原有庭树叶脉贴图的 RGB 继续用于叶面，空闲 Alpha 上半画簇花，下段画竹枝。
   // 近林笔刷墨色覆盖：生成阈值与片元 discard 共用，略提一档让花叶更饱满。
-  brush: { size: 256, height: 384, seed: 915, coverage: 0.21, wind: 0.14 },
+  brush: { size: 256, height: 384, seed: 915, coverage: 0.22, wind: 0.14 },
   /** 世界坐标程序化细节强度；低档由编译期开关关掉高频部分。 */
   detail: {
     tintVariance: 0.105,
@@ -234,7 +234,7 @@ export const RING = {
     // 中心区与外环地形接界的暖石过渡带：宽幅、强度、起伏频率与错边幅度。
     borderBand: { width: 22, strength: 0.65, noise: 0.05, jitter: 9 },
     // 山腰两道雾带的顶点色混合权重，适配三层远岫减面后的柔和山肩。
-    mountainVeil: 0.7,
+    mountainVeil: 0.73,
     mountainLowBand: 16,
     mountainHighBand: 48,
     shoreFade: 0.35,
@@ -290,7 +290,7 @@ export const RING = {
       [1, 0, 1.15],
     ],
     // 远岫山簇中心的方位/半径抖动，打破等角与方形边界的重复节奏。
-    horizonJitter: { angle: 0.48, radius: 16 },
+    horizonJitter: { angle: 0.52, radius: 18 },
     // 山肩第三路折皱谐波，适配 7–10 边的远岫采样而不走样。
     shoulderHarmonic: 4,
     // 三重山岚向远处逐级减面。最外层只见雾中轮廓。
