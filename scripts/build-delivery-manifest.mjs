@@ -315,6 +315,8 @@ const artifacts = [
   'reports/暗部地纹对照-184-186.jpg',
   '02-方案/187-云水九境-186版驻留与总览复核.md',
   'reports/九境总览-186.jpg',
+  '02-方案/188-云水九境-叠泉水绢与崖石色斑收口.md',
+  'reports/叠泉横波色斑对照-186-188.jpg',
 ].map((path) => ({ path, bytes: statSync(path).size }));
 
 const todo = readFileSync('AGENT_TODO.md', 'utf8');
