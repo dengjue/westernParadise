@@ -17,7 +17,7 @@ export const RING = {
   slopeRise: 7,
   slopeRadius: 106,
   // 四种单色起伏分别写入 RGBA，整张重复一次为 4 米；128 是每种纹样的实际边长。
-  groundAtlas: { size: 128, strength: 0.48, scale: 0.25, seed: 7321 },
+  groundAtlas: { size: 128, strength: 0.52, scale: 0.25, seed: 7321 },
   // 地表每 3 米采样，七区共约九万三角形；草叶另按近景格生成。
   terrainStep: 3,
   distantStep: 12,
@@ -192,7 +192,7 @@ export const RING = {
   },
   // 原有庭树叶脉贴图的 RGB 继续用于叶面，空闲 Alpha 上半画簇花，下段画竹枝。
   // 近林笔刷墨色覆盖：生成阈值与片元 discard 共用，略提一档让花叶更饱满。
-  brush: { size: 256, height: 384, seed: 915, coverage: 0.21, wind: 0.125 },
+  brush: { size: 256, height: 384, seed: 915, coverage: 0.21, wind: 0.14 },
   /** 世界坐标程序化细节强度；低档由编译期开关关掉高频部分。 */
   detail: {
     tintVariance: 0.105,
