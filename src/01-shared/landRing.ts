@@ -205,7 +205,7 @@ export const RING = {
     // 细水丝的低频涌动幅度（低档由 RING_LOW 关掉，东池水面共用）。
     waterSwell: 0.35,
     // 树皮纵纹强度（低档由 RING_LOW 关掉，波纹疏密沿世界坐标变化）。
-    barkGrain: 0.22,
+    barkGrain: 0.25,
     // 门楼与花廊瓦垄的釉色明暗幅度（生成期烘进顶点色）。
     roofTileGlaze: 0.09,
     // 灯顶与潭沫圆盘的折皱幅度及 Z 向相位，避免一排圆盘同褶。
@@ -222,7 +222,7 @@ export const RING = {
     canopyShade: {
       // 冠影接地强度：与檐下接触影同一层级，边缘由 shadeWobble 打散。
       strength: 0.45,
-      radius: 0.52,
+      radius: 0.55,
       flower: [0.78, 0.84, 0.94],
       pine: [0.74, 0.88, 0.82],
     },

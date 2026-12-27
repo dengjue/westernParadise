@@ -275,6 +275,8 @@ const artifacts = [
   'reports/杏坡路缘近石对照-164-166.jpg',
   '02-方案/167-云水九境-166版驻留与总览复核.md',
   'reports/九境总览-166.jpg',
+  '02-方案/168-云水九境-树皮纵纹与冠影半径微提.md',
+  'reports/树皮冠影对照-166-168.jpg',
 ].map((path) => ({ path, bytes: statSync(path).size }));
 
 const todo = readFileSync('AGENT_TODO.md', 'utf8');
