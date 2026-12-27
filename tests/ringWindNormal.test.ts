@@ -57,7 +57,7 @@ describe('片叶风动时的法线传递', () => {
     expect(shader.fragmentShader).toContain('float speckle=sin(gardenPos.x*8.3');
     expect(RING.footShade.radius).toBeGreaterThan(0.6);
     expect(RING.footShade.radius).toBeLessThan(1);
-    expect(RING.footShade.strength).toBeGreaterThanOrEqual(0.7);
+    expect(RING.footShade.strength).toBeGreaterThanOrEqual(0.72);
     expect(RING.footShade.strength).toBeLessThan(0.75);
     expect(shader.fragmentShader).toContain(`gardenFeet)/${RING.footShade.radius}`);
     expect(shader.fragmentShader).toContain('float swell=');
@@ -78,7 +78,7 @@ describe('片叶风动时的法线传递', () => {
     expect(RING.detail.mediumGrain).toBeLessThanOrEqual(0.055);
     expect(RING.detail.canopyMottle).toBeGreaterThanOrEqual(0.38);
     expect(RING.detail.canopyMottle).toBeLessThanOrEqual(0.4);
-    expect(RING.detail.shoreLip).toBeGreaterThanOrEqual(0.18);
+    expect(RING.detail.shoreLip).toBeGreaterThanOrEqual(0.2);
     expect(RING.detail.shoreLip).toBeLessThanOrEqual(0.2);
     expect(RING.brush.wind).toBeGreaterThanOrEqual(0.14);
     expect(RING.brush.wind).toBeLessThan(0.15);
@@ -127,7 +127,7 @@ describe('片叶风动时的法线传递', () => {
     expect(shader.uniforms['groundAtlas']).toEqual({ value: atlas });
     expect(shader.fragmentShader.split('void main')[0]).toContain('uniform sampler2D groundAtlas');
     expect(shader.fragmentShader.match(/texture2D\(groundAtlas/g)).toHaveLength(1);
-    expect(RING.groundAtlas.strength).toBeGreaterThanOrEqual(0.52);
+    expect(RING.groundAtlas.strength).toBeGreaterThanOrEqual(0.54);
     expect(RING.groundAtlas.strength).toBeLessThan(0.55);
     for (const material of [
       medium,

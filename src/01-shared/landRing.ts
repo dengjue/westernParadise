@@ -17,7 +17,7 @@ export const RING = {
   slopeRise: 7,
   slopeRadius: 106,
   // 四种单色起伏分别写入 RGBA，整张重复一次为 4 米；128 是每种纹样的实际边长。
-  groundAtlas: { size: 128, strength: 0.52, scale: 0.25, seed: 7321 },
+  groundAtlas: { size: 128, strength: 0.54, scale: 0.25, seed: 7321 },
   // 地表每 3 米采样，七区共约九万三角形；草叶另按近景格生成。
   terrainStep: 3,
   distantStep: 12,
@@ -136,7 +136,7 @@ export const RING = {
   ],
   eastShore: { from: -104, to: 110, spacing: 8, setback: 9, seed: 7481 },
   // 访客脚下软影半径与强度：与檐下/冠影接地层级一致，飞行时自动移出地图。
-  footShade: { radius: 0.8, strength: 0.7 },
+  footShade: { radius: 0.8, strength: 0.72 },
   // 路缘灌丛与野花收敛：顶面提亮倍率由 spray 的 dim 统一收住，不改草格随机流。
   verge: { dim: 0.85, shrubScale: 0.98, borderScale: 0.88, sway: 0.2 },
   // 檐下与台基的椭圆暗部：中心、横纵半径、强度，烘进已有地形顶点色。
@@ -215,7 +215,7 @@ export const RING = {
     // 冠层明暗起伏：复用 gardenFine 顶点插值，让花簇与竹梢内侧更有层次。
     canopyMottle: 0.38,
     // 冠影与檐下暗部半径的世界坐标起伏幅度，打散规整椭圆边缘。
-    shadeWobble: 0.18,
+    shadeWobble: 0.21,
     // 贴地落瓣的短轴比例，配合随机方位角避免一片同向菱形。
     fallenAspect: 0.8,
     // 树冠投影烘进地形顶点色：半径按树高取，杏花偏冷紫、松偏青。
@@ -229,7 +229,7 @@ export const RING = {
     // 檐下与台基椭圆接触影色调：略压深并保留冷青相，让建筑稳稳接地。
     contactTint: [0.72, 0.8, 0.78],
     // 水线两侧一米的湿岸接触影，柔和衔接岸与水。
-    shoreLip: 0.18,
+    shoreLip: 0.2,
     shoreLipWidth: 2.0,
     // 中心区与外环地形接界的暖石过渡带：宽幅、强度、起伏频率与错边幅度。
     borderBand: { width: 22, strength: 0.65, noise: 0.05, jitter: 9 },
