@@ -138,7 +138,7 @@ export const RING = {
   // 访客脚下软影半径与强度：与檐下/冠影接地层级一致，飞行时自动移出地图。
   footShade: { radius: 0.8, strength: 0.72 },
   // 路缘灌丛与野花收敛：顶面提亮倍率由 spray 的 dim 统一收住，不改草格随机流。
-  verge: { dim: 0.85, shrubScale: 0.98, borderScale: 0.88, sway: 0.2 },
+  verge: { dim: 0.88, shrubScale: 0.98, borderScale: 0.88, sway: 0.22 },
   // 檐下与台基的椭圆暗部：中心、横纵半径、强度，烘进已有地形顶点色。
   contactShade: [
     { x: 0, z: 215, rx: 13, rz: 5, strength: 0.36 },
@@ -234,9 +234,9 @@ export const RING = {
     // 中心区与外环地形接界的暖石过渡带：宽幅、强度、起伏频率与错边幅度。
     borderBand: { width: 22, strength: 0.65, noise: 0.05, jitter: 9 },
     // 山腰两道雾带的顶点色混合权重，适配三层远岫减面后的柔和山肩。
-    mountainVeil: 0.73,
-    mountainLowBand: 18,
-    mountainHighBand: 50,
+    mountainVeil: 0.74,
+    mountainLowBand: 20,
+    mountainHighBand: 52,
     shoreFade: 0.35,
     shoreWidth: 17,
     speckleRock: 0.011,

@@ -137,7 +137,7 @@ describe('合并网格的分区微染与表面编码', () => {
     const ca = ma.geometry.getAttribute('color'),
       cb = mb.geometry.getAttribute('color');
     expect(cb.getX(0)).toBeLessThan(ca.getX(0));
-    expect(RING.verge.dim).toBeGreaterThanOrEqual(0.85);
+    expect(RING.verge.dim).toBeGreaterThanOrEqual(0.88);
     expect(RING.verge.dim).toBeLessThan(1);
     expect(RING.verge.shrubScale).toBeGreaterThanOrEqual(0.98);
     expect(RING.verge.shrubScale).toBeLessThan(1);
