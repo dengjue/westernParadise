@@ -230,7 +230,7 @@ export const RING = {
     contactTint: [0.72, 0.8, 0.78],
     // 水线两侧一米的湿岸接触影，柔和衔接岸与水。
     shoreLip: 0.18,
-    shoreLipWidth: 1.8,
+    shoreLipWidth: 2.0,
     // 中心区与外环地形接界的暖石过渡带：宽幅、强度、起伏频率与错边幅度。
     borderBand: { width: 22, strength: 0.65, noise: 0.05, jitter: 9 },
     // 山腰两道雾带的顶点色混合权重，适配三层远岫减面后的柔和山肩。
@@ -246,11 +246,11 @@ export const RING = {
     fineField: 0.17,
     wetStart: 0.56,
     dryEnd: 0.44,
-    wetBlend: 0.58,
-    dryBlend: 0.43,
+    wetBlend: 0.6,
+    dryBlend: 0.45,
     slopeStart: 0.22,
     slopeBlend: 1.5,
-    slopeMax: 0.5,
+    slopeMax: 0.55,
     flowerField: 0.12,
     // 花田成片阈值：收窄高位窄带使杏坡与西园的花斑更连贯，近远共用。
     flowerStart: 0.62,
