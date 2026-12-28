@@ -138,7 +138,7 @@ export const RING = {
   // 访客脚下软影半径与强度：与檐下/冠影接地层级一致，飞行时自动移出地图。
   footShade: { radius: 0.8, strength: 0.72 },
   // 路缘灌丛与野花收敛：顶面提亮倍率由 spray 的 dim 统一收住，不改草格随机流。
-  verge: { dim: 0.9, shrubScale: 0.99, borderScale: 0.9, sway: 0.22 },
+  verge: { dim: 0.92, shrubScale: 0.99, borderScale: 0.92, sway: 0.24 },
   // 檐下与台基的椭圆暗部：中心、横纵半径、强度，烘进已有地形顶点色。
   contactShade: [
     { x: 0, z: 215, rx: 13, rz: 5, strength: 0.36 },
@@ -253,7 +253,7 @@ export const RING = {
     slopeMax: 0.55,
     flowerField: 0.12,
     // 花田成片阈值：收窄高位窄带使杏坡与西园的花斑更连贯，近远共用。
-    flowerStart: 0.62,
+    flowerStart: 0.63,
   },
   /**
    * 分区微染：只改顶点色的 RGB 比例，不为每个分区新建材质。
