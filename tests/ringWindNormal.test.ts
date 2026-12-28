@@ -80,7 +80,7 @@ describe('片叶风动时的法线传递', () => {
     expect(RING.detail.canopyMottle).toBeLessThanOrEqual(0.4);
     expect(RING.detail.shoreLip).toBeGreaterThanOrEqual(0.2);
     expect(RING.detail.shoreLip).toBeLessThanOrEqual(0.2);
-    expect(RING.brush.wind).toBeGreaterThanOrEqual(0.14);
+    expect(RING.brush.wind).toBeGreaterThanOrEqual(0.145);
     expect(RING.brush.wind).toBeLessThan(0.15);
     // 朝天法线只匹配簇叶精确区间，树皮等更高编号不得被压平。
     expect(shader.fragmentShader).toContain(`if(abs(gardenKind-${RING.surface.spray}.0)<.5)`);

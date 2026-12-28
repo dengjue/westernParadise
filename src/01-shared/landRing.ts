@@ -193,10 +193,10 @@ export const RING = {
   },
   // 原有庭树叶脉贴图的 RGB 继续用于叶面，空闲 Alpha 上半画簇花，下段画竹枝。
   // 近林笔刷墨色覆盖：生成阈值与片元 discard 共用，略提一档让花叶更饱满。
-  brush: { size: 256, height: 384, seed: 915, coverage: 0.22, wind: 0.14 },
+  brush: { size: 256, height: 384, seed: 915, coverage: 0.22, wind: 0.145 },
   /** 世界坐标程序化细节强度；低档由编译期开关关掉高频部分。 */
   detail: {
-    tintVariance: 0.118,
+    tintVariance: 0.119,
     // 地表世界坐标斑驳强度：复用顶点插值，仅影响中/高/极高档，避免草坡过平。
     mottle: 0.55,
     // 中档无地表图集时的程序化细纹强度（高档走图集，低档关闭，东院林地共用）。
@@ -235,12 +235,12 @@ export const RING = {
     // 中心区与外环地形接界的暖石过渡带：宽幅、强度、起伏频率与错边幅度。
     borderBand: { width: 22, strength: 0.65, noise: 0.05, jitter: 9 },
     // 山腰两道雾带的顶点色混合权重，适配三层远岫减面后的柔和山肩。
-    mountainVeil: 0.745,
+    mountainVeil: 0.748,
     mountainLowBand: 22,
     mountainHighBand: 55,
     shoreFade: 0.39,
     shoreWidth: 20,
-    speckleRock: 0.0115,
+    speckleRock: 0.0118,
     rockBlend: 0.54,
     // 生成期地貌色：两层值噪声定湿/干，坡度定裸岩，花田阈值定成片花海。
     wetField: 0.045,
