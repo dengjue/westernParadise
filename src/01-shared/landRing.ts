@@ -238,10 +238,10 @@ export const RING = {
     mountainVeil: 0.745,
     mountainLowBand: 22,
     mountainHighBand: 55,
-    shoreFade: 0.38,
-    shoreWidth: 19,
+    shoreFade: 0.39,
+    shoreWidth: 20,
     speckleRock: 0.0115,
-    rockBlend: 0.53,
+    rockBlend: 0.54,
     // 生成期地貌色：两层值噪声定湿/干，坡度定裸岩，花田阈值定成片花海。
     wetField: 0.045,
     fineField: 0.18,
@@ -254,7 +254,7 @@ export const RING = {
     slopeMax: 0.55,
     flowerField: 0.12,
     // 花田成片阈值：收窄高位窄带使杏坡与西园的花斑更连贯，近远共用。
-    flowerStart: 0.63,
+    flowerStart: 0.64,
   },
   /**
    * 分区微染：只改顶点色的 RGB 比例，不为每个分区新建材质。
