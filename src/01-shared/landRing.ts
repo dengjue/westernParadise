@@ -143,13 +143,13 @@ export const RING = {
   // 檐下与台基的椭圆暗部：中心、横纵半径、强度，烘进已有地形顶点色。
   contactShade: [
     { x: 0, z: 215, rx: 13, rz: 5, strength: 0.38 },
-    { x: -239.6, z: 30, rx: 11, rz: 14, strength: 0.32 },
-    { x: 14, z: 212, rx: 6, rz: 6, strength: 0.32 },
-    { x: -226, z: -213, rx: 6, rz: 6, strength: 0.32 },
+    { x: -239.6, z: 30, rx: 11, rz: 14, strength: 0.34 },
+    { x: 14, z: 212, rx: 6, rz: 6, strength: 0.34 },
+    { x: -226, z: -213, rx: 6, rz: 6, strength: 0.34 },
     // 三处园林灯座略沉一档，与脚下/檐下接地影保持同一层级。
-    { x: 246, z: 167, rx: 3, rz: 3, strength: 0.27 },
-    { x: -246, z: 37, rx: 3, rz: 3, strength: 0.27 },
-    { x: 258, z: -252, rx: 3, rz: 3, strength: 0.27 },
+    { x: 246, z: 167, rx: 3, rz: 3, strength: 0.29 },
+    { x: -246, z: 37, rx: 3, rz: 3, strength: 0.29 },
+    { x: 258, z: -252, rx: 3, rz: 3, strength: 0.29 },
   ],
   // 扫描空段后的定点补景，逐项避让可走带；全部并入既有合并网格。
   journey: {
@@ -223,12 +223,12 @@ export const RING = {
     canopyShade: {
       // 冠影接地强度：与檐下接触影同一层级，边缘由 shadeWobble 打散。
       strength: 0.45,
-      radius: 0.58,
+      radius: 0.6,
       flower: [0.75, 0.82, 0.92],
       pine: [0.71, 0.86, 0.8],
     },
     // 檐下与台基椭圆接触影色调：略压深并保留冷青相，让建筑稳稳接地。
-    contactTint: [0.72, 0.8, 0.78],
+    contactTint: [0.73, 0.81, 0.79],
     // 水线两侧一米的湿岸接触影，柔和衔接岸与水。
     shoreLip: 0.2,
     shoreLipWidth: 2.2,

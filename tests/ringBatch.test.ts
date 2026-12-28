@@ -98,7 +98,7 @@ describe('合并网格的分区微染与表面编码', () => {
 
   it('檐下接触影保持冷青压暗且强度克制', () => {
     const [r, g, b] = RING.detail.contactTint;
-    expect(r).toBeGreaterThan(0.6);
+    expect(r).toBeGreaterThanOrEqual(0.73);
     expect(r).toBeLessThanOrEqual(0.74);
     expect(g).toBeGreaterThan(r);
     expect(b).toBeGreaterThan(r);
@@ -107,15 +107,15 @@ describe('合并网格的分区微染与表面编码', () => {
     expect(RING.contactShade[0]!.strength).toBeGreaterThanOrEqual(0.38);
     expect(RING.contactShade[0]!.strength).toBeLessThan(0.45);
     for (const spot of RING.contactShade.slice(1, 4)) {
-      expect(spot.strength).toBeGreaterThanOrEqual(0.32);
+      expect(spot.strength).toBeGreaterThanOrEqual(0.34);
       expect(spot.strength).toBeLessThan(0.45);
     }
     for (const spot of RING.contactShade.slice(4))
-      expect(spot.strength).toBeGreaterThanOrEqual(0.27);
+      expect(spot.strength).toBeGreaterThanOrEqual(0.29);
     const canopy = RING.detail.canopyShade;
     expect(canopy.strength).toBeGreaterThanOrEqual(0.4);
     expect(canopy.strength).toBeLessThanOrEqual(0.45);
-    expect(canopy.radius).toBeGreaterThanOrEqual(0.58);
+    expect(canopy.radius).toBeGreaterThanOrEqual(0.6);
     expect(canopy.radius).toBeLessThanOrEqual(0.6);
     expect(canopy.flower[2]).toBeGreaterThan(canopy.flower[0]);
     expect(canopy.flower[0]).toBeLessThanOrEqual(0.76);
