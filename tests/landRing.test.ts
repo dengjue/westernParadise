@@ -97,7 +97,7 @@ it('远岫按层渐变，山脚暖雾与山顶冷岭使用不同顶点色', () =
     if (bottom.some((value, axis) => Math.abs(value - top[axis]!) > 0.01)) graded++;
   }
   expect(graded).toBeGreaterThan(100);
-  expect(RING.detail.mountainVeil).toBeGreaterThanOrEqual(0.748);
+  expect(RING.detail.mountainVeil).toBeGreaterThanOrEqual(0.749);
   expect(RING.detail.mountainVeil).toBeLessThan(0.75);
   mesh.geometry.dispose();
   material.dispose();
@@ -465,8 +465,8 @@ it('近景树冠簇形随世界坐标错相，树形面数不变', () => {
   expect(RING.detail.shoreWidth).toBeGreaterThanOrEqual(20);
   expect(RING.detail.speckleRock).toBeGreaterThanOrEqual(0.0118);
   expect(RING.detail.speckleRock).toBeLessThan(0.012);
-  expect(RING.detail.mountainLowBand).toBeGreaterThanOrEqual(22);
-  expect(RING.detail.mountainHighBand).toBeGreaterThanOrEqual(55);
+  expect(RING.detail.mountainLowBand).toBeGreaterThanOrEqual(23);
+  expect(RING.detail.mountainHighBand).toBeGreaterThanOrEqual(56);
   expect(RING.falls.trees).toHaveLength(4);
   for (const [dx, dz, rise] of RING.falls.trees) {
     expect(Math.abs(dx)).toBeLessThanOrEqual(18);
@@ -475,8 +475,8 @@ it('近景树冠簇形随世界坐标错相，树形面数不变', () => {
     expect(rise).toBeLessThanOrEqual(12);
   }
   expect(RING.falls.trees[1]![0]).toBeGreaterThanOrEqual(14);
-  expect(RING.landscape.horizonJitter.angle).toBeGreaterThanOrEqual(0.52);
-  expect(RING.landscape.horizonJitter.radius).toBeGreaterThanOrEqual(18);
+  expect(RING.landscape.horizonJitter.angle).toBeGreaterThanOrEqual(0.53);
+  expect(RING.landscape.horizonJitter.radius).toBeGreaterThanOrEqual(19);
   expect(RING.detail.slopeStart).toBeLessThanOrEqual(0.22);
   expect(RING.detail.slopeBlend).toBeGreaterThanOrEqual(1.5);
   expect(RING.detail.wetStart).toBeLessThanOrEqual(0.56);
