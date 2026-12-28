@@ -57,7 +57,7 @@ export const RING = {
     ],
     rockSides: 7,
     cliffCount: 25,
-    basinRadius: 11.0,
+    basinRadius: 11.2,
     // 水绢左右边缘的横波幅度（米，明暗按同相位小幅错开；顶行仍贴岩唇）。
     ribbonWave: { cross: 0.16, drop: 0.22, shade: 0.11 },
     // 水潭落水泡沫的微光幅度，配合世界坐标方位错向。
@@ -137,12 +137,12 @@ export const RING = {
   ],
   eastShore: { from: -104, to: 110, spacing: 8, setback: 9, seed: 7481 },
   // 访客脚下软影半径与强度：与檐下/冠影接地层级一致，飞行时自动移出地图。
-  footShade: { radius: 0.8, strength: 0.72 },
+  footShade: { radius: 0.85, strength: 0.73 },
   // 路缘灌丛与野花收敛：顶面提亮倍率由 spray 的 dim 统一收住，不改草格随机流。
   verge: { dim: 0.92, shrubScale: 0.99, borderScale: 0.92, sway: 0.24 },
   // 檐下与台基的椭圆暗部：中心、横纵半径、强度，烘进已有地形顶点色。
   contactShade: [
-    { x: 0, z: 215, rx: 13, rz: 5, strength: 0.36 },
+    { x: 0, z: 215, rx: 13, rz: 5, strength: 0.38 },
     { x: -239.6, z: 30, rx: 11, rz: 14, strength: 0.32 },
     { x: 14, z: 212, rx: 6, rz: 6, strength: 0.32 },
     { x: -226, z: -213, rx: 6, rz: 6, strength: 0.32 },
