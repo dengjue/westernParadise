@@ -139,7 +139,7 @@ export const RING = {
   // 访客脚下软影半径与强度：与檐下/冠影接地层级一致，飞行时自动移出地图。
   footShade: { radius: 0.85, strength: 0.73 },
   // 路缘灌丛与野花收敛：顶面提亮倍率由 spray 的 dim 统一收住，不改草格随机流。
-  verge: { dim: 0.92, shrubScale: 0.99, borderScale: 0.92, sway: 0.24 },
+  verge: { dim: 0.94, shrubScale: 0.99, borderScale: 0.94, sway: 0.26 },
   // 檐下与台基的椭圆暗部：中心、横纵半径、强度，烘进已有地形顶点色。
   contactShade: [
     { x: 0, z: 215, rx: 13, rz: 5, strength: 0.38 },
@@ -193,7 +193,7 @@ export const RING = {
   },
   // 原有庭树叶脉贴图的 RGB 继续用于叶面，空闲 Alpha 上半画簇花，下段画竹枝。
   // 近林笔刷墨色覆盖：生成阈值与片元 discard 共用，略提一档让花叶更饱满。
-  brush: { size: 256, height: 384, seed: 915, coverage: 0.22, wind: 0.145 },
+  brush: { size: 256, height: 384, seed: 915, coverage: 0.22, wind: 0.148 },
   /** 世界坐标程序化细节强度；低档由编译期开关关掉高频部分。 */
   detail: {
     tintVariance: 0.1195,
