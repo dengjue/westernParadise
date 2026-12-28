@@ -1,5 +1,11 @@
 # AGENT_TODO.md · 探索任务清单
 
+## 云水九境 · [226 号 225 版三时段与中段复核](02-方案/226-云水九境-225版三时段与中段复核.md)
+
+- [x] 0 基线：沿用 225 版单文件（SHA-256 18ff3baf…），不改运行时与预算；复用 `GARDEN_TOD` 与 `GARDEN_POINTS` 回归。
+- [x] 1 复核：午/暮高档各 9 张与九段中点 9 张，程序链接全通过、错误 0、外部请求 0；亮度午 163.0 > 晨 148.3 > 暮 133.9，中点预算与 `transition222` 逐项一致。
+- [x] 2 交付：`npm run verify` 55 文件 / 386 项、`check:links`、`verify:budget -- final225`、`manifest -- final225` 全通过；单文件 1,572,514 字节（低于 1.5 MiB 硬上限 350 字节）不变。[当前总览](reports/九境总览-225.jpg)、[复核图](reports/三时段与中段复核-226.jpg)。
+
 ## 云水九境 · [225 号远岫错峰与山岚再抬](02-方案/225-云水九境-远岫错峰与山岚再抬.md)
 
 - [x] 0 基线：冻结 224 版单文件（SHA-256 a425aef7…）与五组 45 张实拍；`horizonJitter.angle/radius` 0.52/18 → 0.53/19、`mountainVeil` 0.748 → 0.749、`mountainLowBand/HighBand` 22/55 → 23/56。
