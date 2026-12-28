@@ -196,7 +196,7 @@ export const RING = {
   brush: { size: 256, height: 384, seed: 915, coverage: 0.22, wind: 0.145 },
   /** 世界坐标程序化细节强度；低档由编译期开关关掉高频部分。 */
   detail: {
-    tintVariance: 0.119,
+    tintVariance: 0.1195,
     // 地表世界坐标斑驳强度：复用顶点插值，仅影响中/高/极高档，避免草坡过平。
     mottle: 0.55,
     // 中档无地表图集时的程序化细纹强度（高档走图集，低档关闭，东院林地共用）。
@@ -238,9 +238,9 @@ export const RING = {
     mountainVeil: 0.749,
     mountainLowBand: 23,
     mountainHighBand: 56,
-    shoreFade: 0.39,
-    shoreWidth: 20,
-    speckleRock: 0.0118,
+    shoreFade: 0.395,
+    shoreWidth: 21,
+    speckleRock: 0.0119,
     rockBlend: 0.54,
     // 生成期地貌色：两层值噪声定湿/干，坡度定裸岩，花田阈值定成片花海。
     wetField: 0.045,
