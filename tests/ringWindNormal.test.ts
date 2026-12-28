@@ -76,7 +76,7 @@ describe('片叶风动时的法线传递', () => {
     expect(shader.fragmentShader).toContain(`grain*${RING.detail.mediumGrain.toFixed(3)}`);
     expect(RING.detail.mediumGrain).toBeGreaterThanOrEqual(0.055);
     expect(RING.detail.mediumGrain).toBeLessThanOrEqual(0.055);
-    expect(RING.detail.canopyMottle).toBeGreaterThanOrEqual(0.38);
+    expect(RING.detail.canopyMottle).toBeGreaterThanOrEqual(0.4);
     expect(RING.detail.canopyMottle).toBeLessThanOrEqual(0.4);
     expect(RING.detail.shoreLip).toBeGreaterThanOrEqual(0.2);
     expect(RING.detail.shoreLip).toBeLessThanOrEqual(0.2);

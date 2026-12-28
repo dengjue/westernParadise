@@ -449,7 +449,7 @@ it('近景树冠簇形随世界坐标错相，树形面数不变', () => {
   expect(RING.landscape.pineReach).toBeLessThanOrEqual(0.26);
   expect(RING.landscape.bambooSpread).toBeGreaterThanOrEqual(1.35);
   expect(RING.landscape.bambooSpread).toBeLessThanOrEqual(1.35);
-  expect(RING.detail.tintVariance).toBeGreaterThanOrEqual(0.105);
+  expect(RING.detail.tintVariance).toBeGreaterThanOrEqual(0.115);
   expect(RING.detail.tintVariance).toBeLessThan(0.12);
   expect(RING.detail.rockBlend).toBeGreaterThanOrEqual(0.52);
   expect(RING.detail.rockBlend).toBeLessThan(0.55);
@@ -539,7 +539,7 @@ it('贴地落瓣朝向错落，仍留在原有合并细景格内', () => {
   }
   expect(leaves).toBeGreaterThan(10);
   expect(angles.size).toBeGreaterThan(10);
-  expect(RING.detail.fallenAspect).toBeGreaterThanOrEqual(0.8);
+  expect(RING.detail.fallenAspect).toBeGreaterThanOrEqual(0.84);
   expect(RING.detail.fallenAspect).toBeLessThan(1);
   root.traverse((node) => {
     if (node instanceof Mesh) {

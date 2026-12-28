@@ -195,7 +195,7 @@ export const RING = {
   brush: { size: 256, height: 384, seed: 915, coverage: 0.22, wind: 0.14 },
   /** 世界坐标程序化细节强度；低档由编译期开关关掉高频部分。 */
   detail: {
-    tintVariance: 0.105,
+    tintVariance: 0.115,
     // 地表世界坐标斑驳强度：复用顶点插值，仅影响中/高/极高档，避免草坡过平。
     mottle: 0.55,
     // 中档无地表图集时的程序化细纹强度（高档走图集，低档关闭，东院林地共用）。
@@ -213,11 +213,11 @@ export const RING = {
     // 花廊格扇木条的世界坐标漆光幅度（生成期烘进顶点明暗）。
     latticeGlaze: 0.09,
     // 冠层明暗起伏：复用 gardenFine 顶点插值，让花簇与竹梢内侧更有层次。
-    canopyMottle: 0.38,
+    canopyMottle: 0.4,
     // 冠影与檐下暗部半径的世界坐标起伏幅度，打散规整椭圆边缘。
     shadeWobble: 0.21,
     // 贴地落瓣的短轴比例，配合随机方位角避免一片同向菱形。
-    fallenAspect: 0.8,
+    fallenAspect: 0.84,
     // 树冠投影烘进地形顶点色：半径按树高取，杏花偏冷紫、松偏青。
     canopyShade: {
       // 冠影接地强度：与檐下接触影同一层级，边缘由 shadeWobble 打散。
