@@ -451,7 +451,7 @@ it('近景树冠簇形随世界坐标错相，树形面数不变', () => {
   expect(RING.landscape.bambooSpread).toBeLessThanOrEqual(1.35);
   expect(RING.detail.tintVariance).toBeGreaterThanOrEqual(0.105);
   expect(RING.detail.tintVariance).toBeLessThan(0.12);
-  expect(RING.detail.rockBlend).toBeGreaterThanOrEqual(0.5);
+  expect(RING.detail.rockBlend).toBeGreaterThanOrEqual(0.52);
   expect(RING.detail.rockBlend).toBeLessThan(0.55);
   expect(RING.detail.fineField).toBeGreaterThanOrEqual(0.18);
   expect(RING.detail.wetBlend).toBeGreaterThanOrEqual(0.6);
@@ -460,10 +460,10 @@ it('近景树冠簇形随世界坐标错相，树形面数不变', () => {
   expect(RING.detail.shoreLipWidth).toBeGreaterThanOrEqual(2.0);
   expect(RING.detail.flowerStart).toBeGreaterThanOrEqual(0.62);
   expect(RING.detail.flowerStart).toBeLessThanOrEqual(0.64);
-  expect(RING.detail.shoreFade).toBeGreaterThanOrEqual(0.35);
+  expect(RING.detail.shoreFade).toBeGreaterThanOrEqual(0.37);
   expect(RING.detail.shoreFade).toBeLessThan(0.4);
-  expect(RING.detail.shoreWidth).toBeGreaterThanOrEqual(17);
-  expect(RING.detail.speckleRock).toBeGreaterThanOrEqual(0.011);
+  expect(RING.detail.shoreWidth).toBeGreaterThanOrEqual(18);
+  expect(RING.detail.speckleRock).toBeGreaterThanOrEqual(0.0115);
   expect(RING.detail.speckleRock).toBeLessThan(0.012);
   expect(RING.detail.mountainLowBand).toBeGreaterThanOrEqual(20);
   expect(RING.detail.mountainHighBand).toBeGreaterThanOrEqual(52);
