@@ -1,5 +1,11 @@
 # AGENT_TODO.md · 探索任务清单
 
+## 云水九境 · [208 号 207 版驻留与总览复核](02-方案/208-云水九境-207版驻留与总览复核.md)
+
+- [x] 0 基线：沿用 207 版单文件（SHA-256 5da97618…），不改运行时与预算；复用 `verify:endurance` 与 `final207-high` 九站实拍。
+- [x] 1 复核：301 s 循环九境 10 轮、154 采样 / 390 帧；程序链接 true、错误 0、外部请求 0；纹理稳定 62、几何 249–291 无后半程增长。
+- [x] 2 交付：`npm run verify` 55 文件 / 386 项、`check:links`、`verify:endurance`、`verify:budget -- final207`、`manifest -- final207` 全通过；单文件 1,572,506 字节（低于 1.5 MiB 硬上限 358 字节）不变。[当前总览](reports/九境总览-207.jpg)。
+
 ## 云水九境 · [207 号山岚雾带与湿岸接界再柔](02-方案/207-云水九境-山岚雾带与湿岸接界再柔.md)
 
 - [x] 0 基线：冻结 206 版单文件（SHA-256 ebd9f45b…）与五组 45 张实拍；`mountainVeil` 0.74 → 0.745、`mountainLowBand/HighBand` 20/52 → 22/55、`shoreLipWidth` 2.0 → 2.2。
