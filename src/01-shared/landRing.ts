@@ -59,11 +59,11 @@ export const RING = {
     cliffCount: 25,
     basinRadius: 11.0,
     // 水绢左右边缘的横波幅度（米，明暗按同相位小幅错开；顶行仍贴岩唇）。
-    ribbonWave: { cross: 0.14, drop: 0.2, shade: 0.09 },
+    ribbonWave: { cross: 0.15, drop: 0.2, shade: 0.1 },
     // 水潭落水泡沫的微光幅度，配合世界坐标方位错向。
-    foamGlint: 0.12,
+    foamGlint: 0.13,
     // 共用崖石原语的世界坐标色斑幅度（生成期烘进顶点明暗，打散整片同色）。
-    cragPatina: 0.11,
+    cragPatina: 0.12,
     trees: [
       [-14, -2, 12],
       // 上段落水右缘的崖松向外错开 3 米，让白练与岩壁分界更清晰。
