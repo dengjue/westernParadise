@@ -633,8 +633,12 @@ it('松岭三松留在岭内，右翼松与观景亭右檐横向错开', () => {
   const yaw = (52 * Math.PI) / 180;
   const [dx, dz] = pines[1]!;
   const lateral = -Math.cos(yaw) * dx! + Math.sin(yaw) * dz!;
-  expect(lateral).toBeGreaterThan(16.5);
+  expect(lateral).toBeGreaterThan(18);
   expect(lateral).toBeLessThan(24);
+  // 右翼近石与松树同向同距微移，保持石底与树基的相对落位。
+  const ledge = RING.overlook.ledges[3]!;
+  expect(dx! - ledge[0]).toBe(0);
+  expect(dz! - ledge[1]).toBe(14);
 });
 
 it('九境落点可步行，三轮驻留切换后草叶全部释放，远近轮廓互斥', () => {
