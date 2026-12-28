@@ -230,13 +230,13 @@ export const RING = {
     contactTint: [0.72, 0.8, 0.78],
     // 水线两侧一米的湿岸接触影，柔和衔接岸与水。
     shoreLip: 0.2,
-    shoreLipWidth: 2.0,
+    shoreLipWidth: 2.2,
     // 中心区与外环地形接界的暖石过渡带：宽幅、强度、起伏频率与错边幅度。
     borderBand: { width: 22, strength: 0.65, noise: 0.05, jitter: 9 },
     // 山腰两道雾带的顶点色混合权重，适配三层远岫减面后的柔和山肩。
-    mountainVeil: 0.74,
-    mountainLowBand: 20,
-    mountainHighBand: 52,
+    mountainVeil: 0.745,
+    mountainLowBand: 22,
+    mountainHighBand: 55,
     shoreFade: 0.37,
     shoreWidth: 18,
     speckleRock: 0.0115,
