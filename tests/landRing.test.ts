@@ -390,6 +390,7 @@ it('月洞至松岭与竹径中段的过渡点密度达标，补景仍避开可�
   expect(density(-240, -59)).toBeGreaterThanOrEqual(30);
   expect(density(-240, -71)).toBeGreaterThanOrEqual(30);
   expect(density(-240, -83)).toBeGreaterThanOrEqual(30);
+  expect(density(-240, -167)).toBeGreaterThanOrEqual(30);
   expect(density(132, -240)).toBeGreaterThanOrEqual(30);
   expect(density(228, -240)).toBeGreaterThanOrEqual(30);
   mesh.geometry.dispose();
