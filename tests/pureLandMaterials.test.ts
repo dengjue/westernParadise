@@ -61,7 +61,8 @@ describe('createPureLandMaterialsSteps cancellation', () => {
     let result = steps.next();
     while (!result.done) result = steps.next();
 
-    expect(LAND_CRAFT.material.carvedStone.bump).toBe(0.014);
+    expect(LAND_CRAFT.material.carvedStone.bump).toBe(0.015);
+    expect(LAND_CRAFT.material.carvedStone.bump).toBeLessThan(0.016);
     expect(result.value.carvedStone.bumpScale).toBe(LAND_CRAFT.material.carvedStone.bump);
 
     const values = Object.values(result.value).flatMap((value) =>
