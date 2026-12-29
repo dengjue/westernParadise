@@ -438,6 +438,11 @@ it('竹篱桩身微倾错落且不侵占可走带，地标面数不变', () => {
   mesh.geometry.dispose();
 });
 
+it('近景树皮纤维微提强度并保持既有安全上限', () => {
+  expect(RING.detail.barkGrain).toBe(0.29);
+  expect(RING.detail.barkGrain).toBeLessThan(0.3);
+});
+
 it('近景树冠簇形随世界坐标错相，树形面数不变', () => {
   expect(RING.crownVariety.branchBend).toBe(0.055);
   const tree = (x: number, z: number) => {

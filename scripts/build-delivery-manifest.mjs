@@ -428,6 +428,8 @@ const artifacts = [
   'reports/裸岩斑点对照-237-238.jpg',
   '02-方案/239-云水九境-杏枝弯折幅度微调.md',
   'reports/杏枝弯折对照-238-239.jpg',
+  '02-方案/240-云水九境-近景树皮纤维细节微调.md',
+  'reports/树皮纤维对照-239-240.jpg',
 ].map((path) => ({ path, bytes: statSync(path).size }));
 
 const todo = readFileSync('AGENT_TODO.md', 'utf8');
