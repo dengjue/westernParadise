@@ -13,7 +13,6 @@ import { createRingSteps } from '@/06-world/land/RingWorld';
 import { approaches, horizon, landscape } from '@/06-world/land/RingLandscape';
 import { RingBatch } from '@/06-world/land/RingBatch';
 import { landmarks } from '@/06-world/land/RingLandmarks';
-import { wayside } from '@/06-world/land/RingWayside';
 import { groveTree } from '@/06-world/land/RingFlora';
 import { cascade } from '@/06-world/land/RingSpring';
 
@@ -351,17 +350,20 @@ it('花田阈值收敛使杏坡花斑更连贯，地形面数不变', () => {
   expect(now.pink).toBeGreaterThan(before.pink);
 });
 
-it('月洞至松岭与南口过渡点密度复核，补景仍避开可走带', () => {
+it('外环过渡点密度复核，补景仍避开可走带', () => {
   for (const [x, z] of RING.journey.rocks)
     expect(ringDistance(x, z)).toBeGreaterThan(RING.width + 2);
   const southRock = RING.journey.rocks[4]!;
   expect(southRock).toEqual([68, 232, 1.6]);
   expect(RING.journey.rocks.map(([x, z]) => [x, z])).not.toContainEqual([132, -248]);
+  expect(RING.journey.rocks[0]).toEqual([-45, 249, 2.4]);
+  expect(RING.journey.rocks.map(([x, z]) => [x, z])).not.toContainEqual([-246, -191]);
   expect(ringDistance(68, 232)).toBeGreaterThan(RING.width + 2);
   expect(landTerrainHeight(68, 232)).toBeGreaterThan(1.5);
+  expect(ringDistance(-45, 249)).toBeGreaterThan(RING.width + 2);
   const batch = new RingBatch();
+  // landmarks() 内部已调用 wayside()；在这里重复调用会把补景顶点统计两次。
   landmarks(batch, new Rng(37));
-  wayside(batch);
   for (const region of LAND_WORLD.regions) {
     if (region.id === 'core-court' || region.id === 'east-water-court') continue;
     const local = landscape(region, resolveLandRegionSeed(37, region.id)!);
@@ -388,31 +390,29 @@ it('月洞至松岭与南口过渡点密度复核，补景仍避开可走带', (
   expect(slopeRock).toBeDefined();
   expect(Math.hypot(-228 + 240, -102 + 89.5)).toBeGreaterThanOrEqual(16);
   expect(landTerrainHeight(-228, -102)).toBeGreaterThan(2);
-  // 近石落在西北末端坡面而非可走带。
-  const northwestRock = RING.journey.rocks.find(([x, z]) => x === -246 && z === -191);
-  expect(northwestRock).toBeDefined();
-  expect(landTerrainHeight(-246, -191)).toBeGreaterThan(1.5);
-  expect(ringDistance(-246, -191)).toBeGreaterThan(RING.width + 2);
   expect(density(-240, -47)).toBeGreaterThanOrEqual(30);
   expect(density(-240, -59)).toBeGreaterThanOrEqual(30);
   expect(density(-240, -71)).toBeGreaterThanOrEqual(30);
   expect(density(-240, -83)).toBeGreaterThanOrEqual(30);
   expect(density(-240, -167)).toBeGreaterThanOrEqual(30);
-  expect(density(-240, -191)).toBeGreaterThan(0);
   // 东北缘移走近石后密度下降；此处保留稀疏但非空的既有地景即可。
   expect(density(132, -240)).toBeGreaterThan(0);
   expect(density(228, -240)).toBeGreaterThanOrEqual(30);
-  // 东南→南 168m/180m/192m 三个采样点；18/58/10 为 seed 37 的确定结果。
+  // 249 号在东南→南段的同口径采样，wayside 只统计一次。
   const transitionLength = Math.hypot(240, 60);
-  const transitionChecks: readonly (readonly [number, number])[] = [
-    [168, 18],
-    [180, 58],
-    [192, 10],
+  const southeastChecks: readonly (readonly [number, number])[] = [
+    [168, 9],
+    [180, 29],
+    [192, 5],
   ];
-  for (const [distance, expected] of transitionChecks) {
+  for (const [distance, expected] of southeastChecks) {
     const transitionT = distance / transitionLength;
     expect(density(240 * (1 - transitionT), 180 + 60 * transitionT)).toBe(expected);
   }
+  // 250 号在南→西南段补回两个稀疏点；西北 252m 的既有低点回落需如实保持可追踪。
+  expect(density(-36, 240)).toBe(23);
+  expect(density(-48, 240)).toBe(29);
+  expect(density(-240, -191)).toBe(0);
   mesh.geometry.dispose();
 });
 
