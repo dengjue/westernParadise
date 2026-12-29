@@ -361,6 +361,9 @@ it('外环过渡点密度复核，补景仍避开可走带', () => {
   expect(ringDistance(68, 232)).toBeGreaterThan(RING.width + 2);
   expect(landTerrainHeight(68, 232)).toBeGreaterThan(1.5);
   expect(ringDistance(-45, 249)).toBeGreaterThan(RING.width + 2);
+  expect(RING.journey.rocks[2]).toEqual([-192, -252, 2.2]);
+  expect(RING.journey.rocks.map(([x, z]) => [x, z])).not.toContainEqual([-228, -102]);
+  expect(ringDistance(-192, -252)).toBeGreaterThan(RING.width + 2);
   const batch = new RingBatch();
   // landmarks() 内部已调用 wayside()；在这里重复调用会把补景顶点统计两次。
   landmarks(batch, new Rng(37));
@@ -386,10 +389,6 @@ it('外环过渡点密度复核，补景仍避开可走带', () => {
     return count;
   };
   // 既有移位补景要进入目标采样半径；末端计数如实保留 30 点阈值边缘。
-  const slopeRock = RING.journey.rocks.find(([x, z]) => x === -228 && z === -102);
-  expect(slopeRock).toBeDefined();
-  expect(Math.hypot(-228 + 240, -102 + 89.5)).toBeGreaterThanOrEqual(16);
-  expect(landTerrainHeight(-228, -102)).toBeGreaterThan(2);
   expect(density(-240, -47)).toBeGreaterThanOrEqual(30);
   expect(density(-240, -59)).toBeGreaterThanOrEqual(30);
   expect(density(-240, -71)).toBeGreaterThanOrEqual(30);
@@ -409,10 +408,12 @@ it('外环过渡点密度复核，补景仍避开可走带', () => {
     const transitionT = distance / transitionLength;
     expect(density(240 * (1 - transitionT), 180 + 60 * transitionT)).toBe(expected);
   }
-  // 250 号在南→西南段补回两个稀疏点；西北 252m 的既有低点回落需如实保持可追踪。
+  // 250 号在南→西南段补回两个稀疏点；251 号补西北→北 48m，同时记录西→西北 168m 回落。
   expect(density(-36, 240)).toBe(23);
   expect(density(-48, 240)).toBe(29);
   expect(density(-240, -191)).toBe(0);
+  expect(density(-192, -240)).toBe(29);
+  expect(density(-240, -107)).toBe(22);
   mesh.geometry.dispose();
 });
 
