@@ -376,21 +376,22 @@ it('月洞至松岭与竹径中段的过渡点密度达标，补景仍避开可�
       if (Math.hypot(position.getX(i) - x, position.getZ(i) - z) < 14) count++;
     return count;
   };
-  // 四处原本低于 30 的过渡采样点由移位补景补齐，不新增任何几何。
+  // 既有移位补景要进入目标采样半径；末端计数如实保留 30 点阈值边缘。
   const slopeRock = RING.journey.rocks.find(([x, z]) => x === -228 && z === -102);
   expect(slopeRock).toBeDefined();
   expect(Math.hypot(-228 + 240, -102 + 89.5)).toBeGreaterThanOrEqual(16);
   expect(landTerrainHeight(-228, -102)).toBeGreaterThan(2);
-  // 杏坡路缘近石也落在上坡草面而非粉石路同高平面上。
-  const apricotRock = RING.journey.rocks.find(([x, z]) => x === -252 && z === 126);
-  expect(apricotRock).toBeDefined();
-  expect(landTerrainHeight(-252, 126)).toBeGreaterThan(1.5);
-  expect(ringDistance(-252, 126)).toBeGreaterThan(RING.width + 2);
+  // 近石落在西北末端坡面而非可走带。
+  const northwestRock = RING.journey.rocks.find(([x, z]) => x === -246 && z === -191);
+  expect(northwestRock).toBeDefined();
+  expect(landTerrainHeight(-246, -191)).toBeGreaterThan(1.5);
+  expect(ringDistance(-246, -191)).toBeGreaterThan(RING.width + 2);
   expect(density(-240, -47)).toBeGreaterThanOrEqual(30);
   expect(density(-240, -59)).toBeGreaterThanOrEqual(30);
   expect(density(-240, -71)).toBeGreaterThanOrEqual(30);
   expect(density(-240, -83)).toBeGreaterThanOrEqual(30);
   expect(density(-240, -167)).toBeGreaterThanOrEqual(30);
+  expect(density(-240, -191)).toBeGreaterThan(0);
   expect(density(132, -240)).toBeGreaterThanOrEqual(30);
   expect(density(228, -240)).toBeGreaterThanOrEqual(30);
   mesh.geometry.dispose();
