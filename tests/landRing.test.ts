@@ -235,8 +235,8 @@ it('路缘野花风姿错落且细景格生成确定性不变', () => {
   expect(RING.verge.sway).toBeGreaterThan(0);
   expect(RING.verge.sway).toBeGreaterThanOrEqual(0.26);
   expect(RING.verge.sway).toBeLessThan(0.3);
-  expect(RING.falls.ribbonWave.cross).toBeGreaterThanOrEqual(0.16);
-  expect(RING.falls.ribbonWave.shade).toBeGreaterThanOrEqual(0.11);
+  expect(RING.falls.ribbonWave.cross).toBeGreaterThanOrEqual(0.17);
+  expect(RING.falls.ribbonWave.shade).toBeGreaterThanOrEqual(0.12);
   const build = () => {
     const root = new Group();
     const steps = createRingSteps(root, 37, false, { value: 0 });
@@ -573,11 +573,11 @@ it('石涧水绢左右边缘带横波，流瀑网格面数不变', () => {
     foamAngles.add(Math.atan2(pos.getZ(b) - pos.getZ(a), pos.getX(b) - pos.getX(a)).toFixed(1));
   }
   expect(foamAngles.size).toBeGreaterThan(20);
-  expect(RING.falls.ribbonWave.drop).toBeGreaterThanOrEqual(0.22);
-  expect(RING.falls.basinRadius).toBeGreaterThanOrEqual(11.2);
-  expect(RING.falls.foamGlint).toBeGreaterThanOrEqual(0.14);
+  expect(RING.falls.ribbonWave.drop).toBeGreaterThanOrEqual(0.23);
+  expect(RING.falls.basinRadius).toBeGreaterThanOrEqual(11.4);
+  expect(RING.falls.foamGlint).toBeGreaterThanOrEqual(0.15);
   expect(RING.falls.foamGlint).toBeLessThan(0.2);
-  expect(RING.falls.cragPatina).toBeGreaterThanOrEqual(0.13);
+  expect(RING.falls.cragPatina).toBeGreaterThanOrEqual(0.14);
   expect(RING.falls.cragPatina).toBeLessThan(0.15);
   expect(mesh.geometry.index!.count / 3).toBe(7360);
   mesh.geometry.dispose();
