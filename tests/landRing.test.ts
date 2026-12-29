@@ -446,7 +446,8 @@ it('近景树皮纤维微提强度并保持既有安全上限', () => {
 });
 
 it('近景树冠簇形随世界坐标错相，树形面数不变', () => {
-  expect(RING.crownVariety.branchBend).toBe(0.055);
+  expect(RING.crownVariety.branchBend).toBe(0.065);
+  expect(RING.crownVariety.branchBend).toBeLessThan(0.07);
   const tree = (x: number, z: number) => {
     const batch = new RingBatch();
     groveTree(batch, 402130, x, 0, z, 10, 'apricot');
