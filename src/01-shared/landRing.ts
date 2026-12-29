@@ -216,7 +216,7 @@ export const RING = {
     // 细水丝的低频涌动幅度（低档由 RING_LOW 关掉，东池水面共用）。
     waterSwell: 0.35,
     // 树皮纵纹强度（低档由 RING_LOW 关掉；略提近景辨识度，波纹疏密沿世界坐标变化）。
-    barkGrain: 0.33,
+    barkGrain: 0.34,
     // 门楼与花廊瓦垄的釉色明暗幅度（生成期烘进顶点色）。
     roofTileGlaze: 0.1,
     // 灯顶与潭沫圆盘的折皱幅度及 Z 向相位，避免一排圆盘同褶。
@@ -311,6 +311,8 @@ export const RING = {
       { peaks: 52, sides: 8, gap: 125, top: 'mist', foot: 'mistFoot', scale: 1.5 },
       { peaks: 44, sides: 7, gap: 195, top: 'farRidge', foot: 'farFoot', scale: 2.1 },
     ],
+    // 远林冠缘固定四边；世界坐标折皱仍保留轮廓变化，避免远景多边数堆叠过密。
+    farCanopySides: 4,
     footY: -12,
     radius: 82,
   },

@@ -226,17 +226,20 @@ it('杏枝带折面弯折并独占树皮编码，近景树形面数不增', () =
   mesh.geometry.dispose();
 });
 
-it('远林树冠轮廓随世界坐标错相，远近树形面数不变', () => {
-  const distant = (x: number, z: number) => {
+it('远林树冠轮廓随坐标错相并按配置减面', () => {
+  const distant = (seed: number, x: number, z: number) => {
     const batch = new RingBatch();
-    groveTree(batch, 402130, x, 0, z, 12, 'pine', true);
+    groveTree(batch, seed, x, 0, z, 12, 'pine', true);
     return batch.mesh(new MeshBasicMaterial(), 'distant');
   };
-  const a = distant(-120, 180),
-    b = distant(80, -60);
-  // 远林减面配对后，种子 402130 的示例树由 26 收为 22 三角形。
+  const a = distant(402130, -120, 180),
+    b = distant(402130, 80, -60),
+    reduced = distant(402131, 80, -60);
+  expect(RING.landscape.farCanopySides).toBe(4);
+  // 四边远林仍由世界坐标错相打破重复；奇数 seed 三团冠缘各减两面，偶数 seed 结构不变。
   expect(a.geometry.index!.count / 3).toBe(22);
   expect(b.geometry.index!.count / 3).toBe(22);
+  expect(reduced.geometry.index!.count / 3).toBe(30);
   // 每株远林的第一枚 canopy 顶点就是偏心亮顶，借表面编码排除木质树干。
   const topOffset = (mesh: Mesh, x: number, z: number): [number, number] => {
     const pos = mesh.geometry.getAttribute('position');
@@ -249,6 +252,7 @@ it('远林树冠轮廓随世界坐标错相，远近树形面数不变', () => {
   expect(topOffset(a, -120, 180)).not.toEqual(topOffset(b, 80, -60));
   a.geometry.dispose();
   b.geometry.dispose();
+  reduced.geometry.dispose();
 });
 
 it('路缘野花风姿错落且细景格生成确定性不变', () => {
@@ -303,7 +307,7 @@ it('门楼瓦垄带世界坐标釉色明暗，地标面数不变', () => {
   expect(RING.detail.roofTileGlaze).toBeLessThan(0.15);
   expect(RING.detail.latticeGlaze).toBeGreaterThanOrEqual(0.1);
   expect(RING.detail.latticeGlaze).toBeLessThan(0.15);
-  expect(mesh.geometry.index!.count / 3).toBe(17593);
+  expect(mesh.geometry.index!.count / 3).toBe(17587);
   mesh.geometry.dispose();
 });
 
@@ -456,12 +460,12 @@ it('竹篱桩身微倾错落且不侵占可走带，地标面数不变', () => {
     if (z > -RING.half - 12 || z < -RING.half + 12) continue;
     expect(ringDistance(x, z)).toBeGreaterThan(RING.width);
   }
-  expect(mesh.geometry.index!.count / 3).toBe(17593);
+  expect(mesh.geometry.index!.count / 3).toBe(17587);
   mesh.geometry.dispose();
 });
 
 it('近景树皮纤维微提强度并保持既有安全上限', () => {
-  expect(RING.detail.barkGrain).toBe(0.33);
+  expect(RING.detail.barkGrain).toBe(0.34);
   expect(RING.detail.barkGrain).toBeLessThanOrEqual(0.34);
 });
 
@@ -640,7 +644,7 @@ it('石涧潭面与流水共用表面编码，地标合并网格面数不增', (
   let water = 0;
   for (let i = 0; i < uv.count; i++) if (uv.getY(i) === RING.surface.water) water++;
   expect(water).toBeGreaterThan(700);
-  expect(mesh.geometry.index!.count / 3).toBe(17593);
+  expect(mesh.geometry.index!.count / 3).toBe(17587);
   mesh.geometry.dispose();
 });
 

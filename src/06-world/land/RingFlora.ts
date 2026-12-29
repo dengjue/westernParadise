@@ -275,8 +275,8 @@ export function groveTree(
     }
     const depth = r * (pine ? 0.37 : 0.68);
     if (distant) {
-      // 与近景细节增加配对：远林冠缘收为 4–5 边，世界坐标错相仍避免剪影重复。
-      tuft(batch, cx, cy, cz, r * 1.24, depth, angle, lit, shadow, 4 + (seed % 2));
+      // 与近景树皮细节配对：远林统一四边少压面，折皱仍按世界坐标错相保持剪影变化。
+      tuft(batch, cx, cy, cz, r * 1.24, depth, angle, lit, shadow, landscape.farCanopySides);
       continue;
     }
     spray(

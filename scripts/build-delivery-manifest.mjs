@@ -452,6 +452,8 @@ const artifacts = [
   'reports/南西南外环过渡对照-249-250.jpg',
   '02-方案/251-云水九境-西北至北段过渡补石.md',
   'reports/西北北段过渡对照-250-251.jpg',
+  '02-方案/252-云水九境-近景树皮纤维与远林减面配对.md',
+  'reports/树皮纤维远林减面对照-251-252.jpg',
 ].map((path) => ({ path, bytes: statSync(path).size }));
 
 const todo = readFileSync('AGENT_TODO.md', 'utf8');
