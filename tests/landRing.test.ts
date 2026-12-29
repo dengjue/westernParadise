@@ -16,6 +16,26 @@ import { landmarks } from '@/06-world/land/RingLandmarks';
 import { groveTree } from '@/06-world/land/RingFlora';
 import { cascade } from '@/06-world/land/RingSpring';
 
+it('裸岩稀疏斑点只微调既有顶点色阈值', () => {
+  expect(RING.detail.speckleRock).toBe(0.013);
+  expect(RING.detail.speckleRock).toBeLessThanOrEqual(0.015);
+  const region = LAND_WORLD.regions.find((item) => item.id === 'southwest-garden')!;
+  const seed = resolveLandRegionSeed(37, region.id)!;
+  const near = landscape(region, seed).mesh(
+    new MeshBasicMaterial({ vertexColors: true }),
+    'rock-speckle-near',
+  );
+  const far = landscape(region, seed, true).mesh(
+    new MeshBasicMaterial({ vertexColors: true }),
+    'rock-speckle-far',
+  );
+  expect(near.geometry.index!.count).toBeGreaterThan(0);
+  expect(far.geometry.index!.count).toBeGreaterThan(0);
+  expect(far.geometry.index!.count).toBeLessThan(near.geometry.index!.count);
+  near.geometry.dispose();
+  far.geometry.dispose();
+});
+
 it('六处小品在水面以上、坡上有基础，门廊与花枝给主路留出净高', () => {
   const batch = new RingBatch();
   landmarks(batch, new Rng(37));
@@ -464,7 +484,7 @@ it('近景树冠簇形随世界坐标错相，树形面数不变', () => {
   expect(RING.detail.shoreFade).toBeLessThan(0.4);
   expect(RING.detail.shoreWidth).toBeGreaterThanOrEqual(21);
   expect(RING.detail.speckleRock).toBeGreaterThanOrEqual(0.0119);
-  expect(RING.detail.speckleRock).toBeLessThan(0.012);
+  expect(RING.detail.speckleRock).toBeLessThanOrEqual(0.013);
   expect(RING.detail.mountainLowBand).toBeGreaterThanOrEqual(23);
   expect(RING.detail.mountainHighBand).toBeGreaterThanOrEqual(56);
   expect(RING.falls.trees).toHaveLength(4);

@@ -240,7 +240,8 @@ export const RING = {
     mountainHighBand: 56,
     shoreFade: 0.395,
     shoreWidth: 21,
-    speckleRock: 0.0119,
+    // 裸岩斑点仅提高生成期顶点色命中率，沿用哈希点位与既有岩色混合。
+    speckleRock: 0.013,
     rockBlend: 0.54,
     // 生成期地貌色：两层值噪声定湿/干，坡度定裸岩，花田阈值定成片花海。
     wetField: 0.045,
