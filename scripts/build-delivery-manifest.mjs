@@ -446,6 +446,8 @@ const artifacts = [
   'reports/杏枝弯折对照-246-247.jpg',
   '02-方案/248-云水九境-中心白石细颗粒微调.md',
   'reports/中心白石细颗粒对照-247-248.jpg',
+  '02-方案/249-云水九境-东南至南口过渡补石.md',
+  'reports/南口过渡近石对照-248-249.jpg',
 ].map((path) => ({ path, bytes: statSync(path).size }));
 
 const todo = readFileSync('AGENT_TODO.md', 'utf8');

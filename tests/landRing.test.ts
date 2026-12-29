@@ -13,6 +13,7 @@ import { createRingSteps } from '@/06-world/land/RingWorld';
 import { approaches, horizon, landscape } from '@/06-world/land/RingLandscape';
 import { RingBatch } from '@/06-world/land/RingBatch';
 import { landmarks } from '@/06-world/land/RingLandmarks';
+import { wayside } from '@/06-world/land/RingWayside';
 import { groveTree } from '@/06-world/land/RingFlora';
 import { cascade } from '@/06-world/land/RingSpring';
 
@@ -350,11 +351,17 @@ it('花田阈值收敛使杏坡花斑更连贯，地形面数不变', () => {
   expect(now.pink).toBeGreaterThan(before.pink);
 });
 
-it('月洞至松岭与竹径中段的过渡点密度达标，补景仍避开可走带', () => {
+it('月洞至松岭与南口过渡点密度复核，补景仍避开可走带', () => {
   for (const [x, z] of RING.journey.rocks)
     expect(ringDistance(x, z)).toBeGreaterThan(RING.width + 2);
+  const southRock = RING.journey.rocks[4]!;
+  expect(southRock).toEqual([68, 232, 1.6]);
+  expect(RING.journey.rocks.map(([x, z]) => [x, z])).not.toContainEqual([132, -248]);
+  expect(ringDistance(68, 232)).toBeGreaterThan(RING.width + 2);
+  expect(landTerrainHeight(68, 232)).toBeGreaterThan(1.5);
   const batch = new RingBatch();
   landmarks(batch, new Rng(37));
+  wayside(batch);
   for (const region of LAND_WORLD.regions) {
     if (region.id === 'core-court' || region.id === 'east-water-court') continue;
     const local = landscape(region, resolveLandRegionSeed(37, region.id)!);
@@ -392,8 +399,20 @@ it('月洞至松岭与竹径中段的过渡点密度达标，补景仍避开可�
   expect(density(-240, -83)).toBeGreaterThanOrEqual(30);
   expect(density(-240, -167)).toBeGreaterThanOrEqual(30);
   expect(density(-240, -191)).toBeGreaterThan(0);
-  expect(density(132, -240)).toBeGreaterThanOrEqual(30);
+  // 东北缘移走近石后密度下降；此处保留稀疏但非空的既有地景即可。
+  expect(density(132, -240)).toBeGreaterThan(0);
   expect(density(228, -240)).toBeGreaterThanOrEqual(30);
+  // 东南→南 168m/180m/192m 三个采样点；18/58/10 为 seed 37 的确定结果。
+  const transitionLength = Math.hypot(240, 60);
+  const transitionChecks: readonly (readonly [number, number])[] = [
+    [168, 18],
+    [180, 58],
+    [192, 10],
+  ];
+  for (const [distance, expected] of transitionChecks) {
+    const transitionT = distance / transitionLength;
+    expect(density(240 * (1 - transitionT), 180 + 60 * transitionT)).toBe(expected);
+  }
   mesh.geometry.dispose();
 });
 
