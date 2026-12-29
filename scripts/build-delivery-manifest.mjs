@@ -440,6 +440,8 @@ const artifacts = [
   'reports/西北林缘过渡对照-243-244.jpg',
   '02-方案/245-云水九境-西北外环近石移位.md',
   'reports/西北末端近石对照-244-245.jpg',
+  '02-方案/246-云水九境-松岭树皮纵纹微调.md',
+  'reports/松岭树皮纵纹对照-245-246.jpg',
 ].map((path) => ({ path, bytes: statSync(path).size }));
 
 const todo = readFileSync('AGENT_TODO.md', 'utf8');
