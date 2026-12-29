@@ -432,6 +432,8 @@ const artifacts = [
   'reports/树皮纤维对照-239-240.jpg',
   '02-方案/241-云水九境-雕饰石面浅凹凸细节微调.md',
   'reports/雕饰石凹凸对照-240-241.jpg',
+  '02-方案/242-云水九境-近景石材细颗粒微调.md',
+  'reports/近景石材细颗粒对照-241-242.jpg',
 ].map((path) => ({ path, bytes: statSync(path).size }));
 
 const todo = readFileSync('AGENT_TODO.md', 'utf8');
