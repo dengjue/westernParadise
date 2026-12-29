@@ -413,6 +413,8 @@ const artifacts = [
   'reports/叠泉水色对照-229-231.jpg',
   '02-方案/232-云水九境-231版驻留与总览复核.md',
   'reports/九境总览-231.jpg',
+  '02-方案/233-云水九境-脚下软影与路缘花灌收口.md',
+  'reports/脚影花灌对照-231-233.jpg',
 ].map((path) => ({ path, bytes: statSync(path).size }));
 
 const todo = readFileSync('AGENT_TODO.md', 'utf8');
