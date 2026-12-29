@@ -439,6 +439,7 @@ it('竹篱桩身微倾错落且不侵占可走带，地标面数不变', () => {
 });
 
 it('近景树冠簇形随世界坐标错相，树形面数不变', () => {
+  expect(RING.crownVariety.branchBend).toBe(0.055);
   const tree = (x: number, z: number) => {
     const batch = new RingBatch();
     groveTree(batch, 402130, x, 0, z, 10, 'apricot');

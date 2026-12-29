@@ -23,7 +23,8 @@ function branch(
   // 由世界坐标推导一个小肘部与三棱侧面的折角：两环按方位错开后，
   // 每个侧面沿对角线折出弧度，直杆因此在近景读成带枝节的弯枝。
   // 幅度不超过半径，枝条两端仍埋在树干与花簇内；顶点与三角形数完全不变。
-  const bend = Math.min(radius * 1.4, length * 0.05);
+  // 小幅抬高长度项弯折，让近景枝段少一点直杆感；半径限幅保证端点仍埋在相邻构件内。
+  const bend = Math.min(radius * 1.4, length * RING.crownVariety.branchBend);
   const elbow = Math.sin(x * 0.9 + y * 0.7 + z * 1.1) * bend;
   const px = -dz / length,
     pz = dx / length;
