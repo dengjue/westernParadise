@@ -1,6 +1,6 @@
 import { CanvasTexture, Material, MeshStandardMaterial, Texture } from 'three';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { LAND_ATMOSPHERE, LAND_PMREM_ATLAS, RING } from '../src/01-shared';
+import { LAND_ATMOSPHERE, LAND_CRAFT, LAND_PMREM_ATLAS, RING } from '../src/01-shared';
 import { Rng } from '../src/02-core';
 import type { CanvasFactory, PureLandMaterials } from '../src/05-materials';
 import { createPureLandMaterialsSteps } from '../src/05-materials';
@@ -60,6 +60,9 @@ describe('createPureLandMaterialsSteps cancellation', () => {
     const steps = createPureLandMaterialsSteps(createCanvasFactory(), 789, 1);
     let result = steps.next();
     while (!result.done) result = steps.next();
+
+    expect(LAND_CRAFT.material.carvedStone.bump).toBe(0.014);
+    expect(result.value.carvedStone.bumpScale).toBe(LAND_CRAFT.material.carvedStone.bump);
 
     const values = Object.values(result.value).flatMap((value) =>
       Array.isArray(value) ? value : [value],
