@@ -434,7 +434,9 @@ it('外环过渡点密度复核，补景仍避开可走带', () => {
   expect(density(-180, -240)).toBeGreaterThanOrEqual(30);
   expect(density(-168, -240)).toBeGreaterThanOrEqual(30);
   expect(density(-240, -191)).toBe(0);
-  expect(density(-240, -107)).toBe(22);
+  // 256 号将既有近石前移：156m 至少补到 20，168m 达到路线提示线。
+  expect(density(-240, -95)).toBeGreaterThanOrEqual(20);
+  expect(density(-240, -107)).toBeGreaterThanOrEqual(30);
   mesh.geometry.dispose();
 });
 
