@@ -270,7 +270,7 @@ export const RING = {
   },
   /**
    * 分区微染：只改顶点色的 RGB 比例，不为每个分区新建材质。
-   * 主色仍由 RING.colors 决定，这里只给松岭偏冷、芦汀偏暖等轻微倾向。
+   * 主色仍由 RING.colors 决定；杏坡色调略向南前庭与西园邻色收拢，避免边界跳变。
    */
   regionalTint: {
     'northwest-ridge': [0.94, 1.03, 1.01],
@@ -279,7 +279,7 @@ export const RING = {
     'east-water-court': [0.97, 1.03, 1.05],
     'southeast-garden': [1.11, 1.03, 0.84],
     'south-forecourt': [1, 1.04, 0.97],
-    'southwest-garden': [1.12, 0.95, 1.05],
+    'southwest-garden': [1.1, 0.97, 1.04],
     'west-garden': [0.98, 1, 1.04],
     'core-court': [1, 1, 1],
   } as Readonly<Record<string, readonly [number, number, number]>>,

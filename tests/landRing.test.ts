@@ -16,6 +16,17 @@ import { landmarks } from '@/06-world/land/RingLandmarks';
 import { groveTree } from '@/06-world/land/RingFlora';
 import { cascade } from '@/06-world/land/RingSpring';
 
+it('杏坡分区微染向相邻园区轻微收拢并保留花坡暖色方向', () => {
+  const tint = RING.regionalTint;
+  const apricot = tint['southwest-garden']!,
+    forecourt = tint['south-forecourt']!,
+    west = tint['west-garden']!;
+  expect(apricot).toEqual([1.1, 0.97, 1.04]);
+  expect(apricot[0]).toBeGreaterThan(forecourt[0]);
+  expect(apricot[1]).toBeLessThan(forecourt[1]);
+  expect(apricot[2]).toBeCloseTo(west[2]);
+});
+
 it('裸岩稀疏斑点只微调既有顶点色阈值', () => {
   expect(RING.detail.speckleRock).toBe(0.013);
   expect(RING.detail.speckleRock).toBeLessThanOrEqual(0.015);
@@ -319,7 +330,7 @@ it('杏坡与竹径的分区微染拉开暖粉与青翠色差', () => {
   expect(bamboo[1]).toBeGreaterThan(bamboo[0]);
   expect(bamboo[1]).toBeGreaterThan(bamboo[2]);
   expect(apricot[0] - bamboo[0]).toBeGreaterThan(0.18);
-  expect(apricot[0]).toBeGreaterThanOrEqual(1.12);
+  expect(apricot[0]).toBeGreaterThanOrEqual(1.1);
   const reed = RING.regionalTint['southeast-garden']!;
   expect(reed[0]).toBeGreaterThanOrEqual(1.11);
   const spring = RING.regionalTint['northeast-spring']!;

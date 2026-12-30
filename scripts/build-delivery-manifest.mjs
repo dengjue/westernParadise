@@ -458,6 +458,8 @@ const artifacts = [
   'reports/final253-transition-high-0.jpg',
   '02-方案/254-云水九境-白石细颗粒与远林冠缘再减面.md',
   'reports/final254-high-0.jpg',
+  '02-方案/255-云水九境-杏坡相邻景区色调过渡微收.md',
+  'reports/final255-high-4.jpg',
 ].map((path) => ({ path, bytes: statSync(path).size }));
 
 const todo = readFileSync('AGENT_TODO.md', 'utf8');
