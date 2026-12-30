@@ -479,6 +479,9 @@ const artifacts = [
   '02-方案/261-云水九境-白石细颗粒与远林冠簇减面.md',
   'reports/final260-high-0.jpg',
   'reports/final261-high-0.jpg',
+  '02-方案/262-云水九境-杏枝弯折再微提.md',
+  'reports/final261-high-4.jpg',
+  'reports/final262-high-4.jpg',
 ].map((path) => ({ path, bytes: statSync(path).size }));
 
 const todo = readFileSync('AGENT_TODO.md', 'utf8');
