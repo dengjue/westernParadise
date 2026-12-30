@@ -396,6 +396,8 @@ it('外环过渡点密度复核，补景仍避开可走带', () => {
   expect(RING.journey.rocks[2]).toEqual([-195, -252, 2.2]);
   expect(RING.journey.rocks.map(([x, z]) => [x, z])).not.toContainEqual([-228, -102]);
   expect(ringDistance(-195, -252)).toBeGreaterThan(RING.width + 6);
+  expect(RING.journey.rocks[3]).toEqual([192, -234, 2]);
+  expect(ringDistance(192, -234)).toBeGreaterThan(RING.width + 2);
   expect(RING.journey.rocks[5]).toEqual([220, -248, 1.8]);
   expect(ringDistance(220, -248)).toBeGreaterThan(RING.width + 2);
   const batch = new RingBatch();
@@ -453,6 +455,9 @@ it('外环过渡点密度复核，补景仍避开可走带', () => {
   expect(density(-240, -191)).toBe(0);
   // 259 号将既有近石移至北→东北 216m 过渡点；邻近旧点的变化由扫描报告记录。
   expect(density(216, -240)).toBe(55);
+  // 270 号近石微移后补北→东北 204m，180m 邻点保持在线。
+  expect(density(180, -240)).toBeGreaterThanOrEqual(30);
+  expect(density(204, -240)).toBe(30);
   // 256 号将既有近石前移：156m 至少补到 20，168m 达到路线提示线。
   expect(density(-240, -95)).toBeGreaterThanOrEqual(20);
   expect(density(-240, -107)).toBeGreaterThanOrEqual(30);
