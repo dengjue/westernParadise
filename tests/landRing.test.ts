@@ -517,8 +517,8 @@ it('近景树皮纤维微提强度并保持既有安全上限', () => {
   expect(RING.detail.barkGrain).toBeLessThanOrEqual(0.37);
 });
 
-it('近景树冠簇形随世界坐标错相，树形面数不变', () => {
-  expect(RING.crownVariety.branchBend).toBe(0.068);
+it('近景树冠簇形随世界坐标错相并微弯枝段，树形面数不变', () => {
+  expect(RING.crownVariety.branchBend).toBe(0.069);
   expect(RING.crownVariety.branchBend).toBeLessThan(0.07);
   const tree = (x: number, z: number) => {
     const batch = new RingBatch();

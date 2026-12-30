@@ -39,8 +39,8 @@ export const RING = {
     tilt: 0.24,
     reach: 0.12,
     azimuth: 0.45,
-    // 枝段沿长轴的小幅弯折系数；最终位移仍由枝条半径限幅。
-    branchBend: 0.068,
+    // 杏、松、竹枝段共用的小幅弯折系数；最终位移仍由枝条半径限幅。
+    branchBend: 0.069,
   },
   falls: {
     x: 246,
