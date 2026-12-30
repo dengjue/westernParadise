@@ -212,8 +212,8 @@ export const RING = {
     mottle: 0.55,
     // 中档无地表图集时的程序化细纹强度（高档走图集，低档关闭，东院林地共用）。
     mediumGrain: 0.055,
-    // 中心白石水平台面的细颗粒幅度（仅微提一档；苔斑保持低对比，避免压暗金顶焦点）。
-    stoneGrain: 0.048,
+    // 中心白石水平台面的细颗粒幅度（保持低于 0.05 上限，苔斑仍低对比）。
+    stoneGrain: 0.049,
     // 细水丝的低频涌动幅度（低档由 RING_LOW 关掉，东池水面共用）。
     waterSwell: 0.35,
     // 树皮纵纹强度（低档由 RING_LOW 关掉；略提近景辨识度，波纹疏密沿世界坐标变化）。
@@ -312,8 +312,8 @@ export const RING = {
       { peaks: 52, sides: 8, gap: 125, top: 'mist', foot: 'mistFoot', scale: 1.5 },
       { peaks: 44, sides: 7, gap: 195, top: 'farRidge', foot: 'farFoot', scale: 2.1 },
     ],
-    // 远林冠缘固定四边；世界坐标折皱仍保留轮廓变化，避免远景多边数堆叠过密。
-    farCanopySides: 4,
+    // 远林冠缘固定三边继续减面；世界坐标折皱与顶偏心保留，打散重复三角剪影。
+    farCanopySides: 3,
     footY: -12,
     radius: 82,
   },

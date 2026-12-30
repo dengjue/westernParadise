@@ -456,6 +456,8 @@ const artifacts = [
   'reports/树皮纤维远林减面对照-251-252.jpg',
   '02-方案/253-云水九境-西北至北段过渡移松.md',
   'reports/final253-transition-high-0.jpg',
+  '02-方案/254-云水九境-白石细颗粒与远林冠缘再减面.md',
+  'reports/final254-high-0.jpg',
 ].map((path) => ({ path, bytes: statSync(path).size }));
 
 const todo = readFileSync('AGENT_TODO.md', 'utf8');
