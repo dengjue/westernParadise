@@ -393,9 +393,9 @@ it('外环过渡点密度复核，补景仍避开可走带', () => {
   expect(RING.journey.rocks.map(([x, z]) => [x, z])).not.toContainEqual([-246, -191]);
   expect(ringDistance(-120, 228)).toBeGreaterThan(RING.width + 6);
   expect(ringDistance(-45, 249)).toBeGreaterThan(RING.width + 2);
-  expect(RING.journey.rocks[2]).toEqual([-192, -252, 2.2]);
+  expect(RING.journey.rocks[2]).toEqual([-195, -252, 2.2]);
   expect(RING.journey.rocks.map(([x, z]) => [x, z])).not.toContainEqual([-228, -102]);
-  expect(ringDistance(-192, -252)).toBeGreaterThan(RING.width + 2);
+  expect(ringDistance(-195, -252)).toBeGreaterThan(RING.width + 6);
   expect(RING.journey.rocks[5]).toEqual([220, -248, 1.8]);
   expect(ringDistance(220, -248)).toBeGreaterThan(RING.width + 2);
   const batch = new RingBatch();
@@ -445,8 +445,8 @@ it('外环过渡点密度复核，补景仍避开可走带', () => {
   // 250 号在南→西南段补回两个稀疏点；251 号补西北→北 48m，同时记录西→西北 168m 回落。
   expect(density(-36, 240)).toBe(23);
   expect(density(-48, 240)).toBe(29);
-  // 253 号将既有松树沿西北→北路缘微移；36/48m 不得低于基线，60/72m 保持提示线以上。
-  expect(density(-204, -240)).toBe(26);
+  // 269 号近石沿西北→北路缘微移 3m，36m 提过线且 48m 邻点不回落。
+  expect(density(-204, -240)).toBe(32);
   expect(density(-192, -240)).toBe(37);
   expect(density(-180, -240)).toBeGreaterThanOrEqual(30);
   expect(density(-168, -240)).toBeGreaterThanOrEqual(30);

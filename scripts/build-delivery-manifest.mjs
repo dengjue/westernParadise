@@ -496,6 +496,8 @@ const artifacts = [
   'reports/final267-high-7.jpg',
   '02-方案/268-云水九境-南西环线近石过渡微移.md',
   'reports/final268-high-4.jpg',
+  '02-方案/269-云水九境-西北转北段近石过渡微移.md',
+  'reports/final269-high-6.jpg',
 ].map((path) => ({ path, bytes: statSync(path).size }));
 
 const todo = readFileSync('AGENT_TODO.md', 'utf8');
