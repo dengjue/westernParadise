@@ -1,5 +1,11 @@
 # AGENT_TODO.md · 探索任务清单
 
+## 云水九境 · [264 号雕饰石面浅凹凸微提](02-方案/264-云水九境-雕饰石面浅凹凸微提.md)
+
+- [x] 0 基线：冻结 263 版单文件（1,572,578 字节，SHA-256 `0bbf73fe53d0618c3273d37a0fe325371e55691791910e75132321abe780b256`）、五档九站 45 张与预算；carvedStone bumpScale `0.015`，上限 `<0.016`。
+- [x] 1 实施：既有 `LAND_CRAFT.material.carvedStone.bump` `0.015→0.0155`；沿用当前 roughness、metalness、投影比例、纹理与 bumpMap。
+- [x] 2 交付：`npm run verify`（55 文件 / 392 项）、`verify:budget -- final264`、`manifest -- final264`、链接门禁及五档九站 45 张实拍通过；页面错误/外部请求 0。资源预算、绘制与九站三角形总数持平；常规 high/ultra 九站前后 MAE 均为 `0/255`，不宣称可见提升。单文件 1,572,579 字节，SHA-256 `87137925f2c04ebe88637d2c4dfef2a7e78961d1cc0165627c0396f40bd10cba`。[基线图](reports/final263-high-0.jpg) / [本轮图](reports/final264-high-0.jpg)。
+
 ## 云水九境 · [263 号树皮纤维细节再微提](02-方案/263-云水九境-树皮纤维细节再微提.md)
 
 - [x] 0 基线：冻结 262 版单文件（1,572,578 字节，SHA-256 `f69afc593f66d5552687fcf58f68aa89d9612eb310d6aaac9973e281add21c98`）、五档九站 45 张与预算；树皮纵纹 `0.35`，低档编译期关闭。
