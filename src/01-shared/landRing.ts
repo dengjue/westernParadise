@@ -270,14 +270,14 @@ export const RING = {
   },
   /**
    * 分区微染：只改顶点色的 RGB 比例，不为每个分区新建材质。
-   * 主色仍由 RING.colors 决定；杏坡色调略向南前庭与西园邻色收拢，避免边界跳变。
+   * 主色仍由 RING.colors 决定；杏坡与东南园区色调分别向邻区轻收，避免边界跳变。
    */
   regionalTint: {
     'northwest-ridge': [0.94, 1.03, 1.01],
     'north-grove': [0.88, 1.1, 0.97],
     'northeast-spring': [0.94, 1.05, 1.09],
     'east-water-court': [0.97, 1.03, 1.05],
-    'southeast-garden': [1.11, 1.03, 0.84],
+    'southeast-garden': [1.08, 1.03, 0.89],
     'south-forecourt': [1, 1.04, 0.97],
     'southwest-garden': [1.1, 0.97, 1.04],
     'west-garden': [0.98, 1, 1.04],
