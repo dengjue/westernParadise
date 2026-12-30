@@ -385,7 +385,7 @@ it('外环过渡点密度复核，补景仍避开可走带', () => {
   for (const [x, z] of RING.journey.rocks)
     expect(ringDistance(x, z)).toBeGreaterThan(RING.width + 2);
   const southRock = RING.journey.rocks[4]!;
-  expect(southRock).toEqual([-120, 228, 1.6]);
+  expect(southRock).toEqual([-126, 228, 1.6]);
   expect(RING.journey.rocks[0]).toEqual([-45, 249, 2.4]);
   expect(RING.journey.rocks.map(([x, z]) => [x, z])).not.toContainEqual([132, -248]);
   expect(RING.journey.pines[1]).toEqual([-178, -245, 9, 18042]);
@@ -456,8 +456,11 @@ it('外环过渡点密度复核，补景仍避开可走带', () => {
   // 256 号将既有近石前移：156m 至少补到 20，168m 达到路线提示线。
   expect(density(-240, -95)).toBeGreaterThanOrEqual(20);
   expect(density(-240, -107)).toBeGreaterThanOrEqual(30);
-  // 265 号将既有近石移至南→西南 120m 外缘，补足该段低密度点。
-  expect(density(-120, 240)).toBe(35);
+  // 265 号近石再沿路缘微移 6m：120m 保持非空，132m 过渡点达到提示线。
+  expect(RING.journey.rocks[4]).toEqual([-126, 228, 1.6]);
+  expect(ringDistance(-126, 228)).toBeGreaterThan(RING.width + 6);
+  expect(density(-120, 240)).toBeGreaterThanOrEqual(20);
+  expect(density(-132, 240)).toBeGreaterThanOrEqual(30);
   mesh.geometry.dispose();
 });
 
