@@ -381,6 +381,8 @@ it('外环过渡点密度复核，补景仍避开可走带', () => {
   expect(RING.journey.rocks[2]).toEqual([-192, -252, 2.2]);
   expect(RING.journey.rocks.map(([x, z]) => [x, z])).not.toContainEqual([-228, -102]);
   expect(ringDistance(-192, -252)).toBeGreaterThan(RING.width + 2);
+  expect(RING.journey.rocks[5]).toEqual([220, -248, 1.8]);
+  expect(ringDistance(220, -248)).toBeGreaterThan(RING.width + 2);
   const batch = new RingBatch();
   // landmarks() 内部已调用 wayside()；在这里重复调用会把补景顶点统计两次。
   landmarks(batch, new Rng(37));
@@ -413,7 +415,7 @@ it('外环过渡点密度复核，补景仍避开可走带', () => {
   expect(density(-240, -167)).toBeGreaterThanOrEqual(30);
   // 东北缘移走近石后密度下降；此处保留稀疏但非空的既有地景即可。
   expect(density(132, -240)).toBeGreaterThan(0);
-  expect(density(228, -240)).toBeGreaterThanOrEqual(30);
+  expect(density(228, -240)).toBe(37);
   // 249 号在东南→南段的同口径采样，wayside 只统计一次。
   const transitionLength = Math.hypot(240, 60);
   const southeastChecks: readonly (readonly [number, number])[] = [
@@ -434,6 +436,8 @@ it('外环过渡点密度复核，补景仍避开可走带', () => {
   expect(density(-180, -240)).toBeGreaterThanOrEqual(30);
   expect(density(-168, -240)).toBeGreaterThanOrEqual(30);
   expect(density(-240, -191)).toBe(0);
+  // 259 号将既有近石移至北→东北 216m 过渡点；邻近旧点的变化由扫描报告记录。
+  expect(density(216, -240)).toBe(55);
   // 256 号将既有近石前移：156m 至少补到 20，168m 达到路线提示线。
   expect(density(-240, -95)).toBeGreaterThanOrEqual(20);
   expect(density(-240, -107)).toBeGreaterThanOrEqual(30);
