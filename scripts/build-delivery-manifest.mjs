@@ -500,6 +500,8 @@ const artifacts = [
   'reports/final269-high-6.jpg',
   '02-方案/270-云水九境-北至东北段近石过渡微移.md',
   'reports/final270-high-8.jpg',
+  '02-方案/271-云水九境-雕饰石面投影细纹微调.md',
+  'reports/final271-high-0.jpg',
 ].map((path) => ({ path, bytes: statSync(path).size }));
 
 const todo = readFileSync('AGENT_TODO.md', 'utf8');
