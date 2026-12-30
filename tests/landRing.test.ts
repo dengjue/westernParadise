@@ -27,6 +27,17 @@ it('杏坡分区微染向相邻园区轻微收拢并保留花坡暖色方向', (
   expect(apricot[2]).toBeCloseTo(west[2]);
 });
 
+it('北境与东北泉院林色微收但仍保留泉院偏冷色相', () => {
+  const north = RING.regionalTint['north-grove']!;
+  const spring = RING.regionalTint['northeast-spring']!;
+  const distance = (left: readonly number[], right: readonly number[]) =>
+    left.reduce((sum, channel, index) => sum + Math.abs(channel - right[index]!), 0);
+  expect(north).toEqual([0.88, 1.1, 0.97]);
+  expect(spring).toEqual([0.93, 1.06, 1.07]);
+  expect(distance(spring, north)).toBeLessThan(distance([0.94, 1.05, 1.09], north));
+  expect(spring[2]).toBeGreaterThan(spring[0]);
+});
+
 it('裸岩稀疏斑点只微调既有顶点色阈值', () => {
   expect(RING.detail.speckleRock).toBe(0.013);
   expect(RING.detail.speckleRock).toBeLessThanOrEqual(0.015);
@@ -370,8 +381,8 @@ it('外环过渡点密度复核，补景仍避开可走带', () => {
     expect(ringDistance(x, z)).toBeGreaterThan(RING.width + 2);
   const southRock = RING.journey.rocks[4]!;
   expect(southRock).toEqual([68, 232, 1.6]);
-  expect(RING.journey.rocks.map(([x, z]) => [x, z])).not.toContainEqual([132, -248]);
   expect(RING.journey.rocks[0]).toEqual([-45, 249, 2.4]);
+  expect(RING.journey.rocks.map(([x, z]) => [x, z])).not.toContainEqual([132, -248]);
   expect(RING.journey.pines[1]).toEqual([-178, -245, 9, 18042]);
   expect(ringDistance(-178, -245)).toBeGreaterThan(RING.width + 2);
   expect(RING.journey.rocks.map(([x, z]) => [x, z])).not.toContainEqual([-246, -191]);

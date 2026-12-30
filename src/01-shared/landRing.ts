@@ -276,7 +276,8 @@ export const RING = {
   regionalTint: {
     'northwest-ridge': [0.94, 1.03, 1.01],
     'north-grove': [0.88, 1.1, 0.97],
-    'northeast-spring': [0.94, 1.05, 1.09],
+    // 与北境林色轻收一档，仍留泉院偏冷的树冠方向，减弱外环门户两侧色相跳变。
+    'northeast-spring': [0.93, 1.06, 1.07],
     'east-water-court': [0.97, 1.03, 1.05],
     'southeast-garden': [1.08, 1.03, 0.89],
     'south-forecourt': [1, 1.04, 0.97],

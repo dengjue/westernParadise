@@ -473,6 +473,9 @@ const artifacts = [
   '02-方案/259-云水九境-北至东北过渡移石.md',
   'reports/final259-before-path-high-0.jpg',
   'reports/final259-path-high-0.jpg',
+  '02-方案/260-云水九境-北境至东北泉院林色过渡微收.md',
+  'reports/final259-high-7.jpg',
+  'reports/final260-high-7.jpg',
 ].map((path) => ({ path, bytes: statSync(path).size }));
 
 const todo = readFileSync('AGENT_TODO.md', 'utf8');
