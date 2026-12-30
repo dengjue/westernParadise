@@ -69,7 +69,7 @@ describe('片叶风动时的法线传递', () => {
     expect(shader.fragmentShader).toContain('float grainWave=');
     expect(shader.fragmentShader).toContain(`*${RING.detail.barkGrain.toFixed(3)}*grainWave`);
     expect(RING.detail.barkGrain).toBeGreaterThanOrEqual(0.34);
-    expect(RING.detail.barkGrain).toBeLessThanOrEqual(0.35);
+    expect(RING.detail.barkGrain).toBeLessThanOrEqual(0.36);
     // 中档细纹由编译期条件隔离到「无图集且非低档」，不新增 define 或采样。
     expect(shader.fragmentShader).toContain('#if !defined(RING_ATLAS) && !defined(RING_LOW)');
     expect(shader.fragmentShader).toContain('float grain=sin(gardenXZ.x*9.7');
@@ -103,6 +103,25 @@ describe('片叶风动时的法线传递', () => {
     const farShader = compile(far);
     expect(farShader.fragmentShader).toContain('#ifndef RING_FAR');
     for (const m of [base, low, far]) m.dispose();
+  });
+
+  it('树皮纵纹使用集中强度配置且低画质编译期开关关闭', () => {
+    const full = ringMaterial({ value: 0 }, { value: 0 });
+    const low = ringMaterial({ value: 0 }, { value: 0 }, { low: true });
+    const fullShader = compile(full),
+      lowShader = compile(low);
+    expect(RING.detail.barkGrain).toBe(0.36);
+    const expression = 'diffuseColor.rgb*=1.+fiber*0.360*grainWave;';
+    expect(fullShader.fragmentShader).toContain(expression);
+    const barkExpression = lowShader.fragmentShader.indexOf(expression);
+    const lowGuard = lowShader.fragmentShader.lastIndexOf('#ifndef RING_LOW', barkExpression);
+    expect(lowGuard).toBeGreaterThanOrEqual(0);
+    expect(barkExpression).toBeGreaterThan(lowGuard);
+    expect(lowShader.fragmentShader.indexOf('#endif', barkExpression)).toBeGreaterThan(
+      barkExpression,
+    );
+    full.dispose();
+    low.dispose();
   });
 
   it('高画质共享地表图集：一次采样，低档与远景不绑定', () => {
