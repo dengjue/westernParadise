@@ -361,6 +361,8 @@ it('外环过渡点密度复核，补景仍避开可走带', () => {
   expect(southRock).toEqual([68, 232, 1.6]);
   expect(RING.journey.rocks.map(([x, z]) => [x, z])).not.toContainEqual([132, -248]);
   expect(RING.journey.rocks[0]).toEqual([-45, 249, 2.4]);
+  expect(RING.journey.pines[1]).toEqual([-178, -245, 9, 18042]);
+  expect(ringDistance(-178, -245)).toBeGreaterThan(RING.width + 2);
   expect(RING.journey.rocks.map(([x, z]) => [x, z])).not.toContainEqual([-246, -191]);
   expect(ringDistance(68, 232)).toBeGreaterThan(RING.width + 2);
   expect(landTerrainHeight(68, 232)).toBeGreaterThan(1.5);
@@ -415,8 +417,12 @@ it('外环过渡点密度复核，补景仍避开可走带', () => {
   // 250 号在南→西南段补回两个稀疏点；251 号补西北→北 48m，同时记录西→西北 168m 回落。
   expect(density(-36, 240)).toBe(23);
   expect(density(-48, 240)).toBe(29);
+  // 253 号将既有松树沿西北→北路缘微移；36/48m 不得低于基线，60/72m 保持提示线以上。
+  expect(density(-204, -240)).toBe(26);
+  expect(density(-192, -240)).toBe(37);
+  expect(density(-180, -240)).toBeGreaterThanOrEqual(30);
+  expect(density(-168, -240)).toBeGreaterThanOrEqual(30);
   expect(density(-240, -191)).toBe(0);
-  expect(density(-192, -240)).toBe(29);
   expect(density(-240, -107)).toBe(22);
   mesh.geometry.dispose();
 });
