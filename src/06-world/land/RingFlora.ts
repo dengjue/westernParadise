@@ -256,8 +256,8 @@ export function groveTree(
   // 相邻同树种、同高度的树冠因此不再共用固定倾角与十字剪影。
   const variety = RING.crownVariety;
   const crown = Math.sin(x * variety.phase + z * variety.cross + phase);
-  // 远林按种子取两三枝与不等边数，拉远后不再是一排相同剪影。近景仍保持三枝。
-  const limbs = distant ? 2 + (seed % 2) : 3;
+  // 远林按种子取一两枝，近景仍保持三枝；削减重复冠簇面数时保留奇偶错相的剪影节奏。
+  const limbs = distant ? 1 + (seed % 2) : 3;
   for (let j = 0; j < limbs; j++) {
     const angle = phase + j * 2.37 + rng.range(-0.3, 0.3);
     const reach = h * (pine ? landscape.pineReach : landscape.flowerReach) * (1 - j * 0.31);
@@ -275,7 +275,7 @@ export function groveTree(
     }
     const depth = r * (pine ? 0.37 : 0.68);
     if (distant) {
-      // 与近景树皮细节配对：远林统一四边少压面，折皱仍按世界坐标错相保持剪影变化。
+      // 与近景石面细纹配对：远林保留双侧折面，减少枝簇数以压低三角形总量。
       tuft(batch, cx, cy, cz, r * 1.24, depth, angle, lit, shadow, landscape.farCanopySides);
       continue;
     }

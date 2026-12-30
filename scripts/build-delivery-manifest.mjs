@@ -476,6 +476,9 @@ const artifacts = [
   '02-方案/260-云水九境-北境至东北泉院林色过渡微收.md',
   'reports/final259-high-7.jpg',
   'reports/final260-high-7.jpg',
+  '02-方案/261-云水九境-白石细颗粒与远林冠簇减面.md',
+  'reports/final260-high-0.jpg',
+  'reports/final261-high-0.jpg',
 ].map((path) => ({ path, bytes: statSync(path).size }));
 
 const todo = readFileSync('AGENT_TODO.md', 'utf8');

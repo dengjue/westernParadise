@@ -258,10 +258,10 @@ it('远林树冠轮廓随坐标错相并按配置减面', () => {
     b = distant(402130, 80, -60),
     reduced = distant(402131, 80, -60);
   expect(RING.landscape.farCanopySides).toBe(2);
-  // 两边远林仍保留世界坐标错相；每团冠缘四个侧面，偶数/奇数枝数仍按 seed 决定。
-  expect(a.geometry.index!.count / 3).toBe(14);
-  expect(b.geometry.index!.count / 3).toBe(14);
-  expect(reduced.geometry.index!.count / 3).toBe(18);
+  // 双侧冠缘不变；偶数/奇数 seed 分别生成一/两簇，较前版各少一簇冠面。
+  expect(a.geometry.index!.count / 3).toBe(10);
+  expect(b.geometry.index!.count / 3).toBe(10);
+  expect(reduced.geometry.index!.count / 3).toBe(14);
   // 每株远林的第一枚 canopy 顶点就是偏心亮顶，借表面编码排除木质树干。
   const topOffset = (mesh: Mesh, x: number, z: number): [number, number] => {
     const pos = mesh.geometry.getAttribute('position');
@@ -329,7 +329,7 @@ it('门楼瓦垄带世界坐标釉色明暗，地标面数不变', () => {
   expect(RING.detail.roofTileGlaze).toBeLessThan(0.15);
   expect(RING.detail.latticeGlaze).toBeGreaterThanOrEqual(0.1);
   expect(RING.detail.latticeGlaze).toBeLessThan(0.15);
-  expect(mesh.geometry.index!.count / 3).toBe(17551);
+  expect(mesh.geometry.index!.count / 3).toBe(17535);
   mesh.geometry.dispose();
 });
 
@@ -349,6 +349,11 @@ it('杏坡与竹径的分区微染拉开暖粉与青翠色差', () => {
   expect(spring[2]).toBeGreaterThan(spring[0]);
   expect(reed[0] - spring[0]).toBeGreaterThan(0.12);
   expect(Object.keys(RING.regionalTint)).toHaveLength(LAND_WORLD.regions.length);
+});
+
+it('白石细颗粒只在既有上限内微提', () => {
+  expect(RING.detail.stoneGrain).toBe(0.05);
+  expect(RING.detail.stoneGrain).toBeLessThanOrEqual(0.05);
 });
 
 it('花田阈值收敛使杏坡花斑更连贯，地形面数不变', () => {
@@ -494,7 +499,7 @@ it('竹篱桩身微倾错落且不侵占可走带，地标面数不变', () => {
     if (z > -RING.half - 12 || z < -RING.half + 12) continue;
     expect(ringDistance(x, z)).toBeGreaterThan(RING.width);
   }
-  expect(mesh.geometry.index!.count / 3).toBe(17551);
+  expect(mesh.geometry.index!.count / 3).toBe(17535);
   mesh.geometry.dispose();
 });
 
@@ -678,7 +683,7 @@ it('石涧潭面与流水共用表面编码，地标合并网格面数不增', (
   let water = 0;
   for (let i = 0; i < uv.count; i++) if (uv.getY(i) === RING.surface.water) water++;
   expect(water).toBeGreaterThan(700);
-  expect(mesh.geometry.index!.count / 3).toBe(17551);
+  expect(mesh.geometry.index!.count / 3).toBe(17535);
   mesh.geometry.dispose();
 });
 
