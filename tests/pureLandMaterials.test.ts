@@ -75,10 +75,10 @@ describe('createPureLandMaterialsSteps cancellation', () => {
     expect(LAND_CRAFT.material.carvedStone.roughness).toBe(0.745);
     expect(LAND_CRAFT.material.carvedStone.bump).toBe(0.0155);
     expect(LAND_CRAFT.material.carvedStone.bump).toBeLessThan(0.016);
-    expect(LAND_CRAFT.material.carvedStone.scale).toBe(0.72);
+    expect(LAND_CRAFT.material.carvedStone.scale).toBe(0.73);
     expect(result.value.carvedStone.roughness).toBe(LAND_CRAFT.material.carvedStone.roughness);
     expect(result.value.carvedStone.bumpScale).toBe(LAND_CRAFT.material.carvedStone.bump);
-    expect(result.value.carvedStone.customProgramCacheKey()).toBe('land-stone-0.72');
+    expect(result.value.carvedStone.customProgramCacheKey()).toBe('land-stone-0.73');
 
     const values = Object.values(result.value).flatMap((value) =>
       Array.isArray(value) ? value : [value],
@@ -167,11 +167,11 @@ describe('createPureLandMaterialsSteps cancellation', () => {
     expect(shader.fragmentShader).toContain('vec3 landStoneAxis()');
     expect(shader.fragmentShader).toContain('if (landStoneAxis().y > 0.7)');
     expect(shader.fragmentShader).toContain('float moss = sin(vStoneWorld.x*0.31');
-    expect(shader.fragmentShader).toContain('return projected * 0.7200;');
+    expect(shader.fragmentShader).toContain('return projected * 0.7300;');
     expect(shader.fragmentShader).toContain(`(speck*0.5+0.5)*${RING.detail.stoneGrain.toFixed(3)}`);
     expect(RING.detail.stoneGrain).toBe(0.05);
     expect(RING.detail.stoneGrain).toBeLessThanOrEqual(0.05);
-    expect(material.customProgramCacheKey()).toBe('land-stone-0.72');
+    expect(material.customProgramCacheKey()).toBe('land-stone-0.73');
     expect(material.defines).toEqual({ STANDARD: '' });
     material.dispose();
     texture.dispose();
