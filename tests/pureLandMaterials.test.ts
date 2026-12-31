@@ -156,7 +156,7 @@ describe('createPureLandMaterialsSteps cancellation', () => {
     expect(shader.fragmentShader).toContain('float moss = sin(vStoneWorld.x*0.31');
     expect(shader.fragmentShader).toContain('return projected * 0.7200;');
     expect(shader.fragmentShader).toContain(`(speck*0.5+0.5)*${RING.detail.stoneGrain.toFixed(3)}`);
-    expect(RING.detail.stoneGrain).toBe(0.05);
+    expect(RING.detail.stoneGrain).toBe(0.049);
     expect(RING.detail.stoneGrain).toBeLessThanOrEqual(0.05);
     expect(material.customProgramCacheKey()).toBe('land-stone-0.72');
     expect(material.defines).toEqual({ STANDARD: '' });

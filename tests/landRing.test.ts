@@ -353,8 +353,8 @@ it('杏坡与竹径的分区微染拉开暖粉与青翠色差', () => {
   expect(Object.keys(RING.regionalTint)).toHaveLength(LAND_WORLD.regions.length);
 });
 
-it('白石细颗粒只在既有上限内微提', () => {
-  expect(RING.detail.stoneGrain).toBe(0.05);
+it('白石细颗粒微收并保持既有强度上限', () => {
+  expect(RING.detail.stoneGrain).toBe(0.049);
   expect(RING.detail.stoneGrain).toBeLessThanOrEqual(0.05);
 });
 
