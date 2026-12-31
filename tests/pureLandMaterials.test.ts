@@ -61,6 +61,8 @@ describe('createPureLandMaterialsSteps cancellation', () => {
     let result = steps.next();
     while (!result.done) result = steps.next();
 
+    expect(LAND_CRAFT.material.stone.roughness).toBe(0.825);
+    expect(result.value.stone.roughness).toBe(LAND_CRAFT.material.stone.roughness);
     expect(LAND_CRAFT.material.carvedStone.roughness).toBe(0.745);
     expect(LAND_CRAFT.material.carvedStone.bump).toBe(0.0155);
     expect(LAND_CRAFT.material.carvedStone.bump).toBeLessThan(0.016);
