@@ -155,7 +155,8 @@ export const LAND_CRAFT = Object.freeze({
     giltTile: { color: 0xe0a13c, roughness: 0.42, metalness: 0.4 },
     goldDark: { roughness: 0.48, metalness: 0.83 },
     pathBronze: { color: 0x8d7d5f, roughness: 0.76, metalness: 0.52 },
-    wood: { roughness: 0.72, metalness: 0.0 },
+    // 格扇木框高光略收一档；沿用同一木纹贴图与共享材质，不增渲染资源。
+    wood: { roughness: 0.725, metalness: 0.0 },
     // 屋瓦沿用既有贴图，浅凹凸微收一档以减轻近景瓦纹的硬感。
     roof: { roughness: 0.63, metalness: 0.08, bump: 0.069 },
     // 青石御道与玉饰共用：略低的粗糙度给水平石面一层柔润玉泽，仍保持石感而非镜面。

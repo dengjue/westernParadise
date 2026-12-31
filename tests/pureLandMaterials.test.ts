@@ -63,6 +63,8 @@ describe('createPureLandMaterialsSteps cancellation', () => {
 
     expect(LAND_CRAFT.material.stone.roughness).toBe(0.825);
     expect(result.value.stone.roughness).toBe(LAND_CRAFT.material.stone.roughness);
+    expect(LAND_CRAFT.material.wood.roughness).toBe(0.725);
+    expect(result.value.wood.roughness).toBe(LAND_CRAFT.material.wood.roughness);
     expect(LAND_CRAFT.material.roof.bump).toBe(0.069);
     expect(result.value.roof.bumpScale).toBe(LAND_CRAFT.material.roof.bump);
     expect(result.value.giltTile.bumpScale).toBe(LAND_CRAFT.material.roof.bump);
