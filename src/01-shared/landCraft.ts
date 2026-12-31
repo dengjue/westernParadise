@@ -147,8 +147,8 @@ export const LAND_CRAFT = Object.freeze({
   },
   material: {
     stone: { roughness: 0.82, metalness: 0.02, bump: 0.035, scale: 0.42 },
-    // 雕饰石沿用同一张图与投影，浅凹凸略收一档以避免近景纹理过硬。
-    carvedStone: { roughness: 0.74, metalness: 0.02, bump: 0.0155, scale: 0.72 },
+    // 雕饰石沿用同一张图与投影，粗糙度微提以收敛近景高光。
+    carvedStone: { roughness: 0.745, metalness: 0.02, bump: 0.0155, scale: 0.72 },
     gold: { roughness: 0.39, metalness: 0.68 },
     // 主殿上层专用：比庭中金饰更深，远眺时从月白雾色里分出轮廓。
     giltTile: { color: 0xe0a13c, roughness: 0.42, metalness: 0.4 },
