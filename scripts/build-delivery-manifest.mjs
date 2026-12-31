@@ -510,6 +510,8 @@ const artifacts = [
   'reports/final274-high-4.jpg',
   '02-方案/275-云水九境-白石台面细颗粒微收.md',
   'reports/final275-high-4.jpg',
+  '02-方案/276-云水九境-雕饰石浅浮雕微收.md',
+  'reports/final276-high-4.jpg',
 ].map((path) => ({ path, bytes: statSync(path).size }));
 
 const todo = readFileSync('AGENT_TODO.md', 'utf8');
