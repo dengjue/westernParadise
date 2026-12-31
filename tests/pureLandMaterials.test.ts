@@ -73,7 +73,7 @@ describe('createPureLandMaterialsSteps cancellation', () => {
     expect(result.value.leaf.metalness).toBe(LAND_GARDEN.material.leaf.metalness);
     expect(result.value.leaf.bumpScale).toBe(LAND_GARDEN.material.leaf.bump);
     expect(LAND_CRAFT.material.carvedStone.roughness).toBe(0.745);
-    expect(LAND_CRAFT.material.carvedStone.bump).toBe(0.0155);
+    expect(LAND_CRAFT.material.carvedStone.bump).toBe(0.0157);
     expect(LAND_CRAFT.material.carvedStone.bump).toBeLessThan(0.016);
     expect(LAND_CRAFT.material.carvedStone.scale).toBe(0.73);
     expect(result.value.carvedStone.roughness).toBe(LAND_CRAFT.material.carvedStone.roughness);
