@@ -111,7 +111,8 @@ export const LAND_GARDEN = Object.freeze({
   },
   water: { distortion: 0.0026, normalScale: 0.032, caustic: 0.13 },
   material: {
-    leaf: { roughness: 0.65, metalness: 0.16, bump: 0.018 },
+    // 近景叶片仍保留叶脉凹凸，仅轻微收敛镜面反光，避免叶面显得发亮发硬。
+    leaf: { roughness: 0.655, metalness: 0.16, bump: 0.018 },
     petal: { roughness: 0.63, metalness: 0.025, bump: 0.009 },
     lily: { color: 0x528775, roughness: 0.68, metalness: 0.025, bump: 0.016 },
   },

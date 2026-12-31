@@ -1,6 +1,6 @@
 import { CanvasTexture, Material, MeshStandardMaterial, Texture } from 'three';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { LAND_ATMOSPHERE, LAND_CRAFT, LAND_PMREM_ATLAS, RING } from '../src/01-shared';
+import { LAND_ATMOSPHERE, LAND_CRAFT, LAND_GARDEN, LAND_PMREM_ATLAS, RING } from '../src/01-shared';
 import { Rng } from '../src/02-core';
 import type { CanvasFactory, PureLandMaterials } from '../src/05-materials';
 import { createPureLandMaterialsSteps } from '../src/05-materials';
@@ -66,6 +66,10 @@ describe('createPureLandMaterialsSteps cancellation', () => {
     expect(LAND_CRAFT.material.roof.bump).toBe(0.069);
     expect(result.value.roof.bumpScale).toBe(LAND_CRAFT.material.roof.bump);
     expect(result.value.giltTile.bumpScale).toBe(LAND_CRAFT.material.roof.bump);
+    expect(LAND_GARDEN.material.leaf.roughness).toBe(0.655);
+    expect(result.value.leaf.roughness).toBe(LAND_GARDEN.material.leaf.roughness);
+    expect(result.value.leaf.metalness).toBe(LAND_GARDEN.material.leaf.metalness);
+    expect(result.value.leaf.bumpScale).toBe(LAND_GARDEN.material.leaf.bump);
     expect(LAND_CRAFT.material.carvedStone.roughness).toBe(0.745);
     expect(LAND_CRAFT.material.carvedStone.bump).toBe(0.0155);
     expect(LAND_CRAFT.material.carvedStone.bump).toBeLessThan(0.016);
