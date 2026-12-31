@@ -384,6 +384,8 @@ it('花田阈值收敛使杏坡花斑更连贯，地形面数不变', () => {
 });
 
 it('外环过渡点密度复核，补景仍避开可走带', () => {
+  expect(RING.journey.apricots[0]).toEqual([-231, 96, 9, 402130]);
+  expect(ringDistance(-231, 96)).toBeGreaterThan(RING.width + 2);
   for (const [x, z] of RING.journey.rocks)
     expect(ringDistance(x, z)).toBeGreaterThan(RING.width + 2);
   const southRock = RING.journey.rocks[4]!;
@@ -466,6 +468,8 @@ it('外环过渡点密度复核，补景仍避开可走带', () => {
   // 270 号近石微移后补北→东北 204m，180m 邻点保持在线。
   expect(density(180, -240)).toBeGreaterThanOrEqual(30);
   expect(density(204, -240)).toBe(30);
+  // 杏树沿杏坡→月洞游线微移，西南→西 156m（z≈84）样点密度由 12 提升至 21。
+  expect(density(-240, 84)).toBeGreaterThanOrEqual(20);
   // 256 号将既有近石前移：156m 至少补到 20，168m 达到路线提示线。
   expect(density(-240, -95)).toBeGreaterThanOrEqual(20);
   expect(density(-240, -107)).toBeGreaterThanOrEqual(30);
