@@ -520,6 +520,8 @@ const artifacts = [
   'reports/final279-high-4.jpg',
   '02-方案/280-云水九境-近景叶面反光微收.md',
   'reports/final280-high-4.jpg',
+  '02-方案/281-云水九境-杏枝枝段弯折微提.md',
+  'reports/final281-high-4.jpg',
 ].map((path) => ({ path, bytes: statSync(path).size }));
 
 const todo = readFileSync('AGENT_TODO.md', 'utf8');
