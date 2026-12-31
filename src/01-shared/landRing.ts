@@ -219,7 +219,7 @@ export const RING = {
     // 细水丝的低频涌动幅度（低档由 RING_LOW 关掉，东池水面共用）。
     waterSwell: 0.35,
     // 树皮纵纹强度（低档由 RING_LOW 关掉；幅度克制，波纹疏密沿世界坐标变化）。
-    barkGrain: 0.365,
+    barkGrain: 0.37,
     // 门楼与花廊瓦垄的釉色明暗幅度（生成期烘进顶点色）。
     roofTileGlaze: 0.1,
     // 灯顶与潭沫圆盘的折皱幅度及 Z 向相位，避免一排圆盘同褶。

@@ -519,7 +519,7 @@ it('竹篱桩身微倾错落且不侵占可走带，地标面数不变', () => {
 });
 
 it('近景树皮纵纹微调并保持既有安全上限', () => {
-  expect(RING.detail.barkGrain).toBe(0.365);
+  expect(RING.detail.barkGrain).toBe(0.37);
   expect(RING.detail.barkGrain).toBeLessThanOrEqual(0.37);
 });
 
