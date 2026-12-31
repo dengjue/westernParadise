@@ -110,7 +110,7 @@ describe('片叶风动时的法线传递', () => {
     const low = ringMaterial({ value: 0 }, { value: 0 }, { low: true });
     const fullShader = compile(full),
       lowShader = compile(low);
-    expect(RING.detail.barkGrain).toBe(0.36);
+    expect(RING.detail.barkGrain).toBe(0.365);
     const expression = `diffuseColor.rgb*=1.+fiber*${RING.detail.barkGrain.toFixed(3)}*grainWave;`;
     expect(fullShader.fragmentShader).toContain(expression);
     const barkExpression = lowShader.fragmentShader.indexOf(expression);
