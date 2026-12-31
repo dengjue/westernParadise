@@ -398,7 +398,7 @@ it('外环过渡点密度复核，补景仍避开可走带', () => {
   expect(RING.journey.rocks[2]).toEqual([-195, -252, 2.2]);
   expect(RING.journey.rocks.map(([x, z]) => [x, z])).not.toContainEqual([-228, -102]);
   expect(ringDistance(-195, -252)).toBeGreaterThan(RING.width + 6);
-  expect(RING.journey.rocks[3]).toEqual([192, -234, 2]);
+  expect(RING.journey.rocks[3]).toEqual([192, -234, 2.2]);
   expect(ringDistance(192, -234)).toBeGreaterThan(RING.width + 2);
   expect(RING.journey.rocks[5]).toEqual([220, -248, 1.8]);
   expect(ringDistance(220, -248)).toBeGreaterThan(RING.width + 2);
@@ -436,8 +436,10 @@ it('外环过渡点密度复核，补景仍避开可走带', () => {
   expect(density(-240, -167)).toBeGreaterThanOrEqual(30);
   expect(density(-240, -155)).toBe(10);
   expect(density(-240, -179)).toBe(57);
-  // 东北缘移走近石后密度下降；此处保留稀疏但非空的既有地景即可。
+  // 北→东北 180m 样点由既有近石微移衔接，132m 与更东侧景物仍保持连续分布。
   expect(density(132, -240)).toBeGreaterThan(0);
+  expect(density(180, -240)).toBeGreaterThanOrEqual(30);
+  expect(density(192, -240)).toBeGreaterThan(0);
   expect(density(228, -240)).toBe(37);
   // 249 号补南口密度；265 号移走旧近石后，此处三点如实记录为 0。
   const transitionLength = Math.hypot(240, 60);
