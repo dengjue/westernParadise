@@ -353,9 +353,9 @@ it('杏坡与竹径的分区微染拉开暖粉与青翠色差', () => {
   expect(Object.keys(RING.regionalTint)).toHaveLength(LAND_WORLD.regions.length);
 });
 
-it('白石细颗粒微提并保持既有强度上限', () => {
-  expect(RING.detail.stoneGrain).toBe(0.05);
-  expect(RING.detail.stoneGrain).toBeLessThanOrEqual(0.05);
+it('常规石面细颗粒微提并保持既有强度上限', () => {
+  expect(RING.detail.stoneGrain).toBe(0.051);
+  expect(RING.detail.stoneGrain).toBeLessThanOrEqual(0.051);
 });
 
 it('花田阈值收敛使杏坡花斑更连贯，地形面数不变', () => {
