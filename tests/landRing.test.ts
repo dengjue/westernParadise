@@ -391,6 +391,8 @@ it('外环过渡点密度复核，补景仍避开可走带', () => {
   const southRock = RING.journey.rocks[4]!;
   expect(southRock).toEqual([-126, 228, 1.6]);
   expect(RING.journey.rocks[0]).toEqual([-45, 249, 2.4]);
+  expect(RING.journey.rocks[1]).toEqual([-251, -41, 2.1]);
+  expect(ringDistance(-251, -41)).toBeGreaterThan(RING.width + 2);
   expect(RING.journey.rocks.map(([x, z]) => [x, z])).not.toContainEqual([132, -248]);
   expect(RING.journey.pines[1]).toEqual([-178, -245, 9, 18042]);
   expect(ringDistance(-178, -245)).toBeGreaterThan(RING.width + 2);
@@ -433,6 +435,7 @@ it('外环过渡点密度复核，补景仍避开可走带', () => {
   };
   // 既有移位补景要进入目标采样半径；末端计数如实保留 30 点阈值边缘。
   expect(density(-240, -47)).toBeGreaterThanOrEqual(30);
+  expect(density(-240, -35)).toBe(34);
   expect(density(-240, -59)).toBeGreaterThanOrEqual(30);
   expect(density(-240, -71)).toBeGreaterThanOrEqual(30);
   expect(density(-240, -83)).toBeGreaterThanOrEqual(30);
