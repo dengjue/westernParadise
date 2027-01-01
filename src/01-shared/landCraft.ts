@@ -147,7 +147,7 @@ export const LAND_CRAFT = Object.freeze({
   },
   material: {
     // 常规石材略增粗糙度，避免广泛近景表面出现过亮反光。
-    stone: { roughness: 0.825, metalness: 0.02, bump: 0.035, scale: 0.42 },
+    stone: { roughness: 0.825, metalness: 0.02, bump: 0.036, scale: 0.42 },
     // 雕饰石沿用同一张图与投影；微提凹凸幅度，让浅刻线在近景侧光下更易读。
     // 雕饰石的世界投影略收细纹理比例；色/粗糙/凹凸仍共用原贴图与采样。
     carvedStone: { roughness: 0.745, metalness: 0.02, bump: 0.0158, scale: 0.73 },

@@ -56,6 +56,10 @@ function createCanvasFactory(onPutImageData?: (image: ImageData) => void): Canva
 describe('createPureLandMaterialsSteps cancellation', () => {
   afterEach(() => vi.restoreAllMocks());
 
+  it('keeps the regular stone relief at its configured subtle level', () => {
+    expect(LAND_CRAFT.material.stone.bump).toBe(0.036);
+  });
+
   it('keeps every bundled PBR material above the first retained atlas mip threshold', () => {
     const steps = createPureLandMaterialsSteps(createCanvasFactory(), 789, 1);
     let result = steps.next();
