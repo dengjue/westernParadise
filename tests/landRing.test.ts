@@ -407,8 +407,8 @@ it('外环过渡点密度复核，补景仍避开可走带', () => {
   expect(ringDistance(192, -234)).toBeGreaterThan(RING.width + 2);
   expect(RING.journey.rocks[5]).toEqual([220, -248, 1.8]);
   expect(ringDistance(220, -248)).toBeGreaterThan(RING.width + 2);
-  expect(RING.journey.pines[2]).toEqual([-246, -167, 10, 476]);
-  expect(ringDistance(-246, -167)).toBeGreaterThan(RING.width + 2);
+  expect(RING.journey.pines[2]).toEqual([-245, -167, 10, 476]);
+  expect(ringDistance(-245, -167)).toBeGreaterThan(RING.width + 2);
   const batch = new RingBatch();
   // landmarks() 内部已调用 wayside()；在这里重复调用会把补景顶点统计两次。
   landmarks(batch, new Rng(37));
@@ -440,9 +440,10 @@ it('外环过渡点密度复核，补景仍避开可走带', () => {
   expect(density(-240, -71)).toBeGreaterThanOrEqual(30);
   expect(density(-240, -83)).toBeGreaterThanOrEqual(30);
   expect(density(-240, -167)).toBeGreaterThanOrEqual(30);
-  // 292 号既有松树微移后，216m 由 10 提至 25；240m 由 57 收到 39，仍高于 30 点线。
-  expect(density(-240, -155)).toBe(25);
-  expect(density(-240, -179)).toBe(39);
+  // 292 号松树过渡及本轮 1m 微移后，216m 提至 40；204m 与 240m 邻点均仍高于 30。
+  expect(density(-240, -143)).toBe(54);
+  expect(density(-240, -155)).toBe(40);
+  expect(density(-240, -179)).toBe(48);
   // 北→东北 180m 样点由既有近石微移衔接，132m 与更东侧景物仍保持连续分布。
   expect(density(132, -240)).toBeGreaterThan(0);
   expect(density(180, -240)).toBeGreaterThanOrEqual(30);
