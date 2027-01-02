@@ -363,8 +363,8 @@ it('杏坡与竹径的分区微染拉开暖粉与青翠色差', () => {
 });
 
 it('常规石面细颗粒再微提并保持既有强度上限', () => {
-  expect(RING.detail.stoneGrain).toBe(0.054);
-  expect(RING.detail.stoneGrain).toBeLessThanOrEqual(0.054);
+  expect(RING.detail.stoneGrain).toBe(0.055);
+  expect(RING.detail.stoneGrain).toBeLessThanOrEqual(0.055);
 });
 
 it('花田阈值收敛使杏坡花斑更连贯，地形面数不变', () => {

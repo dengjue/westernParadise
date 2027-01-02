@@ -216,7 +216,7 @@ export const RING = {
     // 中档无地表图集时的程序化细纹强度（高档走图集，低档关闭，东院林地共用）。
     mediumGrain: 0.055,
     // 水平石面细颗粒幅度再微提一档；仅复用投影 shader 的颜色项，不改贴图与采样。
-    stoneGrain: 0.054,
+    stoneGrain: 0.055,
     // 细水丝的低频涌动幅度（低档由 RING_LOW 关掉，东池水面共用）。
     waterSwell: 0.35,
     // 树皮纵纹微提并配对远林枝簇减面；低档仍由 RING_LOW 关闭。
