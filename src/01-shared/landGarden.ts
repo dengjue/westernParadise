@@ -19,7 +19,7 @@ export const LAND_GARDEN = Object.freeze({
     branches: 10,
     twigs: 3,
     island: { halfWidth: 3.05, stoneY: 0.2, stoneHeight: 1.2, rimY: 0.82, topY: 0.91 },
-    trunkRadius: 0.28,
+    trunkRadius: 0.285,
     branchRadius: 0.074,
     twigRadius: 0.022,
     leaderReach: 0.12,

@@ -103,6 +103,10 @@ function dispose(root: Group, fixture: PureLandMaterials): void {
 }
 
 describe('稳定园林布局', () => {
+  it('宝树主干半径保持近景微丰设定', () => {
+    expect(LAND_GARDEN.trees.trunkRadius).toBe(0.285);
+  });
+
   it('同 seed 重建逐位一致，独立叶片抽样不影响骨架与花心，不同 seed 有变化', () => {
     const first = createGardenLayout(20261113);
     const layoutSteps = createGardenLayoutSteps(20261113);
