@@ -228,7 +228,7 @@ export const RING = {
     // 花廊格扇木条的世界坐标漆光幅度微提；生成期烘进既有顶点明暗。
     latticeGlaze: 0.105,
     // 冠层明暗起伏：复用 gardenFine 顶点插值，让花簇与竹梢内侧更有层次。
-    canopyMottle: 0.4,
+    canopyMottle: 0.42,
     // 冠影与檐下暗部半径的世界坐标起伏幅度，打散规整椭圆边缘。
     shadeWobble: 0.23,
     // 贴地落瓣的短轴比例，配合随机方位角避免一片同向菱形。
