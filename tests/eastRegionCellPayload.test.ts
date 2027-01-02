@@ -62,8 +62,11 @@ describe('阶段 4 · 东侧水院独立 cell payload', () => {
       fragmentShader: 'void main() {\n#include <color_fragment>\n}',
     };
     scenic.ground.onBeforeCompile(shader as never, {} as WebGLRenderer);
+    expect(LAND_WORLD.prototype.east.groundTransition.westApronBlend).toBe(0.96);
     expect(shader.fragmentShader).toContain('float apron = 1.0 - smoothstep(0.55, 1.0');
-    expect(shader.fragmentShader).toContain('float groundCover = max(terrace, apron * 0.95)');
+    expect(shader.fragmentShader).toContain(
+      `float groundCover = max(terrace, apron * ${LAND_WORLD.prototype.east.groundTransition.westApronBlend.toFixed(2)})`,
+    );
     expect(shader.fragmentShader).toContain('vec2(100.0, 105.0)');
     expect(shader.fragmentShader).toContain('float floorGrit =');
     expect(shader.fragmentShader).toContain(`floorGrit * ${RING.detail.mediumGrain.toFixed(3)}`);

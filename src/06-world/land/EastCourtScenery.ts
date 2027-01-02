@@ -12,7 +12,7 @@ import { Rng } from '@/02-core';
 import type { PureLandMaterials } from '@/05-materials';
 import type { LandBuilder } from './Builder';
 
-const { scenery, pond, landmark } = LAND_WORLD.prototype.east;
+const { scenery, pond, landmark, groundTransition } = LAND_WORLD.prototype.east;
 const colors = scenery.palette;
 
 /** 同一世界坐标场覆盖各 cell，不靠重叠贴片，石纹也不会沿地面块的接缝重来。 */
@@ -45,7 +45,7 @@ function eastCourtGround(): MeshStandardMaterial {
          // 用同一世界坐标苔斑缓推过去，不新增采样或材质变体。
          float apron = 1.0 - smoothstep(0.55, 1.0,
            length((eastFloorXZ - vec2(185.0, 75.0)) / vec2(100.0, 105.0)));
-         float groundCover = max(terrace, apron * 0.95);
+         float groundCover = max(terrace, apron * ${groundTransition.westApronBlend.toFixed(2)});
          float broad = sin(p.x * 0.23 + cos(p.y * 0.21) * 1.6) * cos(p.y * 0.24 + p.x * 0.11);
          float detail = sin(p.x * 0.78 - p.y * 0.22) * sin(p.y * 0.67 + p.x * 0.19);
          float mossMask = smoothstep(-0.58, 0.70, broad + 0.27 * detail);

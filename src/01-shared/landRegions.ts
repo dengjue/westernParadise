@@ -155,6 +155,7 @@ export const LAND_WORLD = Object.freeze({
         { minX: 248, maxX: 256, minZ: -42, maxZ: -23 },
       ],
       groundThickness: 1.8,
+      groundTransition: { westApronBlend: 0.96 },
       route: {
         minX: 80,
         maxX: MAX_WORLD,
