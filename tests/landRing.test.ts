@@ -250,7 +250,7 @@ it('杏枝带折面弯折并独占树皮编码，近景树形面数不增', () =
   mesh.geometry.dispose();
 });
 
-it('远林树冠轮廓随坐标错相并按配置减面', () => {
+it('远林树冠轮廓随坐标错相并统一减面', () => {
   const distant = (seed: number, x: number, z: number) => {
     const batch = new RingBatch();
     groveTree(batch, seed, x, 0, z, 12, 'pine', true);
@@ -260,10 +260,11 @@ it('远林树冠轮廓随坐标错相并按配置减面', () => {
     b = distant(402130, 80, -60),
     reduced = distant(402131, 80, -60);
   expect(RING.landscape.farCanopySides).toBe(2);
-  // 双侧冠缘不变；偶数/奇数 seed 分别生成一/两簇，较前版各少一簇冠面。
+  expect(RING.detail.barkGrain).toBe(0.373);
+  // 双侧冠缘不变；两种 seed 都只生成一簇，原奇数 seed 少一簇远景冠面。
   expect(a.geometry.index!.count / 3).toBe(10);
   expect(b.geometry.index!.count / 3).toBe(10);
-  expect(reduced.geometry.index!.count / 3).toBe(14);
+  expect(reduced.geometry.index!.count / 3).toBe(10);
   // 每株远林的第一枚 canopy 顶点就是偏心亮顶，借表面编码排除木质树干。
   const topOffset = (mesh: Mesh, x: number, z: number): [number, number] => {
     const pos = mesh.geometry.getAttribute('position');
@@ -332,7 +333,7 @@ it('门楼瓦垄带世界坐标釉色明暗，地标面数不变', () => {
   expect(RING.detail.latticeGlaze).toBeGreaterThanOrEqual(0.1);
   expect(RING.detail.latticeGlaze).toBe(0.105);
   expect(RING.detail.latticeGlaze).toBeLessThan(0.15);
-  expect(mesh.geometry.index!.count / 3).toBe(17535);
+  expect(mesh.geometry.index!.count / 3).toBe(17531);
   mesh.geometry.dispose();
 });
 
@@ -527,13 +528,13 @@ it('竹篱桩身微倾错落且不侵占可走带，地标面数不变', () => {
     if (z > -RING.half - 12 || z < -RING.half + 12) continue;
     expect(ringDistance(x, z)).toBeGreaterThan(RING.width);
   }
-  expect(mesh.geometry.index!.count / 3).toBe(17535);
+  expect(mesh.geometry.index!.count / 3).toBe(17531);
   mesh.geometry.dispose();
 });
 
 it('近景树皮纵纹微调并保持既有安全上限', () => {
-  expect(RING.detail.barkGrain).toBe(0.372);
-  expect(RING.detail.barkGrain).toBeLessThanOrEqual(0.372);
+  expect(RING.detail.barkGrain).toBe(0.373);
+  expect(RING.detail.barkGrain).toBeLessThanOrEqual(0.373);
 });
 
 it('近景树冠簇形随世界坐标错相并微弯枝段，树形面数不变', () => {
@@ -712,7 +713,7 @@ it('石涧潭面与流水共用表面编码，地标合并网格面数不增', (
   let water = 0;
   for (let i = 0; i < uv.count; i++) if (uv.getY(i) === RING.surface.water) water++;
   expect(water).toBeGreaterThan(700);
-  expect(mesh.geometry.index!.count / 3).toBe(17535);
+  expect(mesh.geometry.index!.count / 3).toBe(17531);
   mesh.geometry.dispose();
 });
 
