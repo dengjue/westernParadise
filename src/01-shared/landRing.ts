@@ -283,7 +283,8 @@ export const RING = {
     'east-water-court': [0.97, 1.03, 1.05],
     'southeast-garden': [1.08, 1.03, 0.89],
     'south-forecourt': [1, 1.04, 0.97],
-    'southwest-garden': [1.1, 0.97, 1.04],
+    // 杏坡向相邻西园轻收红暖、提一丝青绿，跨园时植被色向不突跳。
+    'southwest-garden': [1.095, 0.972, 1.04],
     'west-garden': [0.98, 1, 1.04],
     'core-court': [1, 1, 1],
   } as Readonly<Record<string, readonly [number, number, number]>>,

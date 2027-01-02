@@ -21,10 +21,13 @@ it('杏坡分区微染向相邻园区轻微收拢并保留花坡暖色方向', (
   const apricot = tint['southwest-garden']!,
     forecourt = tint['south-forecourt']!,
     west = tint['west-garden']!;
-  expect(apricot).toEqual([1.1, 0.97, 1.04]);
+  expect(apricot).toEqual([1.095, 0.972, 1.04]);
   expect(apricot[0]).toBeGreaterThan(forecourt[0]);
   expect(apricot[1]).toBeLessThan(forecourt[1]);
   expect(apricot[2]).toBeCloseTo(west[2]);
+  const distance = (left: readonly number[], right: readonly number[]) =>
+    left.reduce((sum, channel, index) => sum + Math.abs(channel - right[index]!), 0);
+  expect(distance(apricot, west)).toBeLessThan(distance([1.1, 0.97, 1.04], west));
 });
 
 it('北境与东北泉院林色微收但仍保留泉院偏冷色相', () => {
@@ -345,7 +348,7 @@ it('杏坡与竹径的分区微染拉开暖粉与青翠色差', () => {
   expect(bamboo[1]).toBeGreaterThan(bamboo[0]);
   expect(bamboo[1]).toBeGreaterThan(bamboo[2]);
   expect(apricot[0] - bamboo[0]).toBeGreaterThan(0.18);
-  expect(apricot[0]).toBeGreaterThanOrEqual(1.1);
+  expect(apricot[0]).toBeGreaterThanOrEqual(1.095);
   const reed = RING.regionalTint['southeast-garden']!;
   expect(reed).toEqual([1.08, 1.03, 0.89]);
   const spring = RING.regionalTint['northeast-spring']!;
