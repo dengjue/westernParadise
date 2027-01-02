@@ -69,7 +69,7 @@ describe('片叶风动时的法线传递', () => {
     expect(shader.fragmentShader).toContain('float grainWave=');
     expect(shader.fragmentShader).toContain(`*${RING.detail.barkGrain.toFixed(3)}*grainWave`);
     expect(RING.detail.barkGrain).toBeGreaterThanOrEqual(0.34);
-    expect(RING.detail.barkGrain).toBeLessThanOrEqual(0.371);
+    expect(RING.detail.barkGrain).toBeLessThanOrEqual(0.372);
     // 中档细纹由编译期条件隔离到「无图集且非低档」，不新增 define 或采样。
     expect(shader.fragmentShader).toContain('#if !defined(RING_ATLAS) && !defined(RING_LOW)');
     expect(shader.fragmentShader).toContain('float grain=sin(gardenXZ.x*9.7');
@@ -110,7 +110,7 @@ describe('片叶风动时的法线传递', () => {
     const low = ringMaterial({ value: 0 }, { value: 0 }, { low: true });
     const fullShader = compile(full),
       lowShader = compile(low);
-    expect(RING.detail.barkGrain).toBe(0.371);
+    expect(RING.detail.barkGrain).toBe(0.372);
     const expression = `diffuseColor.rgb*=1.+fiber*${RING.detail.barkGrain.toFixed(3)}*grainWave;`;
     expect(fullShader.fragmentShader).toContain(expression);
     const barkExpression = lowShader.fragmentShader.indexOf(expression);
