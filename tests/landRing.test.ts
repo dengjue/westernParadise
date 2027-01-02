@@ -39,7 +39,7 @@ it('北境与东北泉院林色微收但仍保留泉院偏冷色相', () => {
 });
 
 it('裸岩稀疏斑点微提命中率且不改变近远网格结构', () => {
-  expect(RING.detail.speckleRock).toBe(0.014);
+  expect(RING.detail.speckleRock).toBe(0.0145);
   expect(RING.detail.speckleRock).toBeLessThanOrEqual(0.015);
   const region = LAND_WORLD.regions.find((item) => item.id === 'southwest-garden')!;
   const seed = resolveLandRegionSeed(37, region.id)!;
@@ -584,7 +584,7 @@ it('近景树冠簇形随世界坐标错相并微弯枝段，树形面数不变'
   expect(RING.detail.shoreFade).toBeLessThan(0.4);
   expect(RING.detail.shoreWidth).toBeGreaterThanOrEqual(21);
   expect(RING.detail.speckleRock).toBeGreaterThanOrEqual(0.0119);
-  expect(RING.detail.speckleRock).toBeLessThanOrEqual(0.014);
+  expect(RING.detail.speckleRock).toBeLessThanOrEqual(0.015);
   expect(RING.detail.mountainLowBand).toBeGreaterThanOrEqual(23);
   expect(RING.detail.mountainHighBand).toBeGreaterThanOrEqual(56);
   expect(RING.falls.trees).toHaveLength(4);

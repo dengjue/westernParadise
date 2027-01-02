@@ -255,7 +255,7 @@ export const RING = {
     shoreFade: 0.395,
     shoreWidth: 21,
     // 裸岩斑点轻微提密；沿用确定性哈希点位与既有岩色混合，不增加网格结构。
-    speckleRock: 0.014,
+    speckleRock: 0.0145,
     rockBlend: 0.54,
     // 生成期地貌色：两层值噪声定湿/干，坡度定裸岩，花田阈值定成片花海。
     wetField: 0.045,
