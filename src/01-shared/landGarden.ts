@@ -114,7 +114,7 @@ export const LAND_GARDEN = Object.freeze({
     // 近景叶片仍保留叶脉凹凸，仅轻微收敛镜面反光，避免叶面显得发亮发硬。
     leaf: { roughness: 0.655, metalness: 0.16, bump: 0.018 },
     petal: { roughness: 0.64, metalness: 0.025, bump: 0.009 },
-    lily: { color: 0x528775, roughness: 0.68, metalness: 0.025, bump: 0.016 },
+    lily: { color: 0x528775, roughness: 0.68, metalness: 0.025, bump: 0.017 },
   },
 } as const);
 
