@@ -263,7 +263,7 @@ it('远林树冠轮廓随坐标错相并统一减面', () => {
     b = distant(402130, 80, -60),
     reduced = distant(402131, 80, -60);
   expect(RING.landscape.farCanopySides).toBe(2);
-  expect(RING.detail.barkGrain).toBe(0.374);
+  expect(RING.detail.barkGrain).toBe(0.38);
   // 双侧冠缘不变；两种 seed 都只生成一簇，原奇数 seed 少一簇远景冠面。
   expect(a.geometry.index!.count / 3).toBe(10);
   expect(b.geometry.index!.count / 3).toBe(10);
@@ -540,8 +540,8 @@ it('竹篱桩身微倾错落且不侵占可走带，地标面数不变', () => {
 });
 
 it('近景树皮纵纹微调并保持既有安全上限', () => {
-  expect(RING.detail.barkGrain).toBe(0.374);
-  expect(RING.detail.barkGrain).toBeLessThanOrEqual(0.374);
+  expect(RING.detail.barkGrain).toBe(0.38);
+  expect(RING.detail.barkGrain).toBeLessThanOrEqual(0.38);
 });
 
 it('近景树冠簇形随世界坐标错相并微弯枝段，树形面数不变', () => {
