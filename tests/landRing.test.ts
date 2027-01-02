@@ -571,6 +571,7 @@ it('近景树冠簇形随世界坐标错相并微弯枝段，树形面数不变'
   expect(RING.landscape.bambooSpread).toBeLessThanOrEqual(1.35);
   expect(RING.detail.tintVariance).toBeGreaterThanOrEqual(0.1195);
   expect(RING.detail.tintVariance).toBeLessThan(0.12);
+  expect(RING.detail.rockBlend).toBe(0.545);
   expect(RING.detail.rockBlend).toBeGreaterThanOrEqual(0.54);
   expect(RING.detail.rockBlend).toBeLessThan(0.55);
   expect(RING.detail.fineField).toBeGreaterThanOrEqual(0.18);
