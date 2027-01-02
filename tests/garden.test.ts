@@ -363,6 +363,7 @@ describe('曲面植物与风动', () => {
   });
 
   it('四档曲面坐标与法线有限；莲叶朝上且边缘高于叶心', () => {
+    expect(LAND_GARDEN.lily.edgeLift).toBe(0.066);
     for (const quality of ['low', 'medium', 'high', 'ultra'] as const) {
       for (const geometry of [
         treeLeafGeometry(quality),
@@ -379,6 +380,7 @@ describe('曲面植物与风动', () => {
       for (let index = 0; index < normal.count; index++)
         expect(normal.getY(index)).toBeGreaterThanOrEqual(0);
       leaf.computeBoundingBox();
+      expect(leaf.boundingBox!.max.y).toBeGreaterThan(LAND_GARDEN.lily.edgeLift);
       expect(leaf.boundingBox!.max.y).toBeGreaterThan(0.04);
       expect(leaf.boundingBox!.min.y + PURE_LAND.waterY + LAND_GARDEN.lily.height).toBeGreaterThan(
         PURE_LAND.waterY + 0.04,

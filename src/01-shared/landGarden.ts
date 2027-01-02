@@ -91,7 +91,7 @@ export const LAND_GARDEN = Object.freeze({
     size: [0.7, 1.15],
     height: 0.075,
     notch: 0.18,
-    edgeLift: 0.065,
+    edgeLift: 0.066,
     wave: 0.024,
     veins: 12,
     footprint: 1.06,
